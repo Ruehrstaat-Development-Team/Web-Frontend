@@ -27,14 +27,10 @@
 </template>
 
 <script lang="ts" setup>
-import type { CarrierService } from "~/@types/api/carrier";
-
 const { $api } = useNuxtApp();
 const carrierApi = carrierRepository($api);
 const { id } = useRoute().params as { id: string };
-const session = useSessionStore();
-const { user } = useUserStore();
-const app = useNuxtApp();
+const { user, isLoggedIn, ready } = useAuth();
 const edit = ref(true);
 
 const save = async () => {
@@ -49,17 +45,23 @@ const {
   clear,
 } = useAsyncData(
   "carrier-id-" + id,
-  () => {
-    if (session.token != null) {
-      return carrierApi.getPrivateCarrierById(id);
+  async () => {
+    await ready();
+    if (isLoggedIn.value) {
+      try {
+        return await carrierApi.getCarrier(id);
+      } catch (error) {
+        // Neither owner nor admin: fall back to the public view.
+        if (getHttpStatus(error) !== 403) throw error;
+      }
     }
-    return carrierApi.getCarrierById(id);
+    return carrierApi.getPublicCarrier(id);
   },
   {
     dedupe: "cancel",
     transform: (data) => {
       if (data) {
-        data.services.sort((a: CarrierService, b: CarrierService) => (a.odyssey === b.odyssey ? 0 : a.odyssey ? 1 : -1));
+        data.services.sort((a, b) => (a.odyssey === b.odyssey ? 0 : a.odyssey ? 1 : -1));
       }
       return data;
     },
@@ -76,7 +78,7 @@ useHead({
   ],
 });
 
-app.hook("auth:logout", () => {
+watch(isLoggedIn, () => {
   edit.value = false;
   refresh();
 });

@@ -6,9 +6,8 @@
     <CardContent>
       <div class="flex flex-col gap-4">
         <DefaultProgressData
-          :progress="carrier.balance != 0 ? (carrier.reserveBalance / carrier.balance) * 100 : 0"
-          :dataString="`${$tn(carrier.reserveBalance)} cr ${$ts('balance.reserved-of')} ${$tn(carrier.balance)} cr`"
-          color="var(--secondary)"
+          :progress="carrier.balance ? ((carrier.reserveBalance ?? 0) / carrier.balance) * 100 : 0"
+          :dataString="`${$tn(carrier.reserveBalance ?? 0)} cr ${$ts('balance.reserved-of')} ${$tn(carrier.balance ?? 0)} cr`"
         />
       </div>
     </CardContent>

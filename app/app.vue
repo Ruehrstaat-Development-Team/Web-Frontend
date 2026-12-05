@@ -14,6 +14,7 @@ if (route.query.isDesktop === "true") {
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
+    <FormReauthDialog />
     <Toaster rich-colors />
   </div>
 </template>

@@ -30,60 +30,25 @@ useHead({
 });
 const { $api } = useNuxtApp();
 const carrierApi = carrierRepository($api);
-const session = useSessionStore();
-const { user } = useUserStore();
-const app = useNuxtApp();
+const { user, isLoggedIn, ready } = useAuth();
 
-app.hook("auth:logout", () => {
-  privateClear();
-  refresh();
-});
-
-const {
-  data: publicData,
-  status,
-  error,
-  refresh,
-  clear,
-} = useAsyncData("carrier-index", () => carrierApi.getCarrierGrouped(), {
+// Already ordered by the API (flagship, freighter, support vessel, other).
+const { data: publicData } = useAsyncData("carrier-index", () => carrierApi.getCarriersByCategory(), {
   lazy: true,
-  dedupe: "defer",
-  default: () => {
-    return null;
-  },
-  transform: (data) => {
-    return data.sort((a, b) => {
-      if (a.category === "other") return 1;
-      if (b.category === "other") return -1;
-      if (a.category === "flagship") return -1;
-      if (b.category === "flagship") return 1;
-      if (a.category < b.category) return -1;
-      if (a.category > b.category) return 1;
-      return 0;
-    });
-  },
+  default: () => null,
 });
 
-const {
-  data: privateData,
-  status: privateStatus,
-  error: privateError,
-  refresh: privateRefresh,
-  clear: privateClear,
-} = useAsyncData(
+const { data: privateData, refresh: privateRefresh } = useAsyncData(
   "carrier-index-private",
-  () => {
-    if (session.token != null) {
-      return carrierApi.getPrivateCarrier();
-    }
-    return Promise.resolve(null);
+  async () => {
+    await ready();
+    return isLoggedIn.value ? carrierApi.getMyCarriers() : null;
   },
   {
     lazy: true,
-    dedupe: "defer",
-    default: () => {
-      return null;
-    },
+    default: () => null,
   }
 );
+
+watch(isLoggedIn, () => privateRefresh());
 </script>

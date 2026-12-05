@@ -13,21 +13,19 @@
 
 <script lang="ts" setup>
 definePageMeta({
-  middleware: ["restricted-site"],
+  middleware: ["admin"],
 });
-
-import { Carrier } from "~/@types/api/carrier";
 
 const { $api } = useNuxtApp();
 const carrierApi = carrierRepository($api);
 const userApi = userRepository($api);
 
-const { data: services } = useAsyncData("carrier-services", carrierApi.getAllCarrierServices);
-const { data: users } = useAsyncData("carrier-users", userApi.getAllUsers);
-const { data: categoryOptions } = useAsyncData("carrier-categories", carrierApi.getAllCarrierCategories);
-const { data: dockingAccessOptions } = useAsyncData("carrier-docking-access", carrierApi.getCarrierDockingAccessOptions);
+const { data: services } = useAsyncData("carrier-services", () => carrierApi.getServices());
+const { data: users } = useAsyncData("carrier-users", () => userApi.getAllUsers());
+const { data: categoryOptions } = useAsyncData("carrier-categories", () => carrierApi.getCategories());
+const { data: dockingAccessOptions } = useAsyncData("carrier-docking-access", () => carrierApi.getDockingAccessOptions());
 
-const carrier = ref<Carrier>(new Carrier());
+const carrier = ref<Carrier>(emptyCarrier());
 const edit = ref(true);
 </script>
 

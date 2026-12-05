@@ -4,6 +4,11 @@ export const usePersistentStore = defineStore("persistent", {
   state: () => ({
     sidebarOpen: true,
     isDesktopApp: false,
+    /**
+     * Non-secret hint that this browser probably holds a refresh cookie. Lets anonymous
+     * visitors skip the refresh round-trip on every page load.
+     */
+    mightHaveSession: false,
   }),
   actions: {
     setSidebarOpen(open: boolean) {
@@ -11,6 +16,9 @@ export const usePersistentStore = defineStore("persistent", {
     },
     setIsDesktopApp(isDesktop: boolean) {
       this.isDesktopApp = isDesktop;
+    },
+    setMightHaveSession(value: boolean) {
+      this.mightHaveSession = value;
     },
   },
   persist: {

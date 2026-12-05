@@ -14,21 +14,20 @@
 </template>
 
 <script lang="ts" setup>
+// Interim adaptation to the new auth layer; the full login flow (OTP step, activation,
+// passkeys) is rebuilt in the login page rework.
 import { toast } from "vue-sonner";
 import { z } from "zod";
 
-const router = useRouter();
-const session = useSessionStore();
-const store = useUserStore();
-const { $api } = useNuxtApp();
-const auth = authRepository($api);
-const user = userRepository($api);
+const route = useRoute();
+const { login, loginWithDiscord: startDiscordLogin } = useAuth();
+const { toastError } = useApiError();
+const { $localeRoute } = useNuxtApp();
 
 const formSchema = toTypedSchema(
   z.object({
     email: z.string().email(),
-    password: z.string().min(8),
-    otp: z.string().optional().nullable().default(null),
+    password: z.string().min(1),
   })
 );
 
@@ -38,41 +37,19 @@ const form = useForm({
 
 const onSubmit = form.handleSubmit(async (values) => {
   try {
-    var response = await auth.login(values);
-    if (response) {
-      session.setSession(response);
-      await setUser();
-      toast.success("Login success");
-      if (router.currentRoute.value.query.redirect) {
-        router.push({
-          path: router.currentRoute.value.query.redirect as string,
-          replace: true,
-        });
-      } else if (router.currentRoute.value.name === "login") {
-        router.push({ name: "index", replace: true });
-      }
-    }
-  } catch (e) {
-    toast.error("Login failed");
+    await login(values);
+    toast.success("Login success");
+    await navigateTo(safeRedirectTarget(route.query.redirect) ?? $localeRoute({ name: "index" }), { replace: true });
+  } catch (error) {
+    toastError(error);
   }
 });
 
 const loginWithDiscord = async () => {
   try {
-    var response = await auth.beginDiscordLogin("http://localhost:3000/auth/callbacks/discord");
-    if (response && response.url) {
-      toast.success("Login with Discord success");
-      window.location.href = response.url;
-    }
-  } catch (e) {
-    toast.error("Login failed");
+    await startDiscordLogin(safeRedirectTarget(route.query.redirect) ?? undefined);
+  } catch (error) {
+    toastError(error);
   }
 };
-
-async function setUser() {
-  const usr = await user.getMe();
-  store.setUser(usr);
-}
 </script>
-
-<style lang="scss" scoped></style>

@@ -15,7 +15,11 @@
 </template>
 
 <script lang="ts" setup>
-var { user } = useUserStore();
+definePageMeta({
+  middleware: ["auth"],
+});
+
+const { user } = useAuth();
 
 useHead({
   title: "Profile | Ruehrstaat Squadron",

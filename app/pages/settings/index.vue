@@ -3,6 +3,10 @@
 </template>
 
 <script lang="ts" setup>
+definePageMeta({
+  middleware: ["auth"],
+});
+
 useHead({
   title: "Settings | Ruehrstaat Squadron",
   meta: [

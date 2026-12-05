@@ -1,7 +1,10 @@
 <template>
-  <div class="w-full flex flex-row items-center justify-between gap-5">
-    <h2 class="text-2xl font-bold text-center">Login wird verarbeitet...</h2>
-    <DefaultLoader :size="25" />
+  <div class="flex items-center gap-5" role="status">
+    <DefaultLoader :size="32" />
+    <div>
+      <HudSectionLabel code="OAUTH">Discord</HudSectionLabel>
+      <p class="mt-2 font-headline text-lg font-semibold uppercase tracking-wide">{{ $t("processing") }}</p>
+    </div>
   </div>
 </template>
 
@@ -10,39 +13,29 @@ import { toast } from "vue-sonner";
 
 definePageMeta({
   layout: "centered",
-  title: "Login weiterleitung",
 });
 
+// The API's Discord callback has set the refresh cookie (or not) and sent us here with ?success=.
 const route = useRoute();
-const router = useRouter();
-const sessionStore = useSessionStore();
-const userStore = useUserStore();
-const { $api } = useNuxtApp();
-const user = userRepository($api);
+const { completeDiscordLogin } = useAuth();
+const { $localeRoute, $ts } = useNuxtApp();
 
-if (route.query.success == "false") {
-  toast.error("Login fehlgeschlagen");
-  router.replace({ name: "login" });
-} else {
-  var base64encodedSessionToken = route.query.tokend?.toString();
-  if (base64encodedSessionToken == undefined) {
-    toast.error("Login fehlgeschlagen");
-    router.replace({ name: "login" });
-  } else {
-    try {
-      var sessionTokenJSONString = atob(base64encodedSessionToken);
-      var sessionToken = JSON.parse(sessionTokenJSONString) as SessionToken;
-      sessionStore.setSession(sessionToken);
-      var usr = await user.getMe();
-      userStore.setUser(usr);
-      toast.success("Login erfolgreich");
-      router.replace({ name: "index" });
-    } catch (e) {
-      toast.error("Login fehlgeschlagen");
-      router.replace({ name: "login" });
+useHead({ title: () => `${$ts("title")} | Ruehrstaat Squadron` });
+
+onMounted(async () => {
+  let returnTo: string | null = null;
+  try {
+    const result = await completeDiscordLogin(route.query.success === "true");
+    returnTo = safeRedirectTarget(result.returnTo);
+    if (result.user) {
+      toast.success($ts("success"));
+      await navigateTo(returnTo ?? $localeRoute({ name: "index" }), { replace: true });
+      return;
     }
+  } catch {
+    // Falls through to the failure path below.
   }
-}
+  toast.error($ts("failed"));
+  await navigateTo($localeRoute({ name: "login", query: returnTo ? { redirect: returnTo } : {} }), { replace: true });
+});
 </script>
-
-<style lang="scss" scoped></style>

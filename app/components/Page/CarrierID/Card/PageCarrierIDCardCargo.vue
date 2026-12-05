@@ -4,7 +4,7 @@
       <CardTitle>{{ $t("card-titles.cargo") }}</CardTitle>
     </CardHeader>
     <CardContent>
-      <DefaultProgressData :progress="(carrier.cargoUsed / carrier.cargoSpace) * 100" :data-string="carrier.cargoUsed + 't / ' + carrier.cargoSpace + 't'" color="var(--secondary)" />
+      <DefaultProgressData :progress="carrier.cargoSpace ? ((carrier.cargoUsed ?? 0) / carrier.cargoSpace) * 100 : 0" :data-string="(carrier.cargoUsed ?? 0) + 't / ' + (carrier.cargoSpace ?? 0) + 't'" />
     </CardContent>
     <CardFooter>
       <div class="text-sm text-muted-foreground">

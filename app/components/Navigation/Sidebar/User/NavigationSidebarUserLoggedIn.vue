@@ -35,24 +35,16 @@ defineProps<{
   expanded: boolean;
 }>();
 
-const app = useNuxtApp();
-
-const { $api } = useNuxtApp();
-const authRep = authRepository($api);
-const session = useSessionStore();
-const store = useUserStore();
+const { logout: endSession } = useAuth();
+const { $ts } = useI18n();
 
 const logout = async () => {
   try {
-    await authRep.logout();
-    session.setSession(null);
-    store.setUser(null);
-    toast.success("Logout success");
-    await app.callHook("auth:logout");
-  } catch (e) {
-    toast.error("Logout failed");
+    await endSession();
+    toast.success($ts("layout-default.toasts.logged-out"));
+  } catch {
+    // The local session is gone either way; the server-side one expires on its own.
+    toast.success($ts("layout-default.toasts.logged-out"));
   }
 };
 </script>
-
-<style lang="scss" scoped></style>

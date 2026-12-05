@@ -1,20 +1,69 @@
 declare global {
+  /** Ordered from highest to lowest; `none` = not ranked. */
+  type SquadronRank = "ruehrer" | "vize-ruehrer" | "loeffler" | "bruehwuerfel" | "brei" | "none";
+
+  /** `UserSerializer`; `isAdmin` / `isBanned` only with `?full=true`. */
   type User = {
     id: string;
     email: string;
     nickname: string;
     cmdrName: string;
-    password: string;
-    isAdmin: boolean;
-    locale: string;
-    isBanned: boolean;
     isActivated: boolean;
-    activationtoken: string;
-    passwordresettoken: string;
-    emailchangetoken: string;
-    newemail: string;
-    discordid: string;
-    discordname: string;
-    squadronRank?: string;
+    /** TOTP set up but not yet verified with a first code. */
+    isTotpJustActive: boolean;
+    hasTotp: boolean;
+    /** Discord username, empty/null when not linked. */
+    linkedDiscord: string | null;
+    squadronRank: SquadronRank;
+    isSquadronMember: boolean;
+    isAdmin?: boolean;
+    isBanned?: boolean;
+  };
+
+  /** Limited user, as listed publicly. */
+  type CommanderSummary = {
+    cmdrName: string;
+    squadronRank: SquadronRank;
+  };
+
+  type CommanderGroup = {
+    squadronRank: SquadronRank;
+    users: CommanderSummary[];
+  };
+
+  type EditUserBody = {
+    email?: string;
+    nickname?: string;
+    cmdrName?: string;
+    isBanned?: boolean;
+    isAdmin?: boolean;
+  };
+
+  type AdminCreateUserBody = {
+    email: string;
+    nickname: string;
+    cmdrName: string;
+    password: string;
+    isAdmin?: boolean;
+  };
+
+  type ChangePasswordBody = {
+    oldPassword: string;
+    newPassword: string;
+    otp?: string;
+  };
+
+  type ChangeEmailRequestBody = {
+    newEmail: string;
+    password: string;
+    otp?: string;
+  };
+
+  type ResetPasswordBody = {
+    resetToken: string;
+    password: string;
+    otp?: string;
   };
 }
+
+export {};

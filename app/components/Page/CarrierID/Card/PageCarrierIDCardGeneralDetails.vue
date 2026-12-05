@@ -74,7 +74,6 @@
 </template>
 
 <script lang="ts" setup>
-import { Carrier } from "~/@types/api/carrier";
 const model = defineModel<Carrier>({ required: true });
 defineProps({
   edit: {
