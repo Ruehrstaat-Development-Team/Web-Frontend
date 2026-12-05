@@ -15,5 +15,6 @@ declare global {
     newemail: string;
     discordid: string;
     discordname: string;
+    squadronRank?: string;
   };
 }

@@ -14,13 +14,17 @@
       "toggle-language": "Sprache wechseln",
       "dark": "Dunkel",
       "light": "Hell",
-      "system": "System"
+      "system": "System",
+      "profile": "Profil",
+      "guest": "Gast",
+      "not-signed-in": "Nicht angemeldet"
     }
   },
   "layout-centered": {
     "menu": {
       "home": "Zurück zur Startseite"
-    }
+    },
+    "terminal": "Gesicherter Zugang"
   },
   "common": {
     "edit": "Bearbeiten",
@@ -29,7 +33,8 @@
     "cancel": "Abbrechen",
     "confirm": "Bestätigen",
     "close": "Schließen",
-    "create": "Erstellen"
+    "create": "Erstellen",
+    "back": "Zurück"
   },
   "validation": {
     "required": "Dieses Feld ist erforderlich.",
@@ -43,5 +48,17 @@
     "info": {
       "restricted-site": "Diese Seite ist nur für Administratoren zugänglich."
     }
+  },
+  "placeholder": {
+    "status": "In Entwicklung",
+    "title": "Demnächst verfügbar",
+    "description": "Dieser Bereich befindet sich noch im Aufbau. Schau bald wieder vorbei."
+  },
+  "ranks": {
+    "ruehrer": "Rührer",
+    "vize-ruehrer": "Vize-Rührer",
+    "loeffler": "Löffler",
+    "bruehwuerfel": "Brühwürfel",
+    "brei": "Brei"
   }
 }

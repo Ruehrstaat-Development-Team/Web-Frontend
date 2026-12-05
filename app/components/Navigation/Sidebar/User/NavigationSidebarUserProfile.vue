@@ -1,20 +1,26 @@
 <template>
-  <div class="flex flex-row items-center gap-3 w-full">
-    <div class="flex items-center justify-center bg-primary text-primary-foreground rounded-sm p-1 size-7 min-h-7 min-w-7 align-middle">
-      <LucideUser :size="16" />
+  <div class="flex w-full min-w-0 items-center gap-3">
+    <div class="flex size-9 shrink-0 items-center justify-center bg-primary/15 text-highlight hud-chamfer-sm group-data-[collapsible=icon]:size-8">
+      <LucideUser v-if="user" :size="16" aria-hidden="true" />
+      <LucideUserRoundX v-else :size="16" aria-hidden="true" />
     </div>
-    <span class="grow flex flex-col justify-center items-start">
-      <span class="leading-none whitespace-nowrap text-sm max-w-36 overflow-hidden text-ellipsis">{{ user?.nickname }}</span>
-      <span class="text-xs text-muted-foreground max-w-36 overflow-hidden text-ellipsis">{{ user?.email }}</span>
+    <span v-if="expanded" class="flex min-w-0 grow flex-col items-start text-left">
+      <span class="w-full truncate font-headline text-sm font-semibold uppercase tracking-[0.06em] text-sidebar-accent-foreground">
+        {{ user ? user.cmdrName || user.nickname : $t("layout-default.menu.guest") }}
+      </span>
+      <span class="hud-label w-full truncate text-[0.625rem] text-sidebar-muted-foreground">
+        <template v-if="user">{{ user.squadronRank ? $t("ranks." + user.squadronRank) : user.nickname }}</template>
+        <template v-else>{{ $t("layout-default.menu.not-signed-in") }}</template>
+      </span>
     </span>
-    <slot />
+    <slot v-if="expanded" />
   </div>
 </template>
 
 <script lang="ts" setup>
-defineProps({
-  user: Object as PropType<User>,
-});
+// The "operator" block: avatar tile, commander name and squadron rank.
+defineProps<{
+  user?: User | null;
+  expanded?: boolean;
+}>();
 </script>
-
-<style lang="scss" scoped></style>

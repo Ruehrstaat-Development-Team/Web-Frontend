@@ -1,34 +1,55 @@
 <template>
-  <div
-    class="bg-transparent flex flex-row p-2 items-center fixed top-0 z-10 h-12.5 header transition-width duration-200 ease-linear"
-    :class="{
-      open: persistentStore.sidebarOpen,
-      closed: !persistentStore.sidebarOpen,
-    }"
-  >
-    <SidebarTrigger />
-  </div>
-  <div class="relative mx-auto overflow-hidden mt-8 maxWidth" :class="maxWidth">
-    <ThemeImage class="w-full h-44 rounded-lg shadow-md" dark_src="/BackgroundDark.webp" light_src="/BackgroundLight.webp" alt="Ruehrstaat Squadron Banner Background" />
-    <i18n-link :to="{ name: backNavigationName }" v-if="backNavigationName" class="absolute top-0 left-0 p-5">
-      <LucideArrowLeft class="text-white" />
+  <header class="relative mx-auto pt-16 maxWidth" :class="maxWidth">
+    <i18n-link v-if="backNavigationName" :to="{ name: backNavigationName }" :class="cn(buttonVariants({ variant: 'tertiary', size: 'sm' }), 'mb-6 px-0')">
+      <LucideArrowLeft aria-hidden="true" />
+      {{ $t("common.back") }}
     </i18n-link>
-    <h1 class="text-4xl font-semibold font-[Primal] mt-5 absolute bottom-0 left-0 text-white p-5">
-      {{ pageTitle }}
-    </h1>
-    <slot name="header-image" />
-    <div class="flex flex-row items-center justify-start absolute bottom-0 right-0 p-5 gap-2">
-      <slot name="buttons" />
+    <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <div class="min-w-0">
+        <HudSectionLabel v-if="label" :code="labelCode" class="mb-4">{{ label }}</HudSectionLabel>
+        <h1 class="font-headline text-4xl font-bold uppercase leading-[0.95] tracking-tight text-foreground break-words sm:text-5xl lg:text-6xl">
+          {{ pageTitle }}
+        </h1>
+        <p v-if="description" class="mt-5 max-w-2xl text-base text-muted-foreground">
+          {{ description }}
+        </p>
+      </div>
+      <div v-if="$slots.readout || $slots.buttons" class="flex shrink-0 flex-col items-start gap-4 md:items-end">
+        <slot name="readout" />
+        <div v-if="$slots.buttons" class="flex flex-wrap items-center gap-2">
+          <slot name="buttons" />
+        </div>
+      </div>
     </div>
-  </div>
+    <div class="mt-8 flex items-center gap-1" aria-hidden="true">
+      <div class="hud-powerbar flex-1 opacity-70" />
+      <div class="h-0.5 w-6 bg-primary/40" />
+      <div class="h-0.5 w-2 bg-primary/20" />
+    </div>
+  </header>
 </template>
 
 <script lang="ts" setup>
-const persistentStore = usePersistentStore();
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
+
+// Stitch page header: section kicker, large uppercase title, optional readout on the right.
 defineProps({
   pageTitle: {
     type: String,
     required: true,
+  },
+  label: {
+    type: String,
+    default: null,
+  },
+  labelCode: {
+    type: String,
+    default: undefined,
+  },
+  description: {
+    type: String,
+    default: null,
   },
   maxWidth: {
     type: String,
@@ -42,38 +63,6 @@ defineProps({
 </script>
 
 <style lang="scss" scoped>
-.progress {
-  animation: progress 1s infinite linear;
-}
-
-.left-right {
-  transform-origin: 0% 50%;
-}
-@keyframes progress {
-  0% {
-    transform: translateX(-10px) scaleX(0);
-  }
-  40% {
-    transform: translateX(0) scaleX(0.6);
-  }
-  100% {
-    transform: translateX(calc(100% + 20px)) scaleX(0.3);
-  }
-}
-@media (max-width: 768px) {
-  .header {
-    width: 100%;
-  }
-}
-@media (min-width: 769px) {
-  .header.open {
-    width: calc(100% - var(--sidebar-width));
-  }
-  .header.closed {
-    width: calc(100% - var(--sidebar-width-icon));
-  }
-}
-
 .maxWidth {
   max-width: calc(90% - calc(var(--spacing) * 7));
 }

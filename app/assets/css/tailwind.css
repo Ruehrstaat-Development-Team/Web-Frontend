@@ -1,133 +1,165 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* @nuxtjs/color-mode toggles `.dark` / `.light` on <html>; without this `dark:` would follow the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * "Tactical Void" design tokens (see stitch/event_horizon_2/DESIGN.md).
+ * Surfaces are layered tonally instead of separated by borders:
+ *   background < surface (sidebar) < card < muted < popover / secondary
+ * `primary` is the brand violet used for fills; `highlight` is the readable
+ * accent for text, icons and active states on the current background.
+ */
+
+/* Light: "daylight" variant of the same system, cool slate with the violet signal. */
 :root {
-  --background: hsl(268 30% 90%);
-  --foreground: hsl(222.2 84% 4.9%);
+  --background: #eef0f4;
+  --foreground: #141821;
 
-  --muted: hsl(210 40% 96.1%);
-  --muted-foreground: hsl(215.4 16.3% 46.9%);
+  --surface: #e4e7ed;
+  --surface-bright: #d6dbe4;
 
-  --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(222.2 84% 4.9%);
+  --card: #f8f9fb;
+  --card-foreground: #141821;
 
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(222.2 84% 4.9%);
+  --muted: #e1e5ec;
+  --muted-foreground: #586172;
 
-  --border: hsl(214.3 31.8% 91.4%);
-  --input: hsl(214.3 31.8% 91.4%);
+  --popover: #ffffff;
+  --popover-foreground: #141821;
 
-  --button: hsl(268 70% 90%);
-  --button-foreground: hsl(210 40% 2%);
+  --border: rgb(66 72 84 / 0.16);
+  --input: #8b93a3;
 
-  --primary: hsl(268 70% 50%);
-  --primary-foreground: hsl(222.2 47.4% 100%);
+  --primary: #7a26d9;
+  --primary-strong: #6200bc;
+  --primary-foreground: #ffffff;
+  --highlight: #6519c0;
 
-  --secondary: hsl(59 80% 60%);
-  --secondary-foreground: hsl(210 40% 0%);
+  --secondary: #d6dbe4;
+  --secondary-foreground: #141821;
 
-  --accent: hsl(210 40% 96.1%);
-  --accent-foreground: hsl(222.2 47.4% 11.2%);
+  --accent: #e5def3;
+  --accent-foreground: #4f1496;
 
-  --destructive: hsl(0 90.2% 37.5%);
-  --destructive-foreground: hsl(210 50% 98%);
+  --destructive: #b4233f;
+  --destructive-foreground: #ffffff;
+  --destructive-container: #f8d7dd;
+  --destructive-container-foreground: #8a1a30;
 
-  --ring: hsl(222.2 84% 4.9%);
+  --success: #17794b;
+  --warning: #9a5a00;
+  --amber: #e09e00;
 
-  --radius: 0.5rem;
+  --ring: #7a26d9;
+  --radius: 0rem;
 
-  --sidebar-background: hsl(268 20% 91%);
-  --sidebar-foreground: hsl(240 5.3% 26.1%);
-  --sidebar-primary: hsl(268 20% 91%);
-  --sidebar-primary-foreground: hsl(0 0% 98%);
-  --sidebar-accent: hsl(268, 80%, 83%);
-  --sidebar-accent-foreground: hsl(268 80% 30%);
-  --sidebar-muted: hsl(240 50% 85%);
-  --sidebar-muted-foreground: hsl(240 3.8% 46.1%);
-  --sidebar-border: hsl(268 40% 80%);
-  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --grid-line: rgb(122 38 217 / 0.05);
+  --scanline: rgb(20 24 33 / 0.025);
+
+  --sidebar-background: #e4e7ed;
+  --sidebar-foreground: #3f4757;
+  --sidebar-primary: #7a26d9;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgb(122 38 217 / 0.12);
+  --sidebar-accent-foreground: #5214a3;
+  --sidebar-muted: #d9dde5;
+  --sidebar-muted-foreground: #677084;
+  --sidebar-border: rgb(66 72 84 / 0.14);
+  --sidebar-ring: #7a26d9;
 
   [data-rich-colors="true"][data-sonner-toast] {
-    /*TODO: Find out how to set Theme variable in '''layouts/default.vue''' sonner from colorMode*/
-    --success-bg: hsl(110, 69%, 87%);
-    --success-border: hsl(110, 48%, 75%);
-    --success-text: hsl(120 100% 5%);
+    --success-bg: #e3f4ea;
+    --success-border: #9fd6b7;
+    --success-text: #0f5132;
 
-    --warning-bg: hsl(41, 84%, 87%);
-    --warning-border: hsl(40, 58%, 67%);
-    --warning-text: hsl(40 100% 5%);
+    --warning-bg: #fbefd9;
+    --warning-border: #e8c27c;
+    --warning-text: #6a3d00;
 
-    --error-bg: hsl(0, 100%, 84%);
-    --error-border: hsl(0, 97%, 75%);
-    --error-text: hsl(0, 100%, 2%);
+    --error-bg: #f8d7dd;
+    --error-border: #eb9aa8;
+    --error-text: #6e1023;
 
-    --info-bg: hsl(209, 89%, 89%);
-    --info-border: hsl(210, 86%, 80%);
-    --info-text: hsl(210 100% 5%);
+    --info-bg: #ebe1f8;
+    --info-border: #c4a6ec;
+    --info-text: #41107e;
   }
 }
 
+/* Dark: the stitch palette as designed. */
 .dark {
-  --background: hsl(268 30% 2%);
-  --foreground: hsl(210 40% 98%);
+  --background: #0c0e12;
+  --foreground: #e0e5f5;
 
-  --muted: hsl(268 35% 20%);
-  --muted-foreground: hsl(215 20.2% 70.1%);
+  --surface: #111319;
+  --surface-bright: #252c3a;
 
-  --popover: hsl(268 15% 13%);
-  --popover-foreground: hsl(210 40% 100%);
+  --card: #161a21;
+  --card-foreground: #e0e5f5;
 
-  --card: hsl(268 20% 10%);
-  --card-foreground: hsl(210 40% 98%);
+  --muted: #1b2029;
+  --muted-foreground: #a5abb9;
 
-  --border: hsl(267, 20%, 18%);
-  --input: hsl(217.2 32.6% 17.5%);
+  --popover: #202631;
+  --popover-foreground: #e0e5f5;
 
-  --button: hsl(268 15% 40%);
-  --button-foreground: hsl(210 40% 98%);
+  --border: rgb(111 117 131 / 0.22);
+  --input: #6f7583;
 
-  --primary: hsl(268 70% 50%);
-  --primary-foreground: hsl(222.2 47.4% 100%);
+  --primary: #7a26d9;
+  --primary-strong: #6200bc;
+  --primary-foreground: #f3e9ff;
+  --highlight: #d8b9ff;
 
-  --secondary: hsl(59 100% 65%);
-  --secondary-foreground: hsl(210 40% 0%);
+  --secondary: #252c3a;
+  --secondary-foreground: #e0e5f5;
 
-  --accent: hsl(268 32.6% 17.5%);
-  --accent-foreground: hsl(210 40% 98%);
+  --accent: #1f2531;
+  --accent-foreground: #d8b9ff;
 
-  --destructive: hsl(0 80.8% 45%);
-  --destructive-foreground: hsl(210 40% 98%);
+  --destructive: #ec7c8a;
+  --destructive-foreground: #2b0510;
+  --destructive-container: #7f2737;
+  --destructive-container-foreground: #ffc2ca;
 
-  --ring: hsl(212.7 26.8% 83.9%);
+  --success: #6fdc9c;
+  --warning: #ffb300;
+  --amber: #ffb300;
 
-  --sidebar-background: hsl(268, 30%, 3.5%);
-  --sidebar-foreground: hsl(240 4.8% 95.9%);
-  --sidebar-primary: hsl(263, 30%, 3.5%);
-  --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(255, 42%, 21%);
-  --sidebar-accent-foreground: hsl(266, 100%, 77%);
-  --sidebar-muted: hsl(240, 24%, 26%);
-  --sidebar-muted-foreground: hsl(240, 4%, 62%);
-  --sidebar-border: hsl(268 80% 25%);
-  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --ring: #d8b9ff;
+
+  --grid-line: rgb(122 38 217 / 0.035);
+  --scanline: rgb(0 0 0 / 0.09);
+
+  --sidebar-background: #111319;
+  --sidebar-foreground: #a5abb9;
+  --sidebar-primary: #7a26d9;
+  --sidebar-primary-foreground: #f3e9ff;
+  --sidebar-accent: rgb(122 38 217 / 0.16);
+  --sidebar-accent-foreground: #d8b9ff;
+  --sidebar-muted: #1b2029;
+  --sidebar-muted-foreground: #8a91a0;
+  --sidebar-border: rgb(111 117 131 / 0.16);
+  --sidebar-ring: #d8b9ff;
 
   [data-rich-colors="true"][data-sonner-toast] {
-    /*TODO: Find out how to set Theme variable in '''layouts/default.vue''' sonner from colorMode*/
-    --success-bg: hsl(109, 95%, 9%);
-    --success-border: hsl(110, 100%, 16%);
-    --success-text: hsl(120 100% 95%);
+    --success-bg: #10241a;
+    --success-border: #1e4a33;
+    --success-text: #b8f0cf;
 
-    --warning-bg: hsl(40, 79%, 13%);
-    --warning-border: hsl(40, 96%, 18%);
-    --warning-text: hsl(40 100% 95%);
+    --warning-bg: #2a2010;
+    --warning-border: #5a4110;
+    --warning-text: #ffe1a3;
 
-    --error-bg: hsl(0, 94%, 12%);
-    --error-border: hsl(0, 96%, 19%);
-    --error-text: hsl(0 100% 95%);
+    --error-bg: #2a1117;
+    --error-border: #7f2737;
+    --error-text: #ffc2ca;
 
-    --info-bg: hsl(210, 46%, 11%);
-    --info-border: hsl(210, 98%, 17%);
-    --info-text: hsl(210 100% 95%);
+    --info-bg: #1d1530;
+    --info-border: #4b2a80;
+    --info-text: #e3cbff;
   }
 }
 
@@ -136,8 +168,38 @@
     @apply border-border;
   }
 
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased hud-grid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-headline);
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* Faint CRT scanlines across the whole viewport (dark only). */
+  html.dark body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    background-image: repeating-linear-gradient(0deg, transparent 0 2px, var(--scanline) 2px 3px);
   }
 }
 
@@ -151,14 +213,30 @@
   src: url("/BitcountGridSingle-Variable.ttf") format("truetype");
 }
 
-@theme inline {
+/* Industrial: no rounded corners anywhere. `rounded-full` (dots, avatars) is unaffected. */
+@theme {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+}
 
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
   --font-bitcount: "BitcountGrid", sans-serif;
   --font-bitcount--font-variation-settings: "WGHT" 300, "ELSH" 52;
 
-
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-bright: var(--surface-bright);
 
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -171,11 +249,11 @@
 
   --color-border: var(--border);
   --color-input: var(--input);
-  --color-button: var(--button);
-  --color-button-foreground: var(--button-foreground);
 
   --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
   --color-primary-foreground: var(--primary-foreground);
+  --color-highlight: var(--highlight);
 
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -185,10 +263,16 @@
 
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-container: var(--destructive-container);
+  --color-destructive-container-foreground: var(--destructive-container-foreground);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-amber: var(--amber);
 
   --color-ring: var(--ring);
-  --color-radius: var(--radius);
 
+  --color-sidebar: var(--sidebar-background);
   --color-sidebar-background: var(--sidebar-background);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -215,4 +299,74 @@
   --color-info-bg: var(--info-bg);
   --color-info-border: var(--info-border);
   --color-info-text: var(--info-text);
+}
+
+/* ---------------------------------------------------------------------------
+ * HUD utilities
+ * ------------------------------------------------------------------------- */
+
+/* Small uppercase metadata label ("■ OPERATIONAL COMMAND"). */
+@utility hud-label {
+  font-family: var(--font-headline);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Numbers that should read like a live instrument readout. */
+@utility hud-readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* 2px violet "power rail" on the leading edge of high-priority panels. */
+@utility hud-rail {
+  box-shadow: inset 2px 0 0 0 var(--primary);
+}
+
+/* Chamfered corners (top-right and bottom-left), the system's only "shape". */
+@utility hud-chamfer {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+@utility hud-chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+
+/* Holographic floating surface. */
+@utility hud-glass {
+  background-color: color-mix(in oklab, var(--card) 72%, transparent);
+  backdrop-filter: blur(20px);
+}
+
+/* 135° CTA gradient, "light hitting a glass display". */
+@utility hud-gradient {
+  background-image: linear-gradient(135deg, var(--primary), var(--primary-strong));
+}
+
+/* Restrained glow reserved for active / hovered critical elements. */
+@utility hud-glow {
+  box-shadow: 0 0 20px -4px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+
+/* Faint 20px blueprint grid. */
+@utility hud-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Scanline texture for large surfaces. */
+@utility hud-scanlines {
+  background-image: repeating-linear-gradient(0deg, transparent 0 2px, var(--scanline) 2px 3px);
+}
+
+/* Thin "active power" status bar along the edge of a module. */
+@utility hud-powerbar {
+  height: 2px;
+  background-image: linear-gradient(90deg, var(--primary), transparent);
 }

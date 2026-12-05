@@ -1,10 +1,10 @@
 <template>
-  <div>
-    <p class="text-sm font-medium text-muted-foreground">
+  <div class="min-w-0">
+    <p class="hud-label text-muted-foreground">
       {{ label }}
     </p>
-    <p class="text-lg font-semibold text-card-foreground">
-      {{ value }}
+    <p class="mt-1 truncate text-base font-medium text-card-foreground">
+      {{ value || "—" }}
     </p>
   </div>
 </template>
@@ -21,5 +21,3 @@ defineProps({
   },
 });
 </script>
-
-<style lang="scss" scoped></style>

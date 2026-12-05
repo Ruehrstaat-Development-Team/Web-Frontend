@@ -2,12 +2,16 @@
   <SidebarProvider @update:open="openUpdated" :default-open="persistentStore.sidebarOpen">
     <NavigationSidebar />
     <main
-      class="relative transition-width duration-300 mb-4 overflow-hidden @container/main"
+      class="relative min-h-svh pb-16 transition-[width] duration-200 ease-linear @container/main"
       :class="{
         open: persistentStore.sidebarOpen,
         closed: !persistentStore.sidebarOpen,
       }"
     >
+      <!-- Fixed without left/right: stays at the start edge of <main>, next to the sidebar. -->
+      <div class="pointer-events-none fixed top-0 z-20 p-2">
+        <SidebarTrigger class="pointer-events-auto hud-glass" />
+      </div>
       <slot />
     </main>
   </SidebarProvider>

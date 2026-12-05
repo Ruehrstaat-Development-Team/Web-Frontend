@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <svg viewBox="0 0 32 32" :width="size" :height="size">
+  <div class="loader text-highlight" role="status">
+    <svg viewBox="0 0 32 32" :width="size" :height="size" aria-hidden="true">
       <circle id="spinner" cx="16" cy="16" r="14" fill="none"></circle>
     </svg>
   </div>
@@ -18,7 +18,8 @@ defineProps({
 <style lang="scss" scoped>
 .loader #spinner {
   box-sizing: border-box;
-  stroke: #ffffff;
+  stroke: currentColor;
+  stroke-linecap: square;
   stroke-width: 3px;
   -webkit-transform-origin: 50%;
   transform-origin: 50%;

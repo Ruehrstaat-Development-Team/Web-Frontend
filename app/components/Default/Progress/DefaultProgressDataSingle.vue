@@ -1,17 +1,17 @@
 <template>
   <div>
-    <div class="w-full h-8 bg-muted rounded-sm overflow-hidden relative">
-      <div :style="{ width: progress + '%', background: color }" class="h-full transition-all duration-300 ease-in-out overflow-hidden" :class="{ 'bg-primary': color === null }"></div>
+    <div class="mb-2 flex items-baseline justify-between gap-4">
+      <span v-if="dataString != null" class="hud-readout truncate text-sm text-foreground">{{ dataString }}</span>
+      <span class="hud-readout ml-auto text-sm text-highlight">{{ clamped.toFixed(1) }}%</span>
     </div>
-    <div class="w-full flex flex-row items-center justify-between mt-1">
-      <span class="text-xs text-muted-foreground" v-if="dataString != null">{{ dataString }}</span>
-      <span class="text-xs text-muted-foreground">{{ progress?.toFixed(2) }}%</span>
+    <div class="hud-bar relative h-1.5 w-full overflow-hidden bg-muted" role="progressbar" :aria-valuenow="Math.round(clamped)" aria-valuemin="0" aria-valuemax="100">
+      <div :style="{ width: clamped + '%', background: color ?? undefined }" class="h-full transition-[width] duration-500 ease-out" :class="{ 'hud-gradient': color === null }" />
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-defineProps({
+const props = defineProps({
   progress: {
     type: Number,
   },
@@ -24,6 +24,18 @@ defineProps({
     default: null,
   },
 });
+
+const clamped = computed(() => Math.min(100, Math.max(0, Number.isFinite(props.progress) ? (props.progress as number) : 0)));
 </script>
 
-<style lang="scss" scoped></style>
+<style scoped>
+/* 10% tick marks across the bar. */
+.hud-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--background) calc(10% - 1px) 10%);
+  opacity: 0.6;
+}
+</style>

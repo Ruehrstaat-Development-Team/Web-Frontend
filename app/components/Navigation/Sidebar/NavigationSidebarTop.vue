@@ -1,30 +1,6 @@
 <template>
-  <div
-    class="transition-[height,margin,width,border] duration-200 relative overflow-hidden bg-sidebar-background"
-    :class="{
-      'h-12 w-12': !open && !isMobile,
-      'h-20 m-0 w-72 rounded-none': open && !isMobile,
-      'h-20 w-full': open && isMobile,
-    }"
-  >
-    <ThemeImage class="w-72 h-20" dark_src="/BackgroundDark.webp" light_src="/BackgroundLight.webp" alt="Ruehrstaat Squadron Banner Background" v-if="colorMode.value != 'dark'"/>
-    <div
-      class="absolute top-0 left-auto ml-auto right-auto h-full flex flex-row items-center"
-      :class="{
-        'mr-auto w-fit justify-start': !isMobile,
-        'w-full justify-center': isMobile,
-      }"
-    >
-      <NuxtImg src="/LogoClean.webp" class="object-contain min-h-12 min-w-12 transition-[height,margin,width,border] duration-200 ease-linear" :class="{ 'size-12': !open, 'size-20': open }" />
-      <NuxtImg src="/LogoText.webp" class="h-8 object-contain min-h-8 w-40 min-w-40" />
-    </div>
-  </div>
+  <i18n-link :to="{ name: 'index' }" class="flex h-16 items-center gap-3 overflow-hidden px-3 outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+    <img src="/LogoMark.webp" alt="" width="32" height="32" class="size-8 shrink-0 object-contain group-data-[collapsible=icon]:size-7" />
+    <img src="/LogoTextSmall.webp" alt="Ruehrstaat Squadron" width="160" height="28" class="h-7 w-40 object-contain object-left brightness-0 opacity-80 dark:opacity-100 dark:brightness-100 group-data-[collapsible=icon]:hidden" />
+  </i18n-link>
 </template>
-
-<script lang="ts" setup>
-import { useSidebar } from "@/components/ui/sidebar";
-const { open, isMobile } = useSidebar();
-const colorMode = useColorMode();
-</script>
-
-<style lang="scss" scoped></style>

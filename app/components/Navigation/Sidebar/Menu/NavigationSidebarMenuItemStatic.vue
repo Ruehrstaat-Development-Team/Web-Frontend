@@ -1,7 +1,7 @@
 <template>
   <SidebarMenuItem>
-    <SidebarMenuButton :tooltip="item.title" :is-active="route.name?.toString().startsWith('localized-' + item.urlCompare) || route.name?.toString().startsWith(item.urlCompare)" as-child>
-      <i18n-link :to="item.location" class="w-full text-md! flex flex-row items-center py-5 pr-3 pl-3 rounded-none">
+    <SidebarMenuButton :tooltip="$ts(item.title)" :is-active="isActive" as-child>
+      <i18n-link :to="item.location">
         <component v-if="item.icon" :is="item.icon" />
         <span>{{ $t(item.title) }}</span>
       </i18n-link>
@@ -10,7 +10,7 @@
 </template>
 
 <script lang="ts" setup>
-defineProps({
+const props = defineProps({
   item: {
     type: Object as PropType<SidebarMenuItem>,
     required: true,
@@ -18,6 +18,8 @@ defineProps({
 });
 
 const route = useRoute();
+const isActive = computed(() => {
+  const name = route.name?.toString() ?? "";
+  return name.startsWith("localized-" + props.item.urlCompare) || name.startsWith(props.item.urlCompare);
+});
 </script>
-
-<style lang="scss" scoped></style>

@@ -1,35 +1,36 @@
 <template>
   <DropdownMenu>
-    <DropdownMenuTrigger class="w-full h-10">
-      <ClientOnly>
-        <Button variant="ghost" class="w-full justify-start hover:bg-gradient-to-r hover:from-sidebar-muted hover:to-sidebar-muted/20 hover:text-sidebar-foreground h-10">
-          <LucideMoon v-if="$colorMode.preference == 'dark'" />
-          <LucideSun v-else-if="$colorMode.preference == 'light'" />
-          <LucideMonitorCog v-else />
-          <span v-if="open">{{ $t("layout-default.menu.toggle-theme") }}</span>
-        </Button>
-      </ClientOnly>
+    <DropdownMenuTrigger as-child>
+      <Button variant="ghost" :size="showLabel ? 'default' : 'icon'" :class="cn('text-sidebar-foreground hover:bg-sidebar-muted hover:text-sidebar-accent-foreground', showLabel && 'w-full justify-start px-3')" :aria-label="$t('layout-default.menu.toggle-theme')">
+        <component :is="current.icon" />
+        <template v-if="showLabel">
+          <span>{{ $t("layout-default.menu.toggle-theme") }}</span>
+          <span class="hud-readout ml-auto text-[0.625rem] text-sidebar-muted-foreground">{{ $t(current.label) }}</span>
+        </template>
+      </Button>
     </DropdownMenuTrigger>
-    <DropdownMenuContent class="w-60">
-      <DropdownMenuItem @click="$colorMode.preference = 'dark'">
-        <LucideMoon />
-        <span>{{ $t("layout-default.menu.dark") }}</span>
-      </DropdownMenuItem>
-      <DropdownMenuItem @click="$colorMode.preference = 'light'">
-        <LucideSun />
-        <span>{{ $t("layout-default.menu.light") }}</span>
-      </DropdownMenuItem>
-      <DropdownMenuItem @click="$colorMode.preference = 'system'">
-        <LucideMonitorCog />
-        <span>{{ $t("layout-default.menu.system") }}</span>
-      </DropdownMenuItem>
+    <DropdownMenuContent class="w-56" :side="side" align="end">
+      <DropdownMenuRadioGroup :model-value="$colorMode.preference" @update:model-value="(value) => ($colorMode.preference = value as string)">
+        <DropdownMenuRadioItem v-for="option in options" :key="option.value" :value="option.value">
+          <component :is="option.icon" />
+          <span>{{ $t(option.label) }}</span>
+        </DropdownMenuRadioItem>
+      </DropdownMenuRadioGroup>
     </DropdownMenuContent>
   </DropdownMenu>
 </template>
 
 <script lang="ts" setup>
-import { useSidebar } from "@/components/ui/sidebar";
-const { open } = useSidebar();
-</script>
+import { LucideMonitorCog, LucideMoon, LucideSun } from "@lucide/vue";
+import { cn } from "@/lib/utils";
 
-<style lang="scss" scoped></style>
+withDefaults(defineProps<{ showLabel?: boolean; side?: "top" | "right" | "bottom" | "left" }>(), { showLabel: true, side: "right" });
+
+const colorMode = useColorMode();
+const options = [
+  { value: "dark", label: "layout-default.menu.dark", icon: LucideMoon },
+  { value: "light", label: "layout-default.menu.light", icon: LucideSun },
+  { value: "system", label: "layout-default.menu.system", icon: LucideMonitorCog },
+];
+const current = computed(() => options.find((option) => option.value === colorMode.preference) ?? options[2]!);
+</script>

@@ -3,23 +3,28 @@ import { cva, type VariantProps } from "class-variance-authority";
 export { default as Button } from "./Button.vue";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm cursor-pointer font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer font-headline text-xs font-semibold uppercase tracking-[0.14em] transition-[color,background-color,border-color,box-shadow,filter] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-button text-button-foreground shadow hover:bg-button/90",
-        primary: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-        outline: "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
+        // Neutral tonal button.
+        default: "bg-secondary text-secondary-foreground hover:bg-secondary/75",
+        // Main call to action: 135° violet gradient.
+        primary: "hud-gradient text-primary-foreground hover:brightness-110 hover:hud-glow",
+        // Ghost-bordered, glows on hover.
+        secondary: "border border-primary/40 bg-transparent text-highlight hover:border-primary hover:bg-primary/10 hover:hud-glow",
+        // Text-only console prompt: [ LABEL ]
+        tertiary: "text-highlight hover:text-foreground before:content-['['] after:content-[']']",
+        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        outline: "border border-border bg-transparent hover:bg-accent hover:text-accent-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "h-auto! px-0! font-sans text-sm font-medium normal-case tracking-normal text-highlight underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 px-3 text-xs",
-        lg: "h-10 px-8",
-        icon: "h-9 w-9",
+        default: "h-10 px-5",
+        sm: "h-8 px-3 text-[0.6875rem]",
+        lg: "h-12 px-8",
+        icon: "size-10",
       },
     },
     defaultVariants: {

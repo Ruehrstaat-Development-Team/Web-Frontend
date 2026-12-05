@@ -13,7 +13,13 @@ export default defineNuxtConfig({
   ssr: false,
   devtools: { enabled: true },
   sourcemap: { client: true },
-  css: ["~/assets/css/tailwind.css"],
+  css: [
+    // Self-hosted variable fonts (no third-party font CDN): body, headlines/labels, numeric readouts.
+    "@fontsource-variable/inter",
+    "@fontsource-variable/space-grotesk",
+    "@fontsource-variable/jetbrains-mono",
+    "~/assets/css/tailwind.css",
+  ],
   modules: [
     "shadcn-nuxt",
     "@nuxtjs/color-mode",

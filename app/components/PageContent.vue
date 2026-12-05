@@ -1,5 +1,5 @@
 <template>
-  <div class="pt-5 mx-auto maxWidth" :class="maxWidth">
+  <div class="pt-8 mx-auto maxWidth" :class="maxWidth">
     <slot />
   </div>
 </template>

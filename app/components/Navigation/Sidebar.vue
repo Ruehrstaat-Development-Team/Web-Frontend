@@ -1,29 +1,34 @@
 <template>
   <Sidebar collapsible="icon" class="overflow-hidden">
-    <SidebarHeader>
+    <SidebarHeader class="gap-0 border-b border-sidebar-border">
       <NavigationSidebarTop />
     </SidebarHeader>
-    <SidebarContent>
+    <SidebarContent class="pt-3">
       <SidebarGroup>
         <SidebarGroupContent>
-          <NavigationSidebarMenuItem v-for="item in navigationItems.items" :selected-item="item" />
+          <NavigationSidebarMenuItem v-for="item in navigationItems.items" :key="item.title" :selected-item="item" />
         </SidebarGroupContent>
       </SidebarGroup>
       <SidebarGroup class="mt-auto" v-if="persistentStore.isDesktopApp">
         <SidebarGroupContent>
-          <NavigationSidebarMenuItem v-for="item in navigationItems.bottomItems" :selected-item="item" />
+          <NavigationSidebarMenuItem v-for="item in navigationItems.bottomItems" :key="item.title" :selected-item="item" />
         </SidebarGroupContent>
       </SidebarGroup>
     </SidebarContent>
-    <SidebarFooter>
-      <NavigationSidebarUser />
+    <SidebarFooter class="border-t border-sidebar-border">
+      <NavigationSidebarUser :expanded="expanded" />
+      <ThemeModeSelector :show-label="expanded" />
+      <ThemeLanguageSelector :show-label="expanded" />
     </SidebarFooter>
   </Sidebar>
 </template>
 
 <script lang="ts" setup>
+import { useSidebar } from "@/components/ui/sidebar";
+
 const navigationItems = navigationMenu();
 const persistentStore = usePersistentStore();
+const { open, isMobile } = useSidebar();
+// The mobile sheet is always full width, whatever the desktop collapse state is.
+const expanded = computed(() => open.value || isMobile.value);
 </script>
-
-<style lang="scss" scoped></style>

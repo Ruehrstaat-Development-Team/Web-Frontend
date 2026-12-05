@@ -17,14 +17,14 @@
 .circle {
   width: 7px;
   height: 7px;
-  background-color: var(--color-secondary);
+  background-color: var(--color-success);
   position: absolute;
   top: 4px;
   left: 4px;
 }
 
 .ringring {
-  border: 3px solid var(--color-secondary);
+  border: 3px solid var(--color-success);
   border-radius: 0px;
   height: 15px;
   width: 15px;

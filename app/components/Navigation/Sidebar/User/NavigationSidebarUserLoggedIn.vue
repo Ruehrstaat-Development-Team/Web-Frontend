@@ -1,46 +1,39 @@
 <template>
   <DropdownMenu>
-    <DropdownMenuTrigger class="hover:bg-sidebar-accent rounded-md transition-[padding] duration-200" :class="{ 'p-2': open, 'p-[2px]': !open }">
-      <NavigationSidebarUserProfile :user="user">
-        <LucideChevronsUpDown :size="16" />
+    <DropdownMenuTrigger class="flex w-full cursor-pointer items-center px-3 py-1.5 outline-none transition-colors hover:bg-sidebar-muted focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-muted group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+      <NavigationSidebarUserProfile :user="user" :expanded="expanded">
+        <LucideChevronsUpDown :size="14" class="shrink-0 text-sidebar-muted-foreground" aria-hidden="true" />
       </NavigationSidebarUserProfile>
     </DropdownMenuTrigger>
-    <DropdownMenuContent class="w-60">
-      <DropdownMenuGroup>
-        <DropdownMenuItem>
-          <i18n-link :to="{ name: 'profile' }">
-            <NavigationSidebarUserProfile :user="user">
-              <LucideArrowUpRight :size="16" />
-            </NavigationSidebarUserProfile>
-          </i18n-link>
-        </DropdownMenuItem>
-      </DropdownMenuGroup>
+    <DropdownMenuContent class="w-60" side="right" align="end">
+      <DropdownMenuItem as-child>
+        <i18n-link :to="{ name: 'profile' }" class="flex w-full items-center gap-2">
+          <LucideUser :size="16" />
+          <span>{{ $t("layout-default.menu.profile") }}</span>
+        </i18n-link>
+      </DropdownMenuItem>
+      <DropdownMenuItem as-child>
+        <i18n-link :to="{ name: 'settings' }" class="flex w-full items-center gap-2">
+          <LucideSettings :size="16" />
+          <span>{{ $t("layout-default.menu.settings") }}</span>
+        </i18n-link>
+      </DropdownMenuItem>
       <DropdownMenuSeparator />
-      <DropdownMenuGroup>
-        <DropdownMenuItem>
-          <i18n-link :to="{ name: 'settings' }" class="flex items-center gap-2 w-full h-full">
-            <LucideSettings :size="16" />
-            <span>{{ $t("layout-default.menu.settings") }}</span>
-          </i18n-link>
-        </DropdownMenuItem>
-        <DropdownMenuItem @click="logout()" class="text-destructive focus:bg-destructive focus:text-destructive-foreground">
-          <LucideArrowLeftFromLine :size="16" />
-          <span>{{ $t("layout-default.menu.logout") }}</span>
-        </DropdownMenuItem>
-      </DropdownMenuGroup>
+      <DropdownMenuItem @click="logout()" class="text-destructive focus:bg-destructive focus:text-destructive-foreground">
+        <LucideArrowLeftFromLine :size="16" />
+        <span>{{ $t("layout-default.menu.logout") }}</span>
+      </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
 </template>
 
 <script lang="ts" setup>
 import { toast } from "vue-sonner";
-import { useSidebar } from "@/components/ui/sidebar";
 
-defineProps({
-  user: Object as PropType<User>,
-});
-
-const { open } = useSidebar();
+defineProps<{
+  user: User;
+  expanded: boolean;
+}>();
 
 const app = useNuxtApp();
 

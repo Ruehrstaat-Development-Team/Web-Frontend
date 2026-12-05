@@ -21,16 +21,16 @@
       </div>
     </div>
     <div class="absolute bottom-2 left-2 grid grid-cols-2 gap-1">
-      <div class="text-secondary font-light pl-6 flex flex-row items-center gap-1 text-xs">
+      <div class="text-highlight font-light pl-6 flex flex-row items-center gap-1 text-xs">
         <DefaultConnectionIndicator /> Desktop-App: 
       </div> <!-- Desktop-App Status if Desktop-App is connected -->
-      <div class="text-secondary font-light">
+      <div class="text-highlight font-light">
         <span class="text-xs">Connected</span>
       </div>
-      <div class="text-secondary font-light pl-6 flex flex-row items-center gap-1 text-xs">
+      <div class="text-highlight font-light pl-6 flex flex-row items-center gap-1 text-xs">
         <DefaultConnectionIndicator /> Live-Data:
       </div> <!-- Websocket-Status -->
-      <div class="text-secondary font-light">
+      <div class="text-highlight font-light">
         <span class="text-xs">Connected</span>
       </div>
     </div>

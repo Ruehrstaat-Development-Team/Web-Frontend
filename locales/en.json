@@ -14,13 +14,17 @@
       "toggle-language": "Toggle language",
       "dark": "Dark",
       "light": "Light",
-      "system": "System"
+      "system": "System",
+      "profile": "Profile",
+      "guest": "Guest",
+      "not-signed-in": "Not signed in"
     }
   },
   "layout-centered": {
     "menu": {
       "home": "Back to Homepage"
-    }
+    },
+    "terminal": "Secure access"
   },
   "common": {
     "edit": "Edit",
@@ -29,7 +33,8 @@
     "cancel": "Cancel",
     "confirm": "Confirm",
     "close": "Close",
-    "create": "Create"
+    "create": "Create",
+    "back": "Back"
   },
   "validation": {
     "required": "This field is required.",
@@ -43,5 +48,17 @@
     "info": {
       "restricted-site": "This page is only accessible to administrators."
     }
+  },
+  "placeholder": {
+    "status": "In development",
+    "title": "Coming soon",
+    "description": "This section is still being built. Check back soon."
+  },
+  "ranks": {
+    "ruehrer": "Rührer",
+    "vize-ruehrer": "Vize-Rührer",
+    "loeffler": "Löffler",
+    "bruehwuerfel": "Brühwürfel",
+    "brei": "Brei"
   }
 }

@@ -1,17 +1,16 @@
 <template>
-  <PageHeader page-title="Gallery"> </PageHeader>
+  <PageHeader :page-title="$ts('title')" :label="$ts('label')" label-code="GAL" :description="$ts('description')" />
+  <PageContent>
+    <PagePlaceholder :icon="LucideImages" />
+  </PageContent>
 </template>
 
 <script lang="ts" setup>
+import { LucideImages } from "@lucide/vue";
+
+const { $ts } = useI18n();
 useHead({
-  title: "Gallery | Ruehrstaat Squadron",
-  meta: [
-    {
-      name: "description",
-      content: "Explore the gallery of the Ruehrstaat Squadron.",
-    },
-  ],
+  title: () => `${$ts("title")} | Ruehrstaat Squadron`,
+  meta: [{ name: "description", content: () => $ts("description") }],
 });
 </script>
-
-<style lang="scss" scoped></style>

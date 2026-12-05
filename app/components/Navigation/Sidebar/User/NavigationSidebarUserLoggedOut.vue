@@ -1,25 +1,16 @@
 <template>
-  <i18n-link :to="{ name: 'login', query: { redirect: route.fullPath } }"
-    class="hover:bg-gradient-to-r hover:from-sidebar-muted hover:to-sidebar-muted/20 hover:text-sidebar-foreground transition-[padding] duration-200 pt-2 pb-2"
-    :class="{ 'pl-3': open, 'pl-2.5': !open }">
-    <div class="flex flex-row items-center gap-3">
-      <div
-        class="flex items-center justify-center bg-primary/50 border border-primary text-primary-foreground p-1 size-7 min-h-7 min-w-7 align-middle">
-        <LucideUser :size="16" />
-      </div>
-      <span class="grow flex flex-col justify-center items-start">
-        <span class="leading-none whitespace-nowrap">{{ $t("layout-default.menu.login") }}</span>
-      </span>
-    </div>
+  <i18n-link
+    :to="{ name: 'login', query: { redirect: route.fullPath } }"
+    class="flex items-center px-3 py-2 outline-none transition-colors hover:bg-sidebar-muted focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+    :aria-label="$t('layout-default.menu.login')"
+  >
+    <NavigationSidebarUserProfile :expanded="expanded">
+      <span class="hud-label shrink-0 text-highlight">{{ $t("layout-default.menu.login") }}</span>
+    </NavigationSidebarUserProfile>
   </i18n-link>
-  <ThemeModeSelector />
-  <ThemeLanguageSelector />
 </template>
 
 <script lang="ts" setup>
-import { useSidebar } from "@/components/ui/sidebar";
-const { open } = useSidebar();
+defineProps<{ expanded: boolean }>();
 const route = useRoute();
 </script>
-
-<style lang="scss" scoped></style>

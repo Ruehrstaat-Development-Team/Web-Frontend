@@ -1,27 +1,27 @@
 <template>
   <DropdownMenu>
-    <DropdownMenuTrigger class="w-full h-10">
-      <ClientOnly>
-        <Button variant="ghost" class="w-full justify-start hover:bg-gradient-to-r hover:from-sidebar-muted hover:to-sidebar-muted/20 hover:text-sidebar-foreground h-10">
-          <LucideGlobe />
-          <span v-if="open">{{ $t("layout-default.menu.toggle-language") }}</span>
-        </Button>
-      </ClientOnly>
+    <DropdownMenuTrigger as-child>
+      <Button variant="ghost" :size="showLabel ? 'default' : 'icon'" :class="cn('text-sidebar-foreground hover:bg-sidebar-muted hover:text-sidebar-accent-foreground', showLabel && 'w-full justify-start px-3')" :aria-label="$t('layout-default.menu.toggle-language')">
+        <LucideGlobe />
+        <template v-if="showLabel">
+          <span>{{ $t("layout-default.menu.toggle-language") }}</span>
+          <span class="hud-readout ml-auto text-[0.625rem] uppercase text-sidebar-muted-foreground">{{ $getLocale() }}</span>
+        </template>
+      </Button>
     </DropdownMenuTrigger>
-    <DropdownMenuContent class="w-60">
-      <DropdownMenuItem @click="$switchLocale('en')">
-        <span>English</span>
-      </DropdownMenuItem>
-      <DropdownMenuItem @click="$switchLocale('de')">
-        <span>Deutsch</span>
-      </DropdownMenuItem>
+    <DropdownMenuContent class="w-56" :side="side" align="end">
+      <DropdownMenuRadioGroup :model-value="$getLocale()" @update:model-value="(value) => $switchLocale(value as string)">
+        <DropdownMenuRadioItem v-for="locale in $getLocales()" :key="locale.code" :value="locale.code">
+          <span>{{ locale.displayName }}</span>
+          <span class="hud-readout ml-auto text-[0.625rem] uppercase text-muted-foreground">{{ locale.code }}</span>
+        </DropdownMenuRadioItem>
+      </DropdownMenuRadioGroup>
     </DropdownMenuContent>
   </DropdownMenu>
 </template>
 
 <script lang="ts" setup>
-import { useSidebar } from "@/components/ui/sidebar";
-const { open } = useSidebar();
-</script>
+import { cn } from "@/lib/utils";
 
-<style lang="scss" scoped></style>
+withDefaults(defineProps<{ showLabel?: boolean; side?: "top" | "right" | "bottom" | "left" }>(), { showLabel: true, side: "right" });
+</script>
