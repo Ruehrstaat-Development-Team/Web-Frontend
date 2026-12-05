@@ -1,12 +1,20 @@
 import tailwindcss from "@tailwindcss/vite";
+import pkg from "./package.json";
+
+// Release name shared by the Sentry SDK and the build-time source map handling.
+// The release workflow writes the tag into package.json; SENTRY_RELEASE overrides it.
+const sentryRelease: string | undefined = process.env.SENTRY_RELEASE || (pkg as { version?: string }).version || undefined;
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2026-04-01",
+  // SPA: the hardened API only lets the browser refresh sessions (HttpOnly cookie + Origin check),
+  // so there is nothing for a server renderer to do. Deployed with `nuxt generate` to static hosting.
+  ssr: false,
   devtools: { enabled: true },
   sourcemap: { client: true },
+  css: ["~/assets/css/tailwind.css"],
   modules: [
-    "@nuxtjs/tailwindcss",
     "shadcn-nuxt",
     "@nuxtjs/color-mode",
     "@sentry/nuxt/module",
@@ -36,8 +44,13 @@ export default defineNuxtConfig({
     classPrefix: "",
   },
   sentry: {
-    sourceMapsUploadOptions: {
-      enabled: false, // we do this in the CI
+    org: "ruehrstaat",
+    project: "web-frontend",
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+    telemetry: false,
+    release: { name: sentryRelease },
+    sourcemaps: {
+      disable: "disable-upload", // debug IDs are injected, the upload happens in CI
     },
   },
   icon: {
@@ -72,7 +85,7 @@ export default defineNuxtConfig({
         '@vee-validate/zod',
         'class-variance-authority',
         '@vueuse/core',
-        'lucide-vue-next',
+        '@lucide/vue',
         'clsx',
         'tailwind-merge',
       ]
@@ -84,10 +97,22 @@ export default defineNuxtConfig({
     dirs: ["stores", "repository"],
   },
 
+  // Cloudflare Pages deploys `dist/` (same as the previous main-branch setup).
+  nitro: {
+    output: {
+      publicDir: "dist",
+    },
+  },
+
   runtimeConfig: {
     public: {
       sentry: {
         dsn: process.env.SENTRY_DSN,
+        release: sentryRelease,
+        environment: process.env.SENTRY_ENVIRONMENT || process.env.NODE_ENV,
+        tracesSampleRate: parseFloat(process.env.SENTRY_TRACES_SAMPLE_RATE ?? "1.0"),
+        replaysSessionSampleRate: parseFloat(process.env.SENTRY_REPLAY_SAMPLE_RATE ?? "0.1"),
+        replaysOnErrorSampleRate: parseFloat(process.env.SENTRY_ERROR_REPLAY_SAMPLE_RATE ?? "1.0"),
       },
       API_BASE_URL: process.env.API_BASE_URL,
     },

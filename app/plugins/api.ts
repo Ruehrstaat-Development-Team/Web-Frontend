@@ -4,11 +4,9 @@ export default defineNuxtPlugin({
   setup() {
     const config = useRuntimeConfig();
 
-    var headers = useRequestHeaders(["cookie", "authorization"]);
     const fetchOptions: FetchOptions = {
       baseURL: config.public.API_BASE_URL,
       credentials: "include",
-      headers: headers,
       onRequest: async (context) => {
         var sessionStore = useSessionStore();
         var userStore = useUserStore();
