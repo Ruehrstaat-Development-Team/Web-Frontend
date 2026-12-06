@@ -1,0 +1,71 @@
+{
+  "title": "Kommandozentrale",
+  "label": "Systemverwaltung",
+  "description": "Konten verwalten: Namen, E-Mail, Adminrechte, Sperren und Zurücksetzen der Zwei-Faktor-Anmeldung.",
+  "stat-operators": "Konten",
+  "stat-admins": "Admins",
+  "stat-banned": "Gesperrt",
+  "create": "Benutzer anlegen",
+  "create-description": "Legt ein Konto direkt an, ohne die öffentliche Registrierung.",
+  "edit-title": "{name} bearbeiten",
+  "edit-description": "Änderungen gelten sofort.",
+  "directory": "Kontenverzeichnis",
+  "search": "Name oder E-Mail suchen",
+  "load-failed": "Die Benutzer konnten nicht geladen werden",
+  "retry": "Erneut versuchen",
+  "limit-hint": "Die API liefert höchstens {limit} Benutzer. Verzeichnis und Suche können daher unvollständig sein.",
+  "results": "{count} Benutzer angezeigt",
+  "no-match": "Kein Benutzer passt zur Suche.",
+  "empty": "Noch keine Benutzer.",
+  "you": "Du",
+  "status": "Status",
+  "chip": {
+    "admin": "Admin",
+    "banned": "Gesperrt",
+    "not-activated": "Nicht aktiviert",
+    "two-factor": "2FA"
+  },
+  "action": {
+    "edit": "{name} bearbeiten",
+    "more": "Weitere Aktionen für {name}",
+    "make-admin": "Zum Admin machen",
+    "revoke-admin": "Adminrechte entziehen",
+    "ban": "Sperren",
+    "unban": "Entsperren",
+    "remove-totp": "Zwei-Faktor entfernen",
+    "self-hint": "Deine eigenen Adminrechte kannst du nicht ändern, und dich selbst nicht sperren."
+  },
+  "confirm": {
+    "label": "Aktion bestätigen",
+    "make-admin-title": "{name} zum Admin machen?",
+    "make-admin-description": "Admins können jeden Carrier bearbeiten und alle Benutzer verwalten, auch andere Admins.",
+    "revoke-admin-title": "{name} die Adminrechte entziehen?",
+    "revoke-admin-description": "Danach hat das Konto keinen Zugriff mehr auf die Kommandozentrale und auf fremde Carrier.",
+    "ban-title": "{name} sperren?",
+    "ban-description": "Das meldet das Konto auf allen Geräten ab und widerruft seine API-Tokens. Anmelden geht erst nach dem Entsperren wieder.",
+    "unban-title": "{name} entsperren?",
+    "unban-description": "Das Konto kann sich wieder anmelden.",
+    "remove-totp-title": "Zwei-Faktor-Anmeldung von {name} entfernen?",
+    "remove-totp-description": "Für den Fall, dass Authenticator und Backup-Codes verloren sind. Bis zur neuen Einrichtung reicht dann das Passwort zum Anmelden."
+  },
+  "toast": {
+    "created": "{name} wurde angelegt.",
+    "saved": "{name} wurde aktualisiert.",
+    "made-admin": "{name} ist jetzt Admin.",
+    "revoked-admin": "{name} ist kein Admin mehr.",
+    "banned": "{name} wurde gesperrt.",
+    "unbanned": "{name} wurde entsperrt.",
+    "totp-removed": "Die Zwei-Faktor-Anmeldung von {name} wurde entfernt."
+  },
+  "form": {
+    "cmdr-name": "CMDR-Name",
+    "nickname": "Spitzname",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "is-admin": "Admin",
+    "is-admin-hint": "Kann jeden Carrier bearbeiten und Benutzer verwalten.",
+    "activation-mail": "Das neue Konto bekommt eine Aktivierungs-E-Mail und kann sich nach der Bestätigung anmelden.",
+    "activation-admin": "Admin-Konten sind sofort aktiv; es wird keine E-Mail verschickt.",
+    "create": "Benutzer anlegen"
+  }
+}

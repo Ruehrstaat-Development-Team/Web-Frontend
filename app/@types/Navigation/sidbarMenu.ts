@@ -7,6 +7,8 @@ declare global {
     location: NavigationLocation;
     urlCompare: string;
     children?: SidebarMenuItem[];
+    /** Only shown to admins. */
+    adminOnly?: boolean;
   };
 
   export type NavigationLocation = {

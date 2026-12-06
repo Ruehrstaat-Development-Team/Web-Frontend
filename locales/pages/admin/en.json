@@ -1,0 +1,71 @@
+{
+  "title": "Command center",
+  "label": "System authority",
+  "description": "Manage operator accounts: names, email, admin rights, bans and two-factor resets.",
+  "stat-operators": "Operators",
+  "stat-admins": "Admins",
+  "stat-banned": "Banned",
+  "create": "Create user",
+  "create-description": "Creates an account directly, without the public registration.",
+  "edit-title": "Edit {name}",
+  "edit-description": "Changes take effect immediately.",
+  "directory": "Operator directory",
+  "search": "Search name or email",
+  "load-failed": "The users could not be loaded",
+  "retry": "Retry",
+  "limit-hint": "The API lists at most {limit} users, so the directory and its search may be incomplete.",
+  "results": "{count} users shown",
+  "no-match": "No user matches the search.",
+  "empty": "No users yet.",
+  "you": "You",
+  "status": "Status",
+  "chip": {
+    "admin": "Admin",
+    "banned": "Banned",
+    "not-activated": "Not activated",
+    "two-factor": "2FA"
+  },
+  "action": {
+    "edit": "Edit {name}",
+    "more": "More actions for {name}",
+    "make-admin": "Make admin",
+    "revoke-admin": "Revoke admin",
+    "ban": "Ban",
+    "unban": "Unban",
+    "remove-totp": "Remove two-factor",
+    "self-hint": "You can't change your own admin rights or ban yourself."
+  },
+  "confirm": {
+    "label": "Confirm action",
+    "make-admin-title": "Make {name} an admin?",
+    "make-admin-description": "Admins can edit every carrier and manage all users, including other admins.",
+    "revoke-admin-title": "Revoke admin rights of {name}?",
+    "revoke-admin-description": "They lose access to the command center and to carriers they don't own.",
+    "ban-title": "Ban {name}?",
+    "ban-description": "This signs them out on every device and revokes their API tokens. They can't sign in until they are unbanned.",
+    "unban-title": "Unban {name}?",
+    "unban-description": "They can sign in again.",
+    "remove-totp-title": "Remove two-factor authentication of {name}?",
+    "remove-totp-description": "Use this when they lost their authenticator and backup codes. Until they set it up again, their password alone signs them in."
+  },
+  "toast": {
+    "created": "{name} was created.",
+    "saved": "{name} was updated.",
+    "made-admin": "{name} is now an admin.",
+    "revoked-admin": "{name} is no longer an admin.",
+    "banned": "{name} was banned.",
+    "unbanned": "{name} was unbanned.",
+    "totp-removed": "Two-factor authentication of {name} was removed."
+  },
+  "form": {
+    "cmdr-name": "CMDR name",
+    "nickname": "Nickname",
+    "email": "Email",
+    "password": "Password",
+    "is-admin": "Admin",
+    "is-admin-hint": "Can edit every carrier and manage users.",
+    "activation-mail": "The new user gets an activation email and can sign in once they confirm it.",
+    "activation-admin": "Admin accounts are activated immediately; no email is sent.",
+    "create": "Create user"
+  }
+}
