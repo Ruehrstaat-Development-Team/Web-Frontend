@@ -16,11 +16,11 @@
 
   <PageContent class="pb-16">
     <div class="grid gap-12">
-      <!-- Own carriers with telemetry -->
+      <!-- Quick access to the user's own carriers; they are also in the registry below -->
       <section v-if="ownCarriers.length" class="grid gap-4" aria-labelledby="carriers-own">
         <HudSectionLabel id="carriers-own" as="h2">{{ $t("section-own") }}</HudSectionLabel>
-        <div class="grid gap-4 @2xl/main:grid-cols-2 @6xl/main:grid-cols-3">
-          <CarrierCard v-for="carrier in ownCarriers" :key="carrier.id" :carrier="carrier" telemetry />
+        <div class="grid gap-4 sm:grid-cols-2 @4xl/main:grid-cols-3 @6xl/main:grid-cols-4">
+          <CarrierQuickLink v-for="carrier in ownCarriers" :key="carrier.id" :carrier="carrier" />
         </div>
       </section>
 
@@ -39,7 +39,7 @@
         <p class="text-muted-foreground">{{ $t("empty") }}</p>
       </div>
 
-      <!-- Public registry by category, in API order -->
+      <!-- Public registry by category: flagship, freighter, support vessel, other -->
       <section v-for="group in visibleGroups" :key="group.category" class="grid gap-4" :aria-labelledby="`carriers-${group.category}`">
         <div class="flex items-baseline justify-between gap-4">
           <HudSectionLabel :id="`carriers-${group.category}`" as="h2" :code="String(group.carriers.length)">{{ $t(`carrier.category.${group.category}`) }}</HudSectionLabel>
@@ -79,8 +79,9 @@ const { data: privateCarriers, refresh: refreshPrivate } = useAsyncData(
 );
 watch(isLoggedIn, () => refreshPrivate());
 
-const ownCarriers = computed(() => (privateCarriers.value ?? []).filter((carrier) => isCarrierOwner(carrier, user.value)));
-const visibleGroups = computed(() => (groups.value ?? []).filter((group) => group.carriers.length));
+// Both lists in display order (category, then name); filter() copies, so sorting in place is safe.
+const ownCarriers = computed(() => (privateCarriers.value ?? []).filter((carrier) => isCarrierOwner(carrier, user.value)).sort(compareCarriers));
+const visibleGroups = computed(() => (groups.value ?? []).filter((group) => group.carriers.length).sort((a, b) => carrierCategoryRank(a.category) - carrierCategoryRank(b.category)));
 const totalCarriers = computed(() => (groups.value ? visibleGroups.value.reduce((sum, group) => sum + group.carriers.length, 0) : null));
 const totalServices = computed(() => (groups.value ? visibleGroups.value.reduce((sum, group) => sum + group.carriers.reduce((n, c) => n + c.services.length, 0), 0) : null));
 </script>

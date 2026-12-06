@@ -1,5 +1,16 @@
 export const CARRIER_CATEGORY_ORDER: CarrierCategory[] = ["flagship", "freighter", "supportvessel", "other"];
 
+/** Position of a category in the display order; unknown categories go last. */
+export function carrierCategoryRank(category: string): number {
+  const index = CARRIER_CATEGORY_ORDER.indexOf(category as CarrierCategory);
+  return index === -1 ? CARRIER_CATEGORY_ORDER.length : index;
+}
+
+/** Display order for carrier lists: by category, then by name. */
+export function compareCarriers(a: Carrier, b: Carrier): number {
+  return carrierCategoryRank(a.category) - carrierCategoryRank(b.category) || a.name.localeCompare(b.name);
+}
+
 /** Fleet carrier tritium depot and cargo hold limits (tonnes). */
 export const CARRIER_FUEL_CAPACITY = 1000;
 export const CARRIER_CARGO_CAPACITY = 25000;

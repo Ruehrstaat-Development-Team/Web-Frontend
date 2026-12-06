@@ -6,7 +6,8 @@ export const carrierRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
     return fetch<Carrier[]>("public/carrier/", { method: "GET" });
   },
 
-  /** Grouped by category, already in display order (flagship, freighter, support vessel, other).
+  /** Grouped by category, carriers sorted by name within each group. Older API versions return the
+   *  groups in random order, so callers sort them (see `carrierCategoryRank`).
    *  Note: unlike the other public endpoints this one currently includes `ownerId`; don't rely on it. */
   getCarriersByCategory() {
     return fetch<CarrierGrouped[]>("public/carrier/bycategory", { method: "GET" });

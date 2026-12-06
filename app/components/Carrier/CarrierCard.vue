@@ -15,7 +15,9 @@
         <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
           <div class="min-w-0">
             <dt class="hud-label text-muted-foreground">{{ $t("carrier.fields.location") }}</dt>
-            <dd class="mt-0.5 flex items-center gap-1.5 truncate"><LucideMapPin class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />{{ carrier.currentLocation || $t("carrier.fields.location-unknown") }}</dd>
+            <dd class="mt-0.5 flex items-center gap-1.5 truncate">
+              <LucideMapPin class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />{{ carrier.currentLocation || $t("carrier.fields.location-unknown") }}
+            </dd>
           </div>
           <div class="min-w-0">
             <dt class="hud-label text-muted-foreground">{{ $t("carrier.fields.docking") }}</dt>
@@ -30,16 +32,12 @@
             <dd class="hud-readout mt-0.5">{{ carrier.services.length }}</dd>
           </div>
         </dl>
-        <div v-if="telemetry && hasTelemetry(carrier)" class="mt-auto grid gap-3 border-t border-border pt-4">
-          <DefaultProgressData :progress="percentOf(carrier.fuelLevel, CARRIER_FUEL_CAPACITY)" :data-string="`${$t('carrier.fields.fuel')} ${$tn(carrier.fuelLevel)} t`" color="var(--amber)" />
-          <DefaultProgressData :progress="percentOf(carrier.cargoUsed, carrier.cargoSpace)" :data-string="`${$t('carrier.fields.cargo')} ${$tn(carrier.cargoUsed)} / ${$tn(carrier.cargoSpace)} t`" />
-        </div>
       </div>
     </article>
   </i18n-link>
 </template>
 
 <script lang="ts" setup>
-// Fleet registry card. `telemetry` adds fuel/cargo bars for full (owner/admin) carriers.
-withDefaults(defineProps<{ carrier: Carrier; telemetry?: boolean }>(), { telemetry: false });
+// Fleet registry card. Fuel and cargo are on the carrier page; the user's own carriers also get a CarrierQuickLink at the top of the list.
+defineProps<{ carrier: Carrier }>();
 </script>
