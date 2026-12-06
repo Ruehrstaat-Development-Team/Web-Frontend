@@ -251,6 +251,10 @@
 - A session list (with device info) per user.
 - Public access to Moria info, for carrier images on public pages.
 
+## Open, outside this plan
+
+- **Frontend CI:** only the release workflow exists. A build/typecheck workflow on pushes and pull requests is still undecided (the last open question of the removed `FRONTEND_AUTH_CHANGE_HANDOFF.md`; its other questions are settled: in-memory access token with refresh-cookie restore, fragment-only link secrets, Discord callback and bootstrap as in Phases 2–3).
+
 ## To confirm during implementation
 
 - The Moria image URL scheme (`{moriaUrl}/{path}/{id}_{category}`?).
