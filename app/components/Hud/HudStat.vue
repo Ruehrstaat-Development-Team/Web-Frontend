@@ -5,7 +5,7 @@
       <span :class="cn('hud-readout font-semibold leading-none', sizeClass, toneClass)">
         <slot>{{ value ?? "—" }}</slot>
       </span>
-      <span v-if="unit" class="hud-label text-muted-foreground">{{ unit }}</span>
+      <span v-if="unit" class="hud-readout text-xs font-medium text-muted-foreground">{{ unit }}</span>
     </span>
     <span v-if="hint" class="text-xs text-muted-foreground">{{ hint }}</span>
   </div>

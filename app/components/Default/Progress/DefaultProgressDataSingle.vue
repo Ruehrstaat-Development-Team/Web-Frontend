@@ -5,7 +5,7 @@
       <span class="hud-readout ml-auto text-sm text-highlight">{{ $tn(clamped / 100, PERCENT) }}</span>
     </div>
     <div class="hud-bar relative h-1.5 w-full overflow-hidden bg-muted" role="progressbar" :aria-valuenow="Math.round(clamped)" aria-valuemin="0" aria-valuemax="100">
-      <div :style="{ width: clamped + '%', background: color ?? undefined }" class="h-full transition-[width] duration-500 ease-out" :class="{ 'hud-gradient': color === null }" />
+      <div :style="{ width: clamped + '%', background: color ?? undefined }" class="h-full transition-[width] duration-500 ease-out" :class="{ 'bg-primary': color === null }" />
     </div>
   </div>
 </template>

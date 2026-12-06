@@ -8,13 +8,13 @@
       </div>
     </div>
 
-    <HudPanel :title="$ts('elite.panel')" :icon="LucideRocket" chamfer powerbar>
+    <HudPanel :title="$ts('elite.panel')" :icon="LucideRocket" chamfer rail>
       <div class="grid grid-cols-2 gap-6">
         <HudStat :label="$ts('elite.jump-range')" :value="$tn(500)" :unit="$ts('elite.unit-ly')" tone="highlight" />
         <HudStat :label="$ts('elite.capacity')" :value="$tn(25000)" unit="t" tone="highlight" />
       </div>
-      <HudDivider class="my-6" />
-      <p class="hud-label mb-3 text-muted-foreground">{{ $t("elite.services") }}</p>
+      <HudDivider class="my-5" />
+      <p class="mb-3 text-xs font-medium text-muted-foreground">{{ $t("elite.services") }}</p>
       <ul class="flex flex-wrap gap-1.5">
         <li v-for="service in SERVICES" :key="service">
           <Badge variant="outline">{{ $t(`elite.service.${service}`) }}</Badge>

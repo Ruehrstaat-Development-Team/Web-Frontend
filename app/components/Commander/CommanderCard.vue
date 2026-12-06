@@ -8,7 +8,7 @@
         <Badge :variant="leader ? 'solid' : 'default'">{{ $t(`ranks.${commander.squadronRank}`) }}</Badge>
         <Badge v-if="self" variant="outline">{{ $t("commander.you") }}</Badge>
       </div>
-      <h3 :class="['font-headline text-base leading-tight font-bold tracking-tight break-words uppercase', self && 'text-highlight']">{{ commander.cmdrName }}</h3>
+      <h3 :class="['font-headline text-base leading-tight font-bold tracking-[-0.01em] break-words', self && 'text-highlight']">{{ commander.cmdrName }}</h3>
     </div>
   </article>
 </template>

@@ -1,20 +1,22 @@
 <template>
-  <section class="relative isolate overflow-hidden">
-    <!-- Masked instead of painted out, so the page grid shows through below the hero. -->
-    <div class="absolute inset-0 -z-10 mask-b-from-60% mask-b-to-100%" aria-hidden="true">
-      <ThemeImage dark_src="/BackgroundDark.webp" light_src="/BackgroundLight.webp" class="size-full opacity-60 dark:opacity-55 dark:saturate-50" />
-      <div class="absolute inset-0 bg-linear-to-r from-background via-background/75 to-background/10" />
+  <section class="relative isolate overflow-hidden border-b border-border/70">
+    <!-- Restrained warm ambient backdrop and low-opacity squadron chevron mark. -->
+    <div class="pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden" aria-hidden="true">
+      <div
+        class="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_82%_18%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_72%)] dark:bg-[radial-gradient(ellipse_60%_55%_at_82%_18%,color-mix(in_oklab,var(--primary)_11%,transparent),transparent_72%)]"
+      />
+      <img src="/LogoMark.webp" alt="" width="560" height="560" class="absolute -top-12 -right-20 size-[26rem] object-contain opacity-[0.065] dark:opacity-[0.055] sm:size-[34rem] lg:right-[4%]" />
     </div>
 
-    <div class="hero-width mx-auto flex min-h-[min(44rem,80vh)] flex-col justify-center gap-12 py-20 @6xl/main:flex-row @6xl/main:items-end @6xl/main:justify-between">
-      <div class="min-w-0 max-w-4xl">
-        <HudSectionLabel code="ED" class="mb-6">{{ $t("hero.label") }}</HudSectionLabel>
-        <h1 class="font-headline text-4xl font-bold uppercase leading-[0.9] tracking-tight @md/main:text-5xl @2xl/main:text-7xl @7xl/main:text-8xl">
+    <div class="hero-width mx-auto flex min-h-[min(34rem,68vh)] flex-col justify-center gap-10 py-16 @5xl/main:flex-row @5xl/main:items-end @5xl/main:justify-between lg:py-20">
+      <div class="min-w-0 max-w-3xl">
+        <HudSectionLabel class="mb-5">{{ $t("hero.label") }}</HudSectionLabel>
+        <h1 class="font-headline text-4xl font-bold leading-[0.98] tracking-[-0.035em] @md/main:text-5xl @2xl/main:text-6xl @7xl/main:text-7xl">
           <span class="block text-foreground">{{ $t("hero.title") }}</span>
           <span class="block text-highlight">{{ $t("hero.title-highlight") }}</span>
         </h1>
-        <p class="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">{{ $t("hero.description") }}</p>
-        <div class="mt-10 flex flex-wrap gap-3">
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">{{ $t("hero.description") }}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
           <i18n-link :to="{ name: 'carrier' }" :class="buttonVariants({ variant: 'primary', size: 'lg' })">
             {{ $t("hero.cta-fleet") }}
             <LucideArrowRight aria-hidden="true" />
@@ -25,11 +27,11 @@
         </div>
       </div>
 
-      <div class="w-full max-w-sm shrink-0 border border-border/60 p-6 hud-glass hud-chamfer">
-        <HudSectionLabel code="LIVE">{{ $t("hero.status") }}</HudSectionLabel>
-        <div class="mt-5 grid grid-cols-2 gap-6">
-          <HudStat :label="$ts('hero.carriers')" :value="carriers === null ? null : $tn(carriers)" size="lg" tone="highlight" />
-          <HudStat :label="$ts('hero.commanders')" :value="commanders === null ? null : $tn(commanders)" size="lg" tone="highlight" />
+      <div class="w-full max-w-xs shrink-0 border-t-2 border-t-primary bg-card/90 p-5 shadow-sm backdrop-blur-md hud-chamfer dark:bg-card/85 dark:shadow-none sm:p-6">
+        <p class="text-xs font-medium text-muted-foreground">{{ $t("hero.status") }}</p>
+        <div class="mt-4 grid grid-cols-2 divide-x divide-border">
+          <HudStat :label="$ts('hero.carriers')" :value="carriers === null ? null : $tn(carriers)" size="lg" tone="highlight" class="pr-4" />
+          <HudStat :label="$ts('hero.commanders')" :value="commanders === null ? null : $tn(commanders)" size="lg" tone="highlight" class="pl-5" />
         </div>
       </div>
     </div>

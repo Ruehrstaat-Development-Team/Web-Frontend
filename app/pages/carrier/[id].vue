@@ -77,7 +77,7 @@
       </div>
 
       <!-- Telemetry: only in full carriers (owner/admin) -->
-      <HudPanel v-if="hasTelemetry(carrier)" :title="$ts('carrier.form.telemetry')" :icon="LucideGauge" powerbar>
+      <HudPanel v-if="hasTelemetry(carrier)" :title="$ts('carrier.form.telemetry')" :icon="LucideGauge" rail>
         <div class="grid gap-6">
           <div class="grid gap-2">
             <p class="hud-label text-muted-foreground">{{ $t("carrier.fields.fuel") }}</p>

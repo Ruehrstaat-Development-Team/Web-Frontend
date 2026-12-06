@@ -2,7 +2,7 @@
   <HudPanel :title="$ts('preferences.title')" :icon="LucideSlidersHorizontal">
     <div class="grid gap-6">
       <fieldset class="grid gap-2">
-        <legend class="hud-label mb-2 text-muted-foreground">{{ $t("preferences.language") }}</legend>
+        <legend class="mb-2 text-xs font-medium text-muted-foreground">{{ $t("preferences.language") }}</legend>
         <div class="grid grid-cols-2 gap-2" role="radiogroup" :aria-label="$ts('preferences.language')">
           <button
             v-for="locale in $getLocales()"
@@ -21,7 +21,7 @@
       </fieldset>
 
       <fieldset class="grid gap-2">
-        <legend class="hud-label mb-2 text-muted-foreground">{{ $t("preferences.appearance") }}</legend>
+        <legend class="mb-2 text-xs font-medium text-muted-foreground">{{ $t("preferences.appearance") }}</legend>
         <div class="grid grid-cols-3 gap-2" role="radiogroup" :aria-label="$ts('preferences.appearance')">
           <button
             v-for="option in modes"
@@ -54,7 +54,7 @@ const modes = [
 
 const optionClass = (selected: boolean) =>
   cn(
-    "flex h-11 cursor-pointer items-center justify-center gap-2 border font-headline text-xs font-semibold uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-    selected ? "border-primary bg-primary/15 text-highlight" : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
+    "flex h-11 cursor-pointer items-center justify-center gap-2 border font-headline text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    selected ? "border-primary bg-primary/14 font-semibold text-highlight" : "border-border text-muted-foreground hover:border-highlight/50 hover:text-foreground"
   );
 </script>

@@ -10,7 +10,7 @@
     >
       <!-- Fixed without left/right: stays at the start edge of <main>, next to the sidebar. -->
       <div class="pointer-events-none fixed top-0 z-20 p-2">
-        <SidebarTrigger class="pointer-events-auto hud-glass" />
+        <SidebarTrigger class="pointer-events-auto border border-border/70 hud-glass" />
       </div>
       <slot />
     </main>

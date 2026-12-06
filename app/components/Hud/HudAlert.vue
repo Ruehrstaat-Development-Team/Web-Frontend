@@ -2,7 +2,7 @@
   <div :role="variant === 'error' ? 'alert' : 'status'" :class="cn('flex gap-3 border-l-2 px-4 py-3 text-sm', styles[variant], props.class)">
     <component :is="icons[variant]" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
     <div class="min-w-0 flex-1 space-y-1">
-      <p v-if="title" class="font-headline font-semibold uppercase tracking-wide">{{ title }}</p>
+      <p v-if="title" class="font-headline text-sm font-semibold">{{ title }}</p>
       <div class="text-foreground/90"><slot /></div>
     </div>
   </div>

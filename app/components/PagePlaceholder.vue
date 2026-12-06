@@ -1,19 +1,16 @@
 <template>
-  <HudPanel chamfer powerbar class="hud-scanlines overflow-hidden" content-class="flex flex-col items-start gap-6 py-12 sm:flex-row sm:items-center sm:gap-10 sm:px-10">
-    <div class="relative flex size-24 shrink-0 items-center justify-center bg-muted text-highlight hud-chamfer-sm">
-      <component :is="icon ?? LucideConstruction" class="size-10" aria-hidden="true" />
+  <HudPanel chamfer rail content-class="flex flex-col items-start gap-6 py-10 sm:flex-row sm:items-center sm:gap-8 sm:px-10">
+    <div class="flex size-16 shrink-0 items-center justify-center bg-primary/12 text-highlight hud-chamfer-sm sm:size-20">
+      <component :is="icon ?? LucideConstruction" class="size-8" aria-hidden="true" />
     </div>
     <div class="min-w-0 max-w-2xl">
-      <HudSectionLabel code="WIP">{{ $t("placeholder.status") }}</HudSectionLabel>
-      <h2 class="mt-3 font-headline text-2xl font-bold uppercase tracking-tight sm:text-3xl">
+      <HudSectionLabel>{{ $t("placeholder.status") }}</HudSectionLabel>
+      <h2 class="mt-2 font-headline text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
         {{ title ?? $t("placeholder.title") }}
       </h2>
-      <p class="mt-3 text-muted-foreground">
+      <p class="mt-2.5 leading-relaxed text-muted-foreground">
         {{ description ?? $t("placeholder.description") }}
       </p>
-      <div class="mt-6 h-1 w-full max-w-sm overflow-hidden bg-muted" role="presentation">
-        <div class="placeholder-sweep h-full w-1/3 hud-gradient" />
-      </div>
     </div>
   </HudPanel>
 </template>
@@ -29,24 +26,3 @@ defineProps<{
   icon?: Component;
 }>();
 </script>
-
-<style scoped>
-.placeholder-sweep {
-  animation: sweep 2.4s ease-in-out infinite;
-}
-
-@keyframes sweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(300%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .placeholder-sweep {
-    animation: none;
-  }
-}
-</style>

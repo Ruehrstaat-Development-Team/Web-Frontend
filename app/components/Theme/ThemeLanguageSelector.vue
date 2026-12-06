@@ -3,14 +3,14 @@
     <DropdownMenuTrigger as-child>
       <Button
         variant="ghost"
-        :size="showLabel ? 'default' : 'icon'"
-        :class="cn('text-sidebar-foreground hover:bg-sidebar-muted hover:text-sidebar-accent-foreground', showLabel && 'w-full justify-start px-3')"
+        :size="showLabel ? 'sm' : 'icon'"
+        :class="cn('font-sans font-medium text-sidebar-foreground hover:bg-sidebar-muted hover:text-foreground', showLabel && 'h-9 w-full justify-start px-3 text-sm')"
         :aria-label="$t('layout-default.menu.toggle-language')"
       >
         <LucideGlobe />
         <template v-if="showLabel">
           <span>{{ $t("layout-default.menu.toggle-language") }}</span>
-          <span class="hud-readout ml-auto text-[0.625rem] uppercase text-sidebar-muted-foreground">{{ $getLocale() }}</span>
+          <span class="hud-readout ml-auto text-xs uppercase text-sidebar-muted-foreground">{{ $getLocale() }}</span>
         </template>
       </Button>
     </DropdownMenuTrigger>

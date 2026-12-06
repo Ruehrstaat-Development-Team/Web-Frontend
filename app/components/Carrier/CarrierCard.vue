@@ -9,8 +9,8 @@
       </CarrierImage>
       <div class="flex flex-1 flex-col gap-4 p-5">
         <div class="min-w-0">
-          <h3 class="truncate font-headline text-lg font-bold uppercase tracking-tight transition-colors group-hover:text-highlight">{{ carrier.name }}</h3>
-          <p class="hud-readout text-xs tracking-[0.2em] text-highlight">{{ carrier.callsign }}</p>
+          <h3 class="truncate font-headline text-lg font-bold tracking-[-0.015em] transition-colors group-hover:text-highlight">{{ carrier.name }}</h3>
+          <p class="hud-readout mt-0.5 text-xs tracking-[0.14em] text-highlight">{{ carrier.callsign }}</p>
         </div>
         <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
           <div class="min-w-0">

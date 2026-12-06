@@ -5,8 +5,8 @@
       <slot name="header">
         <div class="min-w-0">
           <HudSectionLabel v-if="label" class="mb-1.5">{{ label }}</HudSectionLabel>
-          <h2 v-if="title" class="flex items-center gap-3 font-headline text-base font-semibold uppercase tracking-[0.14em]">
-            <component :is="icon" v-if="icon" class="size-5 shrink-0 text-highlight" aria-hidden="true" />
+          <h2 v-if="title" class="flex items-center gap-2.5 font-headline text-base font-semibold tracking-[-0.01em]">
+            <component :is="icon" v-if="icon" class="size-4 shrink-0 text-highlight" aria-hidden="true" />
             <span class="truncate">{{ title }}</span>
           </h2>
         </div>

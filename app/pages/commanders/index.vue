@@ -1,5 +1,5 @@
 <template>
-  <PageHeader :page-title="$ts('title')" :label="$ts('label')" label-code="CMDR" :description="$ts('description')">
+  <PageHeader :page-title="$ts('title')" :label="$ts('label')" :description="$ts('description')">
     <template #readout>
       <HudStat :label="$ts('stat-commanders')" :value="total ?? '—'" size="lg" tone="highlight" align="end" />
     </template>
@@ -30,7 +30,7 @@
     <!-- Roster, highest rank first -->
     <div v-else class="grid gap-12">
       <section v-for="(group, index) in sortedGroups" :key="group.squadronRank" class="grid gap-4" :aria-labelledby="`rank-${group.squadronRank}`">
-        <HudSectionLabel :id="`rank-${group.squadronRank}`" as="h2" :code="String(group.users.length).padStart(2, '0')">{{ $t(`ranks.${group.squadronRank}`) }}</HudSectionLabel>
+        <HudSectionLabel :id="`rank-${group.squadronRank}`" as="h2" :code="String(group.users.length)">{{ $t(`ranks.${group.squadronRank}`) }}</HudSectionLabel>
         <div class="grid gap-4 sm:grid-cols-2 @4xl/main:grid-cols-3 @6xl/main:grid-cols-4">
           <CommanderCard v-for="commander in group.users" :key="commander.cmdrName" :commander="commander" :leader="index === 0" :self="commander.cmdrName === user?.cmdrName" />
         </div>

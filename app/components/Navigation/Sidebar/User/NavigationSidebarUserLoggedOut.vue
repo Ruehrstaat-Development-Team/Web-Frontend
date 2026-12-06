@@ -5,7 +5,7 @@
     :aria-label="$t('layout-default.menu.login')"
   >
     <NavigationSidebarUserProfile :expanded="expanded">
-      <span class="hud-label shrink-0 text-highlight">{{ $t("layout-default.menu.login") }}</span>
+      <span class="shrink-0 text-xs font-semibold text-highlight">{{ $t("layout-default.menu.login") }}</span>
     </NavigationSidebarUserProfile>
   </i18n-link>
 </template>
