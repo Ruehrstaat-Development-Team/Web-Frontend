@@ -271,6 +271,7 @@
       "title": "Titel",
       "title-required": "Gib einen Titel ein.",
       "summary": "Zusammenfassung",
+      "summary-hint": "Steht auf der Karte und in den Suchergebnissen.",
       "category": "Kategorie",
       "visibility": "Wer es lesen kann",
       "create": "Dokument anlegen"

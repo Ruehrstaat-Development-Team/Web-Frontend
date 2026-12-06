@@ -271,6 +271,7 @@
       "title": "Title",
       "title-required": "Enter a title.",
       "summary": "Summary",
+      "summary-hint": "Shown on the card and in search results.",
       "category": "Category",
       "visibility": "Who can read it",
       "create": "Create document"
