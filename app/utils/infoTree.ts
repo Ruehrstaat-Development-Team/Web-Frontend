@@ -81,3 +81,57 @@ export function canPlace(tree: InfoTree, type: InfoBlockType, movingId: string |
 export function childrenOf(tree: InfoTree, parentId: string | null): InfoTreeNode[] {
   return parentId ? (tree.byId.get(parentId)?.children ?? []) : tree.roots;
 }
+
+/** Where a block goes: under `parentId` (null: top level), at `index` among the siblings without the moved block. */
+export type InfoPlacement = { parentId: string | null; index: number };
+
+/**
+ * The API index for dropping `movingId` into the gap before sibling `gapIndex` of `parentId` (gaps counted
+ * with the moving block still in place). null when the drop would not move it.
+ */
+export function placementForGap(tree: InfoTree, movingId: string | null, parentId: string | null, gapIndex: number): InfoPlacement | null {
+  const moving = movingId ? tree.byId.get(movingId) : undefined;
+  if (!moving || moving.block.parentId !== parentId) return { parentId, index: gapIndex };
+  const current = childrenOf(tree, parentId).indexOf(moving);
+  if (gapIndex === current || gapIndex === current + 1) return null;
+  return { parentId, index: gapIndex > current ? gapIndex - 1 : gapIndex };
+}
+
+/** The blocks after moving `id` to `to`, with positions rewritten like the API does. For instant feedback. */
+export function moveBlockLocally(blocks: InfoBlock[], id: string, to: InfoPlacement): InfoBlock[] {
+  const moving = blocks.find((block) => block.id === id);
+  if (!moving) return blocks;
+  const siblings = (parentId: string | null) => blocks.filter((block) => block.parentId === parentId && block.id !== id).sort((a, b) => a.position - b.position);
+  const positions = new Map<string, { parentId: string | null; position: number }>();
+  siblings(moving.parentId).forEach((block, position) => positions.set(block.id, { parentId: block.parentId, position }));
+  const target = siblings(to.parentId);
+  target.splice(Math.min(to.index, target.length), 0, moving);
+  target.forEach((block, position) => positions.set(block.id, { parentId: to.parentId, position }));
+  return blocks.map((block) => {
+    const next = positions.get(block.id);
+    return next ? { ...block, ...next } : block;
+  });
+}
+
+export type InfoMoveStep = "up" | "down" | "indent" | "outdent";
+
+/** Where the ⋯ menu's move steps take a block; null when the step is not possible. Keyboard alternative to dragging. */
+export function placementForStep(tree: InfoTree, id: string, step: InfoMoveStep): InfoPlacement | null {
+  const node = tree.byId.get(id);
+  if (!node) return null;
+  const parentId = node.block.parentId;
+  const siblings = childrenOf(tree, parentId);
+  const index = siblings.indexOf(node);
+  let to: InfoPlacement | null = null;
+  if (step === "up" && index > 0) to = { parentId, index: index - 1 };
+  if (step === "down" && index < siblings.length - 1) to = { parentId, index: index + 1 };
+  if (step === "indent") {
+    const previous = siblings[index - 1];
+    if (previous?.block.type === "chapter") to = { parentId: previous.block.id, index: previous.children.length };
+  }
+  if (step === "outdent" && parentId) {
+    const parent = tree.byId.get(parentId);
+    if (parent) to = { parentId: parent.block.parentId, index: childrenOf(tree, parent.block.parentId).indexOf(parent) + 1 };
+  }
+  return to && canPlace(tree, node.block.type, id, to.parentId) ? to : null;
+}

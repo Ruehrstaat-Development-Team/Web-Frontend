@@ -279,6 +279,80 @@
     "untitled-chapter": "Kapitel ohne Titel",
     "link-unavailable": "Dokument nicht verfügbar",
     "link-unavailable-hint": "Das verlinkte Dokument wurde gelöscht, oder du darfst es nicht lesen.",
-    "open-image": "Bild größer anzeigen"
+    "open-image": "Bild größer anzeigen",
+    "editor": {
+      "toolbar": "Formatierung",
+      "tools": {
+        "bold": "Fett",
+        "italic": "Kursiv",
+        "strike": "Durchgestrichen",
+        "underline": "Unterstrichen",
+        "code": "Code im Text",
+        "link": "Weblink",
+        "bullet-list": "Aufzählung",
+        "ordered-list": "Nummerierte Liste",
+        "quote": "Zitat",
+        "code-block": "Codeblock",
+        "rule": "Trennlinie",
+        "table": "Tabelle einfügen",
+        "add-row": "Zeile hinzufügen",
+        "add-column": "Spalte hinzufügen",
+        "merge-cells": "Zellen verbinden oder teilen",
+        "delete-table": "Tabelle löschen",
+        "undo": "Rückgängig",
+        "redo": "Wiederholen"
+      },
+      "link-url": "Linkadresse",
+      "link-apply": "Übernehmen",
+      "link-remove": "Link entfernen",
+      "link-invalid": "Nimm eine Webadresse (https://…) oder einen E-Mail-Link (mailto:…).",
+      "link-picker": "Dokument verlinken",
+      "link-none": "Kein passendes Dokument.",
+      "link-type": "Tippe, um Dokumente zu suchen.",
+      "text-placeholder": "Schreib etwas. Mit [ verlinkst du ein anderes Dokument.",
+      "add": "Hinzufügen",
+      "palette-hint": "In die Struktur ziehen oder anklicken, um es ans Ende zu setzen.",
+      "palette-item-hint": "In die Struktur ziehen oder anklicken, um es ans Ende zu setzen",
+      "structure": "Struktur",
+      "drop-end": "Hier ablegen, um es ans Ende zu setzen",
+      "drop-first": "Leg den ersten Block hier ab",
+      "types": {
+        "chapter": "Kapitel",
+        "text": "Text",
+        "image": "Bild"
+      },
+      "untitled": {
+        "chapter": "Kapitel ohne Titel",
+        "text": "Leerer Text",
+        "image": "Bild ohne Unterschrift"
+      },
+      "drag": "Zum Verschieben ziehen",
+      "block-menu": "Aktionen für {block}",
+      "steps": {
+        "up": "Nach oben",
+        "down": "Nach unten",
+        "indent": "In das Kapitel darüber",
+        "outdent": "Aus dem Kapitel heraus"
+      },
+      "delete-block": "Löschen",
+      "state": {
+        "saving": "Speichert…",
+        "unsaved": "Nicht gespeichert",
+        "error": "Fehler beim Speichern"
+      },
+      "retry": "Erneut versuchen",
+      "conflict-title": "Jemand anderes hat diesen Block geändert",
+      "conflict": "Deine Änderung wurde nicht gespeichert, weil jemand diesen Block zwischendurch gespeichert hat.",
+      "keep-mine": "Meine behalten (überschreiben)",
+      "load-theirs": "Ihre laden",
+      "heading-placeholder": "Kapiteltitel",
+      "heading-label": "Titel von Kapitel {number}",
+      "image-drop": "Bild hier ablegen",
+      "image-pick": "Bild auswählen",
+      "image-replace": "Bild ersetzen",
+      "image-hint": "PNG, JPEG oder WebP, bis 32 MB.",
+      "caption-placeholder": "Bildunterschrift (optional)",
+      "caption-label": "Bildunterschrift"
+    }
   }
 }

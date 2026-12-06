@@ -1,0 +1,33 @@
+{
+  "title": "Bearbeiten",
+  "label": "Bearbeiten",
+  "to-reader": "Dokument ansehen",
+  "state": {
+    "saved": "Alles gespeichert",
+    "saving": "Speichert…",
+    "unsaved": "Ungespeicherte Änderungen",
+    "conflict": "Bitte prüfen"
+  },
+  "settings": "Einstellungen",
+  "settings-title": "Dokumenteinstellungen",
+  "settings-description": "Titel, Zusammenfassung, Kategorie und wer es lesen darf.",
+  "settings-saved": "Einstellungen gespeichert.",
+  "load-failed": "Das Dokument konnte nicht geladen werden.",
+  "retry": "Erneut versuchen",
+  "blocks": "Inhalt",
+  "empty": "Dieses Dokument ist leer. Zieh links ein Kapitel, einen Text oder ein Bild hinein, oder fang hier an:",
+  "danger-zone": "Löschen",
+  "delete-hint": "Beim Löschen verschwinden das Dokument, seine Bilder und seine Links endgültig.",
+  "delete-linked": "{count} andere Dokumente verlinken hierher. Diese Links werden dann als nicht verfügbar angezeigt.",
+  "delete-document": "Dokument löschen",
+  "delete-document-title": "„{title}“ löschen?",
+  "deleted": "„{title}“ wurde gelöscht.",
+  "delete": "Löschen",
+  "delete-block-title": "Diesen Block löschen?",
+  "delete-block-description": "Das lässt sich nicht rückgängig machen.",
+  "delete-block-nested": "Alles darin wird mitgelöscht: {count} weitere Blöcke. Das lässt sich nicht rückgängig machen.",
+  "leave-unsaved": "Einige Änderungen konnten noch nicht gespeichert werden. Trotzdem verlassen?",
+  "confirm": {
+    "label": "Aktion bestätigen"
+  }
+}

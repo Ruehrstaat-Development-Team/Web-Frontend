@@ -279,6 +279,80 @@
     "untitled-chapter": "Untitled chapter",
     "link-unavailable": "Unavailable document",
     "link-unavailable-hint": "The linked document was deleted, or you're not allowed to read it.",
-    "open-image": "Show the image larger"
+    "open-image": "Show the image larger",
+    "editor": {
+      "toolbar": "Formatting",
+      "tools": {
+        "bold": "Bold",
+        "italic": "Italic",
+        "strike": "Strikethrough",
+        "underline": "Underline",
+        "code": "Inline code",
+        "link": "Web link",
+        "bullet-list": "Bulleted list",
+        "ordered-list": "Numbered list",
+        "quote": "Quote",
+        "code-block": "Code block",
+        "rule": "Divider",
+        "table": "Insert table",
+        "add-row": "Add row",
+        "add-column": "Add column",
+        "merge-cells": "Merge or split cells",
+        "delete-table": "Delete table",
+        "undo": "Undo",
+        "redo": "Redo"
+      },
+      "link-url": "Link address",
+      "link-apply": "Apply",
+      "link-remove": "Remove link",
+      "link-invalid": "Use a web address (https://…) or an email link (mailto:…).",
+      "link-picker": "Link a document",
+      "link-none": "No document matches.",
+      "link-type": "Type to search documents.",
+      "text-placeholder": "Write something. Type [ to link another document.",
+      "add": "Add",
+      "palette-hint": "Drag into the structure, or click to add at the end.",
+      "palette-item-hint": "Drag into the structure, or click to add at the end",
+      "structure": "Structure",
+      "drop-end": "Drop here to add at the end",
+      "drop-first": "Drop the first block here",
+      "types": {
+        "chapter": "Chapter",
+        "text": "Text",
+        "image": "Image"
+      },
+      "untitled": {
+        "chapter": "Untitled chapter",
+        "text": "Empty text",
+        "image": "Image without caption"
+      },
+      "drag": "Drag to move",
+      "block-menu": "Actions for {block}",
+      "steps": {
+        "up": "Move up",
+        "down": "Move down",
+        "indent": "Into the chapter above",
+        "outdent": "Out of this chapter"
+      },
+      "delete-block": "Delete",
+      "state": {
+        "saving": "Saving…",
+        "unsaved": "Unsaved",
+        "error": "Not saved"
+      },
+      "retry": "Try again",
+      "conflict-title": "Someone else changed this block",
+      "conflict": "Your edit wasn't saved because someone saved this block in the meantime.",
+      "keep-mine": "Keep mine (overwrite)",
+      "load-theirs": "Load theirs",
+      "heading-placeholder": "Chapter title",
+      "heading-label": "Title of chapter {number}",
+      "image-drop": "Drop an image here",
+      "image-pick": "Choose image",
+      "image-replace": "Replace image",
+      "image-hint": "PNG, JPEG or WebP, up to 32 MB.",
+      "caption-placeholder": "Caption (optional)",
+      "caption-label": "Caption"
+    }
   }
 }

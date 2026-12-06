@@ -38,3 +38,16 @@ export function infoCategoryIcon(category: InfoCategory): Component {
 
 /** Labels: `info-visibility.<key>`, descriptions: `info-visibility.<key>-hint`. */
 export const INFO_VISIBILITIES: InfoVisibility[] = ["public", "members", "staff"];
+
+/** The first words of a text block, for the editor tree. */
+export function textPreview(content: TipTapDoc | undefined, max = 60): string {
+  const parts: string[] = [];
+  const walk = (node: Record<string, unknown>) => {
+    if (parts.join(" ").length > max) return;
+    if (typeof node.text === "string") parts.push(node.text);
+    for (const child of (node.content as Record<string, unknown>[] | undefined) ?? []) walk(child);
+  };
+  for (const node of content?.content ?? []) walk(node);
+  const text = parts.join(" ").replace(/\s+/g, " ").trim();
+  return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
+}
