@@ -2,7 +2,7 @@
 
 ## Status (2026-12-06)
 
-- **Done:** Phases 0–7 (one or two commits each on `feature/frontend-rework`).
+- **Done:** Phases 0–8 (one or more commits each on `feature/frontend-rework`).
   - Phase 4: `/carrier`, `/carrier/new` and `/carrier/[id]` run on `app/components/Carrier/*` and `useMoria`. The old `Page/Carrier*` components are gone.
   - `/carrier/[id]` loads the public carrier first. It asks for the full one only for admins, or when the public owner name matches the user: `GET /carrier/:id` answers 403 to other members and 500 for ownerless carriers. After a save it reloads the carrier, because the PATCH response lacks the owner.
   - Phase 5: `/commanders` sorts the rank groups client-side and shows compact dossier cards (`app/components/Commander/CommanderCard.vue`) with the rank insignia instead of portraits; the signed-in commander's card is marked.
@@ -11,8 +11,12 @@
   - Phase 6 follow-up: the directory sorts by name or by rank.
   - Phase 7: the home hero keeps the existing squadron copy and shows live carrier and commander counts from the public endpoints. The fake "Desktop-App / Live-Data: Connected" indicators are gone (no API behind them). Three sections follow: links to the site's areas, the rank ladder with live counts (plus "No rank" when the public roster lists any), and general facts about Elite Dangerous and fleet carriers. All copy beyond the hero text is new and still needs a review by the squadron.
   - Gallery and Information were already `PagePlaceholder` shells.
-- **Next:** Phase 8 (i18n and cleanup).
-- **Noted for Phase 8:** `DefaultProgressDataSingle` formats its percentage with `toFixed` (not localized: "42.0%" in German too).
+  - Phase 8: every user-facing API error code has a message in both languages. The en/de locale files have the same keys and no template text is hard-coded. Removed: the auth handoff notes, the stale `server/assets/_locales` copies, and the unused shadcn card and stepper. The progress bars format percentages per locale, and the app stops with an error when `API_BASE_URL` is missing.
+- **Before merging into `dev`:**
+  - decide on `stitch/` (see below)
+  - merge the API fix `fix/admin-remove-totp`
+  - have the squadron review the new home copy
+- **Dev-server gotcha:** nuxt-i18n-micro 4.1.4's translation watcher crashes with "Cannot read properties of undefined (reading 'map')" after Nitro rebuilds, for example when files are added or deleted. Restart `pnpm dev`. This is an upstream bug (the private config omits `rootDirs` outside prerendering).
 - **Decision made after the plan:** the user/login block stays at the **bottom** of the sidebar (footer), not at the top as stitch shows and Phase 1 says.
 - `stitch/` is committed as a design reference only. Its texts and layouts aren't specs. Remove it before the rework merges into `dev`, or move it to `design/stitch/`.
 
