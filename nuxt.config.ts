@@ -83,21 +83,10 @@ export default defineNuxtConfig({
     hmr: true,
   },
   vite: {
-    plugins: [
-      tailwindcss(),
-    ],
+    plugins: [tailwindcss()],
     optimizeDeps: {
-      include: [
-        'vue-sonner',
-        'zod',
-        '@vee-validate/zod',
-        'class-variance-authority',
-        '@vueuse/core',
-        '@lucide/vue',
-        'clsx',
-        'tailwind-merge',
-      ]
-    }
+      include: ["vue-sonner", "zod", "@vee-validate/zod", "class-variance-authority", "@vueuse/core", "@lucide/vue", "clsx", "tailwind-merge"],
+    },
   },
   //#endregion Module Configuration
 
