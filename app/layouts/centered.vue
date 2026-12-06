@@ -13,9 +13,11 @@
     <main class="flex flex-1 items-center justify-center px-4 pb-16">
       <div class="w-full max-w-[30rem]">
         <div class="mb-6 flex items-center gap-4">
-          <img src="/LogoMark.webp" alt="" width="44" height="44" class="size-11 shrink-0 object-contain" />
+          <span class="logo-plate size-11 shrink-0">
+            <ThemeTintedImage src="/LogoMark.webp" class="size-full text-(--logo-mark)" />
+          </span>
           <div class="min-w-0">
-            <img src="/LogoTextSmall.webp" alt="Ruehrstaat Squadron" width="192" height="28" class="h-6 w-44 object-contain object-left brightness-0 opacity-85 dark:opacity-100 dark:brightness-100" />
+            <ThemeTintedImage src="/LogoTextSmall.webp" label="Ruehrstaat Squadron" align="start" class="h-6 w-44 text-(--wordmark)" />
             <p class="mt-1 text-xs font-medium text-muted-foreground">{{ $t("layout-centered.terminal") }}</p>
           </div>
         </div>

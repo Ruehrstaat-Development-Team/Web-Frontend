@@ -6,44 +6,46 @@
 
 /*
  * Ruehrstaat Squadron design tokens.
- * Warm-neutral matte surfaces layered tonally:
- *   background < surface (sidebar) < card < muted < popover / secondary
+ * Matte surfaces layered tonally:
+ *   background < surface < card < muted < popover / secondary
  * Brand accent is Ruehrstaat Yellow (#ffb400, sampled from LogoMark.webp):
  *   `primary` is used for fills, active indicators and CTAs (with dark ink foreground);
  *   `highlight` is the accessible text/icon variant on the active theme's surfaces.
  *   `warning` is shifted toward caution orange so warnings stay distinct from brand yellow.
+ * Yellow has almost no contrast on light surfaces, so light mode keeps it off the page itself:
+ * the sidebar stays a dark graphite rail, and the yellow marks sit on dark plates.
  */
 
-/* Light: warm technical-manual paper with deep burnished gold accents. */
+/* Light ("Hangar"): cool steel page, white panels, graphite rail, deep amber text accents. */
 :root {
-  --background: #f4f2ec;
-  --foreground: #171613;
+  --background: #eceef1;
+  --foreground: #13161b;
 
-  --surface: #eae6dc;
-  --surface-bright: #e1dcd0;
+  --surface: #e2e5e9;
+  --surface-bright: #d6dae0;
 
-  --card: #fcfbf8;
-  --card-foreground: #171613;
+  --card: #ffffff;
+  --card-foreground: #13161b;
 
-  --muted: #ebe7de;
-  --muted-foreground: #5e5a50;
+  --muted: #e3e6ea;
+  --muted-foreground: #525966;
 
   --popover: #ffffff;
-  --popover-foreground: #171613;
+  --popover-foreground: #13161b;
 
-  --border: rgb(23 22 19 / 0.12);
-  --input: #9b9588;
+  --border: rgb(19 22 27 / 0.12);
+  --input: #858b96;
 
   --primary: #ffb400;
   --primary-strong: #e5a000;
   --primary-foreground: #171307;
-  --highlight: #7d5000;
+  --highlight: #855400;
 
-  --secondary: #e2ddd2;
-  --secondary-foreground: #171613;
+  --secondary: #dde1e6;
+  --secondary-foreground: #13161b;
 
-  --accent: #ece7da;
-  --accent-foreground: #171613;
+  --accent: #e6e9ed;
+  --accent-foreground: #13161b;
 
   --destructive: #b91c3b;
   --destructive-foreground: #ffffff;
@@ -54,22 +56,34 @@
   --warning: #b83b08;
   --amber: #c2570a;
 
-  --ring: #8f5c00;
+  --ring: #855400;
   --radius: 0rem;
 
-  --grid-line: rgb(23 22 19 / 0.045);
-  --scanline: rgb(23 22 19 / 0.02);
+  --grid-line: rgb(19 22 27 / 0.025);
+  --scanline: rgb(19 22 27 / 0.02);
 
-  --sidebar-background: #eae6dc;
-  --sidebar-foreground: #4c483f;
+  /* Brand marks (drawn with ThemeTintedImage). The sidebar has its own set; a plate is an optional patch behind the mark. */
+  --logo-mark: #ffb400;
+  --logo-plate: #15181d;
+  --wordmark: rgb(19 22 27 / 0.9);
+  --sidebar-logo-mark: #ffb400;
+  --sidebar-logo-plate: transparent;
+  --sidebar-wordmark: #ffffff;
+  /* Home hero: the large watermark mark and the glow behind it. */
+  --hero-mark: #ffb400;
+  --hero-mark-opacity: 0.32;
+  --hero-glow: rgb(255 255 255 / 0.75);
+
+  --sidebar-background: #15181d;
+  --sidebar-foreground: #a9afba;
   --sidebar-primary: #ffb400;
-  --sidebar-primary-foreground: #171307;
-  --sidebar-accent: rgb(255 180 0 / 0.18);
-  --sidebar-accent-foreground: #6b4400;
-  --sidebar-muted: #e0dbd0;
-  --sidebar-muted-foreground: #6b665b;
-  --sidebar-border: rgb(23 22 19 / 0.1);
-  --sidebar-ring: #8f5c00;
+  --sidebar-primary-foreground: #141108;
+  --sidebar-accent: rgb(255 180 0 / 0.13);
+  --sidebar-accent-foreground: #ffc233;
+  --sidebar-muted: #1f232a;
+  --sidebar-muted-foreground: #7d8491;
+  --sidebar-border: rgb(255 255 255 / 0.07);
+  --sidebar-ring: #ffb400;
 
   [data-rich-colors="true"][data-sonner-toast] {
     --success-bg: #e3f4ea;
@@ -88,6 +102,24 @@
     --info-border: #adc8e6;
     --info-text: #1b436e;
   }
+}
+
+/* Light mode's rail is a dark island: general tokens used inside it (hover text, borders, inputs) take dark values. */
+html:not(.dark) [data-sidebar="sidebar"] {
+  color-scheme: dark;
+  --background: #101216;
+  --foreground: #eceef1;
+  --card: #1b1f25;
+  --muted: #1f232a;
+  --muted-foreground: #9aa1ad;
+  --border: rgb(255 255 255 / 0.1);
+  --input: #5f6570;
+  --secondary: #252a32;
+  --secondary-foreground: #eceef1;
+  --accent: #252a32;
+  --accent-foreground: #eceef1;
+  --highlight: #ffc233;
+  --ring: #ffb400;
 }
 
 /* Dark: matte charcoal cockpit surfaces with Ruehrstaat Yellow instrumentation. */
@@ -132,8 +164,18 @@
 
   --ring: #ffb400;
 
-  --grid-line: rgb(255 255 255 / 0.035);
+  --grid-line: rgb(255 255 255 / 0.018);
   --scanline: rgb(0 0 0 / 0.05);
+
+  --logo-mark: #ffb400;
+  --logo-plate: transparent;
+  --wordmark: #ffffff;
+  --sidebar-logo-mark: #ffb400;
+  --sidebar-logo-plate: transparent;
+  --sidebar-wordmark: #ffffff;
+  --hero-mark: #ffb400;
+  --hero-mark-opacity: 0.055;
+  --hero-glow: color-mix(in oklab, var(--primary) 11%, transparent);
 
   --sidebar-background: #121317;
   --sidebar-foreground: #a3a199;
@@ -179,7 +221,14 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground font-sans antialiased hud-grid;
+  }
+
+  /* Inside the sidebar the brand marks use the sidebar's own set, so the components only know one name. */
+  [data-sidebar="sidebar"] {
+    --logo-mark: var(--sidebar-logo-mark);
+    --logo-plate: var(--sidebar-logo-plate);
+    --wordmark: var(--sidebar-wordmark);
   }
 
   h1,
@@ -344,7 +393,21 @@
   box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--primary) 30%, transparent);
 }
 
-/* Faint 24px technical grid (for deliberate placeholders, not the global page). */
+/* Patch behind a brand mark, in --logo-plate (transparent unless the theme sets one). Drawn outside the box, so it never moves the layout. */
+@utility logo-plate {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    z-index: -1;
+    background-color: var(--logo-plate);
+    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  }
+}
+
+/* Faint 24px technical grid: the page background. Panels on top use other textures, so they stand apart from it. */
 @utility hud-grid {
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 24px 24px;
