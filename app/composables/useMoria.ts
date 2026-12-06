@@ -1,18 +1,17 @@
 /**
  * Image URLs from the Moria media service: `{moriaUrl}/{path}/{pattern}` with `<id>` and
- * `<category>` filled in, e.g. `…/carrier/<carrierId>_thumbnail`. The info endpoint needs a
- * session, so visitors get `null` (callers show a placeholder); so do disabled instances.
+ * `<category>` filled in, e.g. `…/carrier/<carrierId>_thumbnail`. The info endpoint is public,
+ * so visitors see the images too. It is fetched once per page load; while it loads, and when
+ * Moria is disabled or unreachable, `imageUrl` returns `null` and callers show a placeholder.
  */
 let pending: Promise<void> | null = null;
 
 export function useMoria() {
   const { $api } = useNuxtApp();
-  const { isLoggedIn } = useAuth();
   const info = useState<MoriaInfo | null>("moria-info", () => null);
-  const loadedFor = useState<boolean>("moria-loaded", () => false);
+  const loaded = useState<boolean>("moria-loaded", () => false);
 
-  async function load() {
-    if (loadedFor.value || pending) return pending ?? undefined;
+  if (!loaded.value && !pending) {
     pending = moriaRepository($api)
       .getInfo()
       .then((result) => {
@@ -22,23 +21,10 @@ export function useMoria() {
         info.value = null;
       })
       .finally(() => {
-        loadedFor.value = true;
+        loaded.value = true;
         pending = null;
       });
-    return pending;
   }
-
-  watch(
-    isLoggedIn,
-    (loggedIn) => {
-      if (loggedIn) load();
-      else {
-        info.value = null;
-        loadedFor.value = false;
-      }
-    },
-    { immediate: true }
-  );
 
   function imageUrl(collection: string, id: string, kind: string): string | null {
     const current = info.value;

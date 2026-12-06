@@ -12,6 +12,7 @@
   - Phase 7: the home hero keeps the existing squadron copy and shows live carrier and commander counts from the public endpoints. The fake "Desktop-App / Live-Data: Connected" indicators are gone (no API behind them). Three sections follow: links to the site's areas, the rank ladder with live counts (plus "No rank" when the public roster lists any), and general facts about Elite Dangerous and fleet carriers. All copy beyond the hero text is new and still needs a review by the squadron.
   - Gallery and Information were already `PagePlaceholder` shells.
   - Phase 8: every user-facing API error code has a message in both languages. The en/de locale files have the same keys and no template text is hard-coded. Removed: the auth handoff notes, the stale `server/assets/_locales` copies, and the unused shadcn card and stepper. The progress bars format percentages per locale, and the app stops with an error when `API_BASE_URL` is missing.
+  - Moria info is public (2026-12-06): `GET /moria/info` no longer needs a session (API branch `feature/information-gallery`), and `useMoria` loads it for everyone, so visitors see carrier images too.
 - **Before merging into `dev`:**
   - have the squadron review the new home copy
 - **Dev-server gotcha:** nuxt-i18n-micro 4.1.4's translation watcher crashes with "Cannot read properties of undefined (reading 'map')" after Nitro rebuilds, for example when files are added or deleted. Restart `pnpm dev`. This is an upstream bug (the private config omits `rootDirs` outside prerendering).
@@ -45,7 +46,7 @@
 
 - **`POST /v1/auth/refresh`, `/logout` and `/logout/all`** work only via the HttpOnly `refresh_token` cookie. They also require an allowed `Origin`/`Referer` (`auth/proxy.go`). As a result, only the browser can refresh, so all API calls use `credentials: "include"`.
 - **Login, TOTP and FIDO2 responses** return `{ token, expiresAt }` (unix seconds). The refresh token is never in the body.
-- **Session-bound routes** (`RequireSessionBoundAuth`) need three things together: Bearer token + refresh cookie (same `sid`) + allowed Origin. This covers `/users/*`, `/carrier/*` and `/moria/info`.
+- **Session-bound routes** (`RequireSessionBoundAuth`) need three things together: Bearer token + refresh cookie (same `sid`) + allowed Origin. This covers `/users/*` and `/carrier/*`. (`/moria/info` used to be one too; it is public now.)
 - **Fresh-session routes** (`RequireFreshBrowserSession` / `RequireFreshAdminSession`) return **428 `A2014`** if the login is not recent. These are: TOTP, Discord/FIDO2 linking, admin create user, admin edits of other users, and TOTP removal.
 - **Errors** come as `{ error, code, name }` with codes like `A2003`. Login variants add `state`:
   - `A2003` (428): OTP required, continue with `POST /auth/login/totp {state, code}`
@@ -251,7 +252,6 @@
 - Admin audit-log endpoint.
 - Paging for `GET /users/admin/`: it returns at most 50 users. `/admin` shows a hint when it reaches that limit.
 - A session list (with device info) per user.
-- Public access to Moria info, for carrier images on public pages.
 
 ## Open, outside this plan
 
@@ -342,6 +342,6 @@ One PR per phase into `dev`: Phase 0 → 1 → 2 → 3, then 4–7 in any order,
 - `PATCH` / `PUT /carrier/:id` (owner or admin)
 - `GET /carrier/service`, `/carrier/category`, `/carrier/docking`
 
-**Moria:** `GET /moria/info` (session-bound)
+**Moria:** `GET /moria/info` (public)
 
 **Not for the web app:** `/carrier/connector/*` (API tokens for in-game connectors).
