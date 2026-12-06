@@ -59,6 +59,7 @@
             :self="entry.id === user?.id"
             @edit="openEdit(entry)"
             @toggle-admin="confirmToggleAdmin(entry)"
+            @toggle-editor="confirmToggleEditor(entry)"
             @toggle-ban="confirmToggleBan(entry)"
             @remove-totp="confirmRemoveTotp(entry)"
           />
@@ -166,6 +167,16 @@ function confirmToggleAdmin(target: User) {
   };
 }
 
+function confirmToggleEditor(target: User) {
+  const grant = !target.isEditor;
+  confirmRequest.value = {
+    title: $ts(grant ? "confirm.make-editor-title" : "confirm.revoke-editor-title", { name: target.cmdrName }),
+    description: $ts(grant ? "confirm.make-editor-description" : "confirm.revoke-editor-description"),
+    confirmLabel: $ts(grant ? "action.make-editor" : "action.revoke-editor"),
+    destructive: !grant,
+    action: () => perform(target, () => userApi.editUser(target.id, { isEditor: grant }), grant ? "toast.made-editor" : "toast.revoked-editor"),
+  };
+}
 function confirmToggleBan(target: User) {
   const ban = !target.isBanned;
   confirmRequest.value = {

@@ -11,6 +11,21 @@
     <DefaultLabeledInput :label="$ts('form.email')" name="email" v-slot="field">
       <Input type="email" autocomplete="off" inputmode="email" v-bind="field" />
     </DefaultLabeledInput>
+    <FormField v-if="target" v-slot="{ componentField }" name="squadronRank">
+      <FormItem>
+        <FormLabel>{{ $t("form.rank") }}</FormLabel>
+        <Select v-bind="componentField">
+          <FormControl>
+            <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
+          </FormControl>
+          <SelectContent>
+            <SelectItem v-for="rank in SQUADRON_RANK_ORDER" :key="rank" :value="rank">{{ $t(`ranks.${rank}`) }}</SelectItem>
+          </SelectContent>
+        </Select>
+        <FormDescription>{{ $t("form.rank-hint") }}</FormDescription>
+        <FormMessage />
+      </FormItem>
+    </FormField>
 
     <template v-if="!target">
       <DefaultLabeledInput :label="$ts('form.password')" name="password" v-slot="field">
@@ -49,7 +64,7 @@
 <script lang="ts" setup>
 import { z } from "zod";
 
-// Create a user (no `target`) or edit one's names and email. Both need a fresh admin session.
+// Create a user (no `target`) or edit one's names, email and squadron rank. Both need a fresh admin session.
 const props = defineProps<{ target?: User | null }>();
 const emit = defineEmits<{ cancel: []; saved: [user: { id?: string; cmdrName: string }, created: boolean] }>();
 
@@ -71,15 +86,17 @@ const form = useForm({
         email: validators.email(),
         password: props.target ? z.string().optional() : validators.newPassword(),
         isAdmin: z.boolean().optional(),
+        squadronRank: z.enum(SQUADRON_RANK_ORDER as [SquadronRank, ...SquadronRank[]]).optional(),
       })
     )
   ),
-  initialValues: props.target ? { cmdrName: props.target.cmdrName, nickname: props.target.nickname, email: props.target.email } : { isAdmin: false },
+  initialValues: props.target ? { cmdrName: props.target.cmdrName, nickname: props.target.nickname, email: props.target.email, squadronRank: props.target.squadronRank } : { isAdmin: false },
 });
 
 /** Only the fields that changed: the API treats every field it gets as an edit. */
-function changes(values: { cmdrName: string; nickname: string; email: string }, target: User): EditUserBody {
+function changes(values: { cmdrName: string; nickname: string; email: string; squadronRank?: SquadronRank }, target: User): EditUserBody {
   const body: EditUserBody = {};
+  if (values.squadronRank && values.squadronRank !== target.squadronRank) body.squadronRank = values.squadronRank;
   if (values.cmdrName !== target.cmdrName) body.cmdrName = values.cmdrName;
   if (values.nickname !== target.nickname) body.nickname = values.nickname;
   if (values.email.toLowerCase() !== target.email.toLowerCase()) body.email = values.email;

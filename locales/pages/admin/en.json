@@ -28,7 +28,8 @@
     "admin": "Admin",
     "banned": "Banned",
     "not-activated": "Not activated",
-    "two-factor": "2FA"
+    "two-factor": "2FA",
+    "editor": "Editor"
   },
   "action": {
     "edit": "Edit {name}",
@@ -38,7 +39,9 @@
     "ban": "Ban",
     "unban": "Unban",
     "remove-totp": "Remove two-factor",
-    "self-hint": "You can't change your own admin rights or ban yourself."
+    "self-hint": "You can't change your own admin rights or ban yourself.",
+    "make-editor": "Make editor",
+    "revoke-editor": "Revoke editor"
   },
   "confirm": {
     "label": "Confirm action",
@@ -51,7 +54,11 @@
     "unban-title": "Unban {name}?",
     "unban-description": "They can sign in again.",
     "remove-totp-title": "Remove two-factor authentication of {name}?",
-    "remove-totp-description": "Use this when they lost their authenticator and backup codes. Until they set it up again, their password alone signs them in."
+    "remove-totp-description": "Use this when they lost their authenticator and backup codes. Until they set it up again, their password alone signs them in.",
+    "make-editor-title": "Make {name} an editor?",
+    "make-editor-description": "Editors write and edit information documents, including staff-only ones, and moderate the gallery. They get no other admin rights.",
+    "revoke-editor-title": "Revoke editor rights of {name}?",
+    "revoke-editor-description": "They can no longer edit information documents or moderate the gallery."
   },
   "toast": {
     "created": "{name} was created.",
@@ -60,7 +67,9 @@
     "revoked-admin": "{name} is no longer an admin.",
     "banned": "{name} was banned.",
     "unbanned": "{name} was unbanned.",
-    "totp-removed": "Two-factor authentication of {name} was removed."
+    "totp-removed": "Two-factor authentication of {name} was removed.",
+    "made-editor": "{name} is now an editor.",
+    "revoked-editor": "{name} is no longer an editor."
   },
   "form": {
     "cmdr-name": "CMDR name",
@@ -71,6 +80,8 @@
     "is-admin-hint": "Can edit every carrier and manage users.",
     "activation-mail": "The new user gets an activation email and can sign in once they confirm it.",
     "activation-admin": "Admin accounts are activated immediately; no email is sent.",
-    "create": "Create user"
+    "create": "Create user",
+    "rank": "Squadron rank",
+    "rank-hint": "Every rank except \"No rank\" makes the account a squadron member: it can read members-only documents and upload to the gallery."
   }
 }

@@ -17,6 +17,11 @@ export const useAuthStore = defineStore("auth", {
   getters: {
     isLoggedIn: (state) => state.status === "authenticated" && state.user !== null,
     isAdmin: (state) => state.status === "authenticated" && !!state.user?.isAdmin,
+    isEditor: (state) => state.status === "authenticated" && !!state.user?.isEditor,
+    /** Admins and editors: write information documents, moderate the gallery. */
+    isStaff: (state) => state.status === "authenticated" && !!(state.user?.isAdmin || state.user?.isEditor),
+    /** Squadron members and staff: read members-only documents, upload to the gallery. */
+    isMember: (state) => state.status === "authenticated" && !!(state.user?.isSquadronMember || state.user?.isAdmin || state.user?.isEditor),
   },
   actions: {
     setToken(token: TokenResponse) {

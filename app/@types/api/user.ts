@@ -17,6 +17,8 @@ declare global {
     squadronRank: SquadronRank;
     isSquadronMember: boolean;
     isAdmin?: boolean;
+    /** Writes information documents and moderates the gallery. */
+    isEditor?: boolean;
     isBanned?: boolean;
   };
 
@@ -37,6 +39,9 @@ declare global {
     cmdrName?: string;
     isBanned?: boolean;
     isAdmin?: boolean;
+    isEditor?: boolean;
+    /** Membership follows the rank: `none` means not a squadron member. */
+    squadronRank?: SquadronRank;
   };
 
   type AdminCreateUserBody = {

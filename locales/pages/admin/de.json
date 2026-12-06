@@ -28,7 +28,8 @@
     "admin": "Admin",
     "banned": "Gesperrt",
     "not-activated": "Nicht aktiviert",
-    "two-factor": "2FA"
+    "two-factor": "2FA",
+    "editor": "Redakteur"
   },
   "action": {
     "edit": "{name} bearbeiten",
@@ -38,7 +39,9 @@
     "ban": "Sperren",
     "unban": "Entsperren",
     "remove-totp": "Zwei-Faktor entfernen",
-    "self-hint": "Deine eigenen Adminrechte kannst du nicht ändern, und dich selbst nicht sperren."
+    "self-hint": "Deine eigenen Adminrechte kannst du nicht ändern, und dich selbst nicht sperren.",
+    "make-editor": "Zum Redakteur machen",
+    "revoke-editor": "Redakteursrechte entziehen"
   },
   "confirm": {
     "label": "Aktion bestätigen",
@@ -51,7 +54,11 @@
     "unban-title": "{name} entsperren?",
     "unban-description": "Das Konto kann sich wieder anmelden.",
     "remove-totp-title": "Zwei-Faktor-Anmeldung von {name} entfernen?",
-    "remove-totp-description": "Für den Fall, dass Authenticator und Backup-Codes verloren sind. Bis zur neuen Einrichtung reicht dann das Passwort zum Anmelden."
+    "remove-totp-description": "Für den Fall, dass Authenticator und Backup-Codes verloren sind. Bis zur neuen Einrichtung reicht dann das Passwort zum Anmelden.",
+    "make-editor-title": "{name} zum Redakteur machen?",
+    "make-editor-description": "Redakteure schreiben und bearbeiten Informationsdokumente, auch solche nur für Admins und Redakteure, und moderieren die Galerie. Weitere Adminrechte bekommen sie nicht.",
+    "revoke-editor-title": "{name} die Redakteursrechte entziehen?",
+    "revoke-editor-description": "Danach kann das Konto keine Informationsdokumente mehr bearbeiten und die Galerie nicht mehr moderieren."
   },
   "toast": {
     "created": "{name} wurde angelegt.",
@@ -60,7 +67,9 @@
     "revoked-admin": "{name} ist kein Admin mehr.",
     "banned": "{name} wurde gesperrt.",
     "unbanned": "{name} wurde entsperrt.",
-    "totp-removed": "Die Zwei-Faktor-Anmeldung von {name} wurde entfernt."
+    "totp-removed": "Die Zwei-Faktor-Anmeldung von {name} wurde entfernt.",
+    "made-editor": "{name} ist jetzt Redakteur.",
+    "revoked-editor": "{name} ist kein Redakteur mehr."
   },
   "form": {
     "cmdr-name": "CMDR-Name",
@@ -71,6 +80,8 @@
     "is-admin-hint": "Kann jeden Carrier bearbeiten und Benutzer verwalten.",
     "activation-mail": "Das neue Konto bekommt eine Aktivierungs-E-Mail und kann sich nach der Bestätigung anmelden.",
     "activation-admin": "Admin-Konten sind sofort aktiv; es wird keine E-Mail verschickt.",
-    "create": "Benutzer anlegen"
+    "create": "Benutzer anlegen",
+    "rank": "Staffelrang",
+    "rank-hint": "Jeder Rang außer „Kein Rang“ macht das Konto zum Staffelmitglied: Es kann Dokumente nur für Mitglieder lesen und in die Galerie hochladen."
   }
 }

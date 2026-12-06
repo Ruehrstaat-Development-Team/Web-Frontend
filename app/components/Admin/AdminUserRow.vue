@@ -15,6 +15,9 @@
           <li v-if="user.isAdmin">
             <Badge variant="solid">{{ $t("chip.admin") }}</Badge>
           </li>
+          <li v-if="user.isEditor">
+            <Badge variant="outline">{{ $t("chip.editor") }}</Badge>
+          </li>
           <li v-if="user.isBanned">
             <Badge variant="destructive">{{ $t("chip.banned") }}</Badge>
           </li>
@@ -48,6 +51,10 @@
             <LucideShieldUser />
             {{ $t(user.isAdmin ? "action.revoke-admin" : "action.make-admin") }}
           </DropdownMenuItem>
+          <DropdownMenuItem @select="$emit('toggle-editor')">
+            <LucidePenLine />
+            {{ $t(user.isEditor ? "action.revoke-editor" : "action.make-editor") }}
+          </DropdownMenuItem>
           <DropdownMenuItem :disabled="self" :class="!user.isBanned && 'text-destructive focus:text-destructive'" @select="$emit('toggle-ban')">
             <component :is="user.isBanned ? LucideCircleCheck : LucideBan" />
             {{ $t(user.isBanned ? "action.unban" : "action.ban") }}
@@ -71,5 +78,5 @@ import { LucideBan, LucideCircleCheck } from "@lucide/vue";
 
 // Operator directory row. `self` is the signed-in admin: no admin/ban changes on yourself.
 defineProps<{ user: User; self?: boolean }>();
-defineEmits<{ edit: []; "toggle-admin": []; "toggle-ban": []; "remove-totp": [] }>();
+defineEmits<{ edit: []; "toggle-admin": []; "toggle-editor": []; "toggle-ban": []; "remove-totp": [] }>();
 </script>

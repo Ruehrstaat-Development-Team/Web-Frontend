@@ -26,6 +26,9 @@ export function useAuth() {
     status: computed(() => store.status),
     isLoggedIn: computed(() => store.isLoggedIn),
     isAdmin: computed(() => store.isAdmin),
+    isEditor: computed(() => store.isEditor),
+    isStaff: computed(() => store.isStaff),
+    isMember: computed(() => store.isMember),
 
     /** Resolves once the session restored on page load is known (logged in or not). */
     ready: () => $sessionReady,

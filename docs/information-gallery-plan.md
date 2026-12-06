@@ -5,8 +5,8 @@
 Keep this section current: one line per work package, so work can resume on another machine.
 
 - Branches: API `feature/information-gallery` (from `dev` at ee39ecd), Web-Frontend `feature/information-gallery` (from `feature/frontend-rework` at 7a94735).
-- WP 1 API roles: open
-- WP 2 Frontend admin page: open
+- WP 1 API roles: done (API f2050af)
+- WP 2 Frontend admin page: done (rank select in the edit dialog, editor toggle in the row menu; tested on the local stack)
 - WP 3 API media: open
 - WP 4 API information: open
 - WP 5 Frontend foundations: open
