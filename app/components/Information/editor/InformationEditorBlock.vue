@@ -39,7 +39,7 @@
         :aria-label="$ts('information.editor.heading-label', { number: node.number })"
         :class="[
           'w-full border-b border-transparent bg-transparent pb-1 font-headline font-bold tracking-tight outline-none placeholder:text-muted-foreground/60 focus:border-primary/60',
-          node.depth === 0 ? 'text-2xl uppercase' : node.depth === 1 ? 'text-xl' : 'text-lg',
+          node.depth === 0 ? 'text-2xl' : node.depth === 1 ? 'text-xl' : 'text-lg',
         ]"
         @input="$emit('edit', { heading: ($event.target as HTMLInputElement).value })"
       />

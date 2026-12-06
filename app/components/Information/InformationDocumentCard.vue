@@ -11,7 +11,7 @@
         <span class="hud-label min-w-0 flex-1 truncate text-muted-foreground">{{ $t(`info-category.${document.category}`) }}</span>
         <InformationVisibilityBadge :visibility="document.visibility" />
       </div>
-      <h3 class="font-headline text-lg leading-snug font-bold tracking-tight uppercase transition-colors group-hover:text-highlight">{{ document.title }}</h3>
+      <h3 class="font-headline text-lg leading-snug font-bold tracking-tight transition-colors group-hover:text-highlight">{{ document.title }}</h3>
       <p v-if="document.summary" class="line-clamp-3 text-sm text-muted-foreground">{{ document.summary }}</p>
       <p class="hud-readout mt-auto pt-1 text-xs text-muted-foreground">{{ $t("information.updated", { date: $td(document.updatedAt, { dateStyle: "medium" }) }) }}</p>
     </article>

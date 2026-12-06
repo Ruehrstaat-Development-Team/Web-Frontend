@@ -2,7 +2,7 @@
   <section v-if="node.block.type === 'chapter'" :id="`block-${node.block.id}`" class="scroll-mt-6" :class="node.depth === 0 ? 'mt-12 first:mt-0' : 'mt-8'">
     <component
       :is="headingTag"
-      :class="['flex items-baseline gap-3 font-headline font-bold tracking-tight', node.depth === 0 && 'text-2xl uppercase', node.depth === 1 && 'text-xl', node.depth >= 2 && 'text-lg']"
+      :class="['flex items-baseline gap-3 font-headline font-bold tracking-tight', node.depth === 0 && 'text-2xl', node.depth === 1 && 'text-xl', node.depth >= 2 && 'text-lg']"
     >
       <span class="hud-readout shrink-0 text-[0.7em] font-normal text-highlight">{{ node.number }}</span>
       <span class="min-w-0">{{ node.block.heading || $t("information.untitled-chapter") }}</span>

@@ -2,7 +2,7 @@
   <Dialog :open="open" @update:open="(value) => !busy && (open = value)">
     <DialogContent class="max-w-lg">
       <DialogHeader>
-        <HudSectionLabel code="ALB">{{ $t("album.label") }}</HudSectionLabel>
+        <HudSectionLabel>{{ $t("album.label") }}</HudSectionLabel>
         <DialogTitle>{{ album ? $t("album.edit") : $t("album.create") }}</DialogTitle>
         <DialogDescription>{{ $t("album.form-description") }}</DialogDescription>
       </DialogHeader>

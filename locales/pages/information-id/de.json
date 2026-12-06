@@ -1,8 +1,8 @@
 {
-  "label": "Informationsdatenbank",
+  "label": "Guides & Infos",
   "not-found-title": "Dokument nicht gefunden",
   "not-found": "Dieses Dokument gibt es nicht, oder du darfst es nicht lesen.",
-  "not-found-visitor": "Dieses Dokument gibt es nicht, oder es ist nur für Staffelmitglieder. Melde dich an, um mehr zu sehen.",
+  "not-found-visitor": "Dieses Dokument gibt es nicht, oder es ist nur für Squadron-Mitglieder. Melde dich an, um mehr zu sehen.",
   "login": "Anmelden",
   "to-list": "Alle Dokumente",
   "load-failed": "Das Dokument konnte nicht geladen werden.",

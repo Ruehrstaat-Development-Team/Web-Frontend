@@ -1,7 +1,7 @@
 {
-  "title": "Informationsdatenbank",
-  "label": "Intel",
-  "description": "Anleitungen und Informationen über die Squadron und ihre Einsätze.",
+  "title": "Guides & Infos",
+  "label": "Squadron-Handbuch",
+  "description": "Schiffs-Builds, Carrier-Checklisten und Squadron-Notizen, von Mitgliedern für Mitglieder.",
   "stat-documents": "Dokumente",
   "create": "Neues Dokument",
   "create-description": "Gib ihm einen Titel und eine Kategorie; Kapitel, Text und Bilder fügst du danach hinzu.",

@@ -47,13 +47,13 @@
         <aside class="flex min-h-0 flex-col gap-6 border-t border-border p-6 lg:max-h-[calc(var(--stage-h)+4rem)] lg:overflow-y-auto lg:border-t-0 lg:border-l">
           <div class="grid gap-3 pr-6">
             <div class="flex flex-wrap items-center gap-2">
-              <HudSectionLabel code="IMG">{{ $t("lightbox.label") }}</HudSectionLabel>
+              <HudSectionLabel>{{ $t("lightbox.label") }}</HudSectionLabel>
               <Badge v-if="image.hidden" variant="warning">
                 <LucideEyeOff aria-hidden="true" />
                 {{ $t("hidden") }}
               </Badge>
             </div>
-            <DialogTitle class="font-headline text-xl leading-tight font-bold tracking-tight uppercase">
+            <DialogTitle class="font-headline text-xl leading-tight font-bold tracking-tight">
               {{ image.title || $t("image-by", { name: image.uploader?.cmdrName ?? $ts("unknown-cmdr") }) }}
             </DialogTitle>
             <DialogDescription v-if="image.description" class="text-sm whitespace-pre-line text-muted-foreground">{{ image.description }}</DialogDescription>

@@ -8,7 +8,7 @@
       </i18n-link>
       <div class="min-w-0 flex-1">
         <p class="hud-label text-muted-foreground">{{ $t("label") }}</p>
-        <h1 class="truncate font-headline text-xl font-bold tracking-tight uppercase">{{ editor.document.value?.title ?? "…" }}</h1>
+        <h1 class="truncate font-headline text-xl font-bold tracking-tight">{{ editor.document.value?.title ?? "…" }}</h1>
       </div>
       <span :class="['flex items-center gap-1.5 text-xs', stateTone]" role="status" aria-live="polite">
         <LucideLoaderCircle v-if="editor.saveState.value === 'saving'" class="size-3.5 animate-spin" aria-hidden="true" />

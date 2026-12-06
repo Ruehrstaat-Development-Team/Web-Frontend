@@ -2,7 +2,7 @@
   <Dialog :open="open" @update:open="onOpenChange">
     <DialogContent class="max-h-[92vh] max-w-3xl grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden" @interact-outside="(event) => busy && event.preventDefault()">
       <DialogHeader>
-        <HudSectionLabel code="UPL">{{ $t("upload.label") }}</HudSectionLabel>
+        <HudSectionLabel>{{ $t("upload.label") }}</HudSectionLabel>
         <DialogTitle>{{ $t("upload.title") }}</DialogTitle>
         <DialogDescription>{{ $t("upload.description") }}</DialogDescription>
       </DialogHeader>

@@ -1,5 +1,5 @@
 <template>
-  <PageHeader :page-title="$ts('title')" :label="$ts('label')" label-code="DB" :description="$ts('description')">
+  <PageHeader :page-title="$ts('title')" :label="$ts('label')" :description="$ts('description')">
     <template #readout>
       <HudStat :label="$ts('stat-documents')" :value="allDocuments ? allDocuments.length : '—'" size="lg" tone="highlight" align="end" />
     </template>
@@ -42,7 +42,7 @@
       <!-- Overview: categories, then every document by category -->
       <template v-else-if="!filtering">
         <section class="grid gap-4" aria-labelledby="info-categories">
-          <HudSectionLabel id="info-categories" as="h2" code="CAT">{{ $t("categories") }}</HudSectionLabel>
+          <HudSectionLabel id="info-categories" as="h2">{{ $t("categories") }}</HudSectionLabel>
           <ul class="grid grid-cols-2 gap-2 @2xl/main:grid-cols-3 @5xl/main:grid-cols-4 @7xl/main:grid-cols-5">
             <li v-for="entry in INFO_CATEGORIES" :key="entry.key">
               <button
@@ -96,7 +96,7 @@
   <Dialog v-model:open="createOpen">
     <DialogContent class="max-w-xl">
       <DialogHeader>
-        <HudSectionLabel code="NEW">{{ $t("label") }}</HudSectionLabel>
+        <HudSectionLabel>{{ $t("label") }}</HudSectionLabel>
         <DialogTitle>{{ $t("create") }}</DialogTitle>
         <DialogDescription>{{ $t("create-description") }}</DialogDescription>
       </DialogHeader>

@@ -1,5 +1,5 @@
 <template>
-  <PageHeader :page-title="$ts('title')" :label="$ts('label')" label-code="GAL" :description="$ts('description')">
+  <PageHeader :page-title="$ts('title')" :label="$ts('label')" :description="$ts('description')">
     <template #readout>
       <HudStat :label="$ts('stat-images')" :value="loading ? null : `${$tn(items.length)}${nextCursor ? '+' : ''}`" size="lg" tone="highlight" align="end" />
     </template>

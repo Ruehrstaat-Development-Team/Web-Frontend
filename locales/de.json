@@ -257,7 +257,7 @@
   },
   "info-category": {
     "getting-started": "Erste Schritte",
-    "squadron": "Staffel & Regeln",
+    "squadron": "Squadron & Regeln",
     "fleet-carriers": "Flottenträger",
     "ships-outfitting": "Schiffe & Ausrüstung",
     "engineering": "Ingenieure",
@@ -274,7 +274,7 @@
     "public": "Öffentlich",
     "public-hint": "Alle können es lesen, auch Besucher.",
     "members": "Mitglieder",
-    "members-hint": "Staffelmitglieder, Redakteure und Admins.",
+    "members-hint": "Squadron-Mitglieder, Redakteure und Admins.",
     "staff": "Intern",
     "staff-hint": "Nur Redakteure und Admins."
   },
