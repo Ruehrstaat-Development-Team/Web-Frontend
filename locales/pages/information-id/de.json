@@ -1,0 +1,19 @@
+{
+  "label": "Informationsdatenbank",
+  "not-found-title": "Dokument nicht gefunden",
+  "not-found": "Dieses Dokument gibt es nicht, oder du darfst es nicht lesen.",
+  "not-found-visitor": "Dieses Dokument gibt es nicht, oder es ist nur für Staffelmitglieder. Melde dich an, um mehr zu sehen.",
+  "login": "Anmelden",
+  "to-list": "Alle Dokumente",
+  "load-failed": "Das Dokument konnte nicht geladen werden.",
+  "retry": "Erneut versuchen",
+  "empty": "Hier steht noch nichts.",
+  "empty-staff": "Dieses Dokument ist noch leer. Füge über „Bearbeiten“ Kapitel, Text und Bilder hinzu.",
+  "edited-by": "Zuletzt bearbeitet von CMDR {name} am {date}",
+  "edited": "Zuletzt bearbeitet am {date}",
+  "contents": "Inhalt",
+  "backlinks": "Verlinkt von",
+  "image": "Bild",
+  "image-viewer": "Das Bild in größerer Ansicht.",
+  "open-original": "Original öffnen"
+}

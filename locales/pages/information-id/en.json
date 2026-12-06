@@ -1,0 +1,19 @@
+{
+  "label": "Information Database",
+  "not-found-title": "Document not found",
+  "not-found": "This document doesn't exist, or you're not allowed to read it.",
+  "not-found-visitor": "This document doesn't exist, or it's only for squadron members. Log in to see more.",
+  "login": "Log in",
+  "to-list": "All documents",
+  "load-failed": "The document couldn't be loaded.",
+  "retry": "Try again",
+  "empty": "Nothing has been written here yet.",
+  "empty-staff": "This document is still empty. Use \"Edit\" to add chapters, text and images.",
+  "edited-by": "Last edited by CMDR {name} on {date}",
+  "edited": "Last edited on {date}",
+  "contents": "Contents",
+  "backlinks": "Linked from",
+  "image": "Image",
+  "image-viewer": "The image at a larger size.",
+  "open-original": "Open original"
+}

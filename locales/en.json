@@ -275,6 +275,10 @@
       "category": "Category",
       "visibility": "Who can read it",
       "create": "Create document"
-    }
+    },
+    "untitled-chapter": "Untitled chapter",
+    "link-unavailable": "Unavailable document",
+    "link-unavailable-hint": "The linked document was deleted, or you're not allowed to read it.",
+    "open-image": "Show the image larger"
   }
 }

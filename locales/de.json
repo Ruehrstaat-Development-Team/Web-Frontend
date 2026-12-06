@@ -275,6 +275,10 @@
       "category": "Kategorie",
       "visibility": "Wer es lesen kann",
       "create": "Dokument anlegen"
-    }
+    },
+    "untitled-chapter": "Kapitel ohne Titel",
+    "link-unavailable": "Dokument nicht verfügbar",
+    "link-unavailable-hint": "Das verlinkte Dokument wurde gelöscht, oder du darfst es nicht lesen.",
+    "open-image": "Bild größer anzeigen"
   }
 }
