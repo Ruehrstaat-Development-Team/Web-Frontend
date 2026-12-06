@@ -1,7 +1,7 @@
 {
   "title": "Galerie",
   "label": "Squadron-Screenshots",
-  "description": "Screenshots von Squadron-Mitgliedern, geordnet nach Alben und Carriern.",
+  "description": "Screenshots von Squadron-Mitgliedern, filterbar nach Album und Carrier.",
   "stat-images": "Bilder",
   "albums": "Alben",
   "all-images": "Alle Screenshots",

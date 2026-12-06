@@ -171,7 +171,7 @@ const details = computed(() => {
     { label: $ts("carrier.fields.category"), value: $ts(`carrier.category.${current.category}`) },
     { label: $ts("carrier.fields.docking"), value: $ts(`carrier.dockingaccess.${current.dockingAccess}`) },
     { label: $ts("carrier.fields.owner"), value: current.owner || $ts("carrier.form.no-owner") },
-    { label: $ts("carrier.fields.location"), value: current.currentLocation || "…" },
+    { label: $ts("carrier.fields.location"), value: current.currentLocation || $ts("carrier.fields.location-unknown") },
   ];
 });
 

@@ -4,7 +4,7 @@
     "label": "Elite Dangerous Squadron",
     "title": "Welcome to",
     "title-highlight": "Ruehrstaat Squadron",
-    "description": "An Elite Dangerous player squadron sharing a fleet of carriers for Community Goals and wing operations. Track live carrier positions and docking access right here.",
+    "description": "An Elite Dangerous player squadron sharing a fleet of carriers for Community Goals and wing operations. This site shows where each carrier is and who can dock.",
     "cta-fleet": "View carriers",
     "cta-commanders": "View commanders",
     "status": "Active in the squadron",
@@ -22,7 +22,7 @@
     "information-title": "Guides & Info",
     "information-description": "Ship builds, carrier checklists and squadron rules.",
     "gallery-title": "Gallery",
-    "gallery-description": "Screenshots uploaded by squadron members, grouped by album and carrier.",
+    "gallery-description": "Screenshots from squadron members. Filter them by album or carrier.",
     "open": "Open",
     "documents": "Documents",
     "images": "Screenshots"

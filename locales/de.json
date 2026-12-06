@@ -38,7 +38,8 @@
     "confirm": "Bestätigen",
     "close": "Schließen",
     "create": "Erstellen",
-    "back": "Zurück"
+    "back": "Zurück",
+    "not-set": "Nicht gesetzt"
   },
   "validation": {
     "required": "Pflichtfeld.",
@@ -235,7 +236,8 @@
       "cargo-space": "Frachtraum (t)",
       "cargo-used": "Fracht belegt (t)",
       "balance": "Guthaben (cr)",
-      "reserve": "Reserve (cr)"
+      "reserve": "Reserve (cr)",
+      "location-unknown": "Position unbekannt"
     },
     "form": {
       "identity": "Allgemein",

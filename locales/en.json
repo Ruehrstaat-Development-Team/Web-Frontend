@@ -38,7 +38,8 @@
     "confirm": "Confirm",
     "close": "Close",
     "create": "Create",
-    "back": "Back"
+    "back": "Back",
+    "not-set": "Not set"
   },
   "validation": {
     "required": "This field is required.",
@@ -235,7 +236,8 @@
       "cargo-space": "Cargo space (t)",
       "cargo-used": "Cargo used (t)",
       "balance": "Balance (cr)",
-      "reserve": "Reserve (cr)"
+      "reserve": "Reserve (cr)",
+      "location-unknown": "Unknown location"
     },
     "form": {
       "identity": "Basics",
