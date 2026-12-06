@@ -1,6 +1,6 @@
 <template>
   <SidebarMenuItem>
-    <SidebarMenuButton :tooltip="$ts(item.title)" :is-active="isActive" as-child>
+    <SidebarMenuButton :tooltip="item.title" :is-active="isActive" as-child>
       <i18n-link :to="item.location">
         <component v-if="item.icon" :is="item.icon" />
         <span>{{ $t(item.title) }}</span>
