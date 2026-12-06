@@ -17,12 +17,21 @@
 
   <PageContent class="pb-16">
     <HudPanel :title="$ts('directory')" :icon="LucideUsers" rail>
-      <template #actions>
-        <div class="relative w-56 sm:w-72">
+      <div class="mb-4 flex flex-wrap items-center gap-2">
+        <div class="relative min-w-48 flex-1 sm:max-w-sm">
           <LucideSearch class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <Input v-model="search" type="search" :placeholder="$ts('search')" :aria-label="$ts('search')" class="pl-9" />
         </div>
-      </template>
+        <Select v-model="sortBy">
+          <SelectTrigger class="w-48" :aria-label="$ts('sort.label')">
+            <LucideArrowDownUp class="text-muted-foreground" aria-hidden="true" />
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem v-for="option in SORT_OPTIONS" :key="option" :value="option">{{ $t(`sort.${option}`) }}</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
 
       <HudAlert v-if="error" variant="error" :title="$ts('load-failed')">
         {{ message(error) }}
@@ -95,11 +104,14 @@ useHead({ title: () => `${$ts("title")} | Ruehrstaat Squadron` });
 const { data: users, error, refresh } = useAsyncData("admin-users", () => userApi.getAllUsers(), { lazy: true, default: () => null });
 
 const search = ref("");
+const SORT_OPTIONS = ["name", "rank"] as const;
+const sortBy = ref<(typeof SORT_OPTIONS)[number]>("name");
 const filtered = computed(() => {
   const query = search.value.trim().toLowerCase();
+  const byName = (a: User, b: User) => a.cmdrName.localeCompare(b.cmdrName);
   return [...(users.value ?? [])]
     .filter((entry) => !query || [entry.cmdrName, entry.nickname, entry.email].some((value) => value.toLowerCase().includes(query)))
-    .sort((a, b) => a.cmdrName.localeCompare(b.cmdrName));
+    .sort(sortBy.value === "rank" ? (a, b) => compareSquadronRank(a.squadronRank, b.squadronRank) || byName(a, b) : byName);
 });
 const stats = computed(() => ({
   admins: (users.value ?? []).filter((entry) => entry.isAdmin).length,

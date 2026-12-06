@@ -11,6 +11,11 @@
   "edit-description": "Änderungen gelten sofort.",
   "directory": "Kontenverzeichnis",
   "search": "Name oder E-Mail suchen",
+  "sort": {
+    "label": "Sortieren nach",
+    "name": "Nach Name",
+    "rank": "Nach Rang"
+  },
   "load-failed": "Die Benutzer konnten nicht geladen werden",
   "retry": "Erneut versuchen",
   "limit-hint": "Die API liefert höchstens {limit} Benutzer. Verzeichnis und Suche können daher unvollständig sein.",

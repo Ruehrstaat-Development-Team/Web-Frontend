@@ -11,6 +11,11 @@
   "edit-description": "Changes take effect immediately.",
   "directory": "Operator directory",
   "search": "Search name or email",
+  "sort": {
+    "label": "Sort by",
+    "name": "By name",
+    "rank": "By rank"
+  },
   "load-failed": "The users could not be loaded",
   "retry": "Retry",
   "limit-hint": "The API lists at most {limit} users, so the directory and its search may be incomplete.",
