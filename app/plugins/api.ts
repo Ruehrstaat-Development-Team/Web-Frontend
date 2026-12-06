@@ -33,7 +33,10 @@ export default defineNuxtPlugin({
   name: "api",
   setup(nuxtApp) {
     const config = useRuntimeConfig();
-    const baseURL = config.public.API_BASE_URL as string;
+    const baseURL = config.public.API_BASE_URL as string | undefined;
+    // Without it every request goes to the frontend itself and gets the SPA HTML back,
+    // which shows up as nonsense data instead of an error.
+    if (!baseURL) throw new Error("API_BASE_URL is not set: build or start the app with API_BASE_URL=<api origin>/v1/.");
     const auth = useAuthStore();
     const persistent = usePersistentStore();
     const volatile = useVolatileStore();

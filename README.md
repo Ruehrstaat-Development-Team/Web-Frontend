@@ -20,6 +20,16 @@ yarn install
 bun install
 ```
 
+## API
+
+The app needs the URL of the Ruehrstaat API's `v1` routes in `API_BASE_URL`, for both `dev` and `build`. Without it the app stops with an error.
+
+```bash
+API_BASE_URL=http://localhost:8000/v1/ pnpm dev
+```
+
+The API must allow the frontend's origin (`CORS_ALLOWED_ORIGINS`, `FRONTEND_URL`), and both must be same-site for the refresh cookie.
+
 ## Development Server
 
 Start the development server on `http://localhost:3000`:
