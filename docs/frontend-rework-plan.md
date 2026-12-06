@@ -7,13 +7,12 @@
   - `/carrier/[id]` loads the public carrier first. It asks for the full one only for admins, or when the public owner name matches the user: `GET /carrier/:id` answers 403 to other members and 500 for ownerless carriers. After a save it reloads the carrier, because the PATCH response lacks the owner.
   - Phase 5: `/commanders` sorts the rank groups client-side and shows compact dossier cards (`app/components/Commander/CommanderCard.vue`) with the rank insignia instead of portraits; the signed-in commander's card is marked.
   - Phase 6: `/admin` (`app/components/Admin/*`). Edit and create run in a dialog form; admin, ban and 2FA removal go through `AdminConfirmDialog`. The admin can't change admin or ban on themselves. The re-auth dialog sits above other dialogs (`z-[60]`), because a fresh-session action can start from one.
-  - Admin 2FA removal needs the API fix on `Ruehrstaat-API` branch `fix/admin-remove-totp` (not merged yet). Without it, `DELETE /users/:id/totp` answers 500: it wrote NULL into the NOT NULL `otp_backup_codes` column.
+  - Admin 2FA removal needs the API fix from `Ruehrstaat-API` branch `fix/admin-remove-totp` (merged into the API's `dev` on 2026-12-06). Without it, `DELETE /users/:id/totp` answers 500: it wrote NULL into the NOT NULL `otp_backup_codes` column.
   - Phase 6 follow-up: the directory sorts by name or by rank.
   - Phase 7: the home hero keeps the existing squadron copy and shows live carrier and commander counts from the public endpoints. The fake "Desktop-App / Live-Data: Connected" indicators are gone (no API behind them). Three sections follow: links to the site's areas, the rank ladder with live counts (plus "No rank" when the public roster lists any), and general facts about Elite Dangerous and fleet carriers. All copy beyond the hero text is new and still needs a review by the squadron.
   - Gallery and Information were already `PagePlaceholder` shells.
   - Phase 8: every user-facing API error code has a message in both languages. The en/de locale files have the same keys and no template text is hard-coded. Removed: the auth handoff notes, the stale `server/assets/_locales` copies, and the unused shadcn card and stepper. The progress bars format percentages per locale, and the app stops with an error when `API_BASE_URL` is missing.
 - **Before merging into `dev`:**
-  - merge the API fix `fix/admin-remove-totp`
   - have the squadron review the new home copy
 - **Dev-server gotcha:** nuxt-i18n-micro 4.1.4's translation watcher crashes with "Cannot read properties of undefined (reading 'map')" after Nitro rebuilds, for example when files are added or deleted. Restart `pnpm dev`. This is an upstream bug (the private config omits `rootDirs` outside prerendering).
 - **Decision made after the plan:** the user/login block stays at the **bottom** of the sidebar (footer), not at the top as stitch shows and Phase 1 says.
@@ -256,7 +255,7 @@
 
 ## Open, outside this plan
 
-- **Frontend CI:** only the release workflow exists. A build/typecheck workflow on pushes and pull requests is still undecided (the last open question of the removed `FRONTEND_AUTH_CHANGE_HANDOFF.md`; its other questions are settled: in-memory access token with refresh-cookie restore, fragment-only link secrets, Discord callback and bootstrap as in Phases 2–3).
+- **Frontend CI:** done: `.github/workflows/ci.yml` runs the format check, typecheck and build on pushes to `main`/`dev` and on pull requests (`pnpm format:check`, `pnpm typecheck` locally). This was the last open question of the removed `FRONTEND_AUTH_CHANGE_HANDOFF.md`.
 
 ## To confirm during implementation
 

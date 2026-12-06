@@ -12,7 +12,6 @@
     "proseWrap": "preserve",
     "htmlWhitespaceSensitivity": "css",
     "jsxSingleQuote": false,
-    "jsxBracketSameLine": false,
     "embeddedLanguageFormatting": "auto",
     "overrides": [
         {
