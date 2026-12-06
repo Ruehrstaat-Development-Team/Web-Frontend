@@ -57,9 +57,7 @@ onMounted(async () => {
     await ready();
     if (isLoggedIn.value) await reloadUser().catch(() => undefined);
   } catch (error) {
-    errorMessage.value = isApiError(error, ApiErrorCode.InvalidEmailChangeToken, ApiErrorCode.EmailChangeNotRequested, ApiErrorCode.Forbidden)
-      ? $ts("expired")
-      : message(error);
+    errorMessage.value = isApiError(error, ApiErrorCode.InvalidEmailChangeToken, ApiErrorCode.EmailChangeNotRequested, ApiErrorCode.Forbidden) ? $ts("expired") : message(error);
     status.value = "invalid";
   }
 });

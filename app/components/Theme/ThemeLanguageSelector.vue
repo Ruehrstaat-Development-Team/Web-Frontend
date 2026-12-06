@@ -1,7 +1,12 @@
 <template>
   <DropdownMenu>
     <DropdownMenuTrigger as-child>
-      <Button variant="ghost" :size="showLabel ? 'default' : 'icon'" :class="cn('text-sidebar-foreground hover:bg-sidebar-muted hover:text-sidebar-accent-foreground', showLabel && 'w-full justify-start px-3')" :aria-label="$t('layout-default.menu.toggle-language')">
+      <Button
+        variant="ghost"
+        :size="showLabel ? 'default' : 'icon'"
+        :class="cn('text-sidebar-foreground hover:bg-sidebar-muted hover:text-sidebar-accent-foreground', showLabel && 'w-full justify-start px-3')"
+        :aria-label="$t('layout-default.menu.toggle-language')"
+      >
         <LucideGlobe />
         <template v-if="showLabel">
           <span>{{ $t("layout-default.menu.toggle-language") }}</span>

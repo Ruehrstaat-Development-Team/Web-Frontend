@@ -1,6 +1,8 @@
 <template>
   <DropdownMenu>
-    <DropdownMenuTrigger class="flex w-full cursor-pointer items-center px-3 py-1.5 outline-none transition-colors hover:bg-sidebar-muted focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-muted group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+    <DropdownMenuTrigger
+      class="flex w-full cursor-pointer items-center px-3 py-1.5 outline-none transition-colors hover:bg-sidebar-muted focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-muted group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+    >
       <NavigationSidebarUserProfile :user="user" :expanded="expanded">
         <LucideChevronsUpDown :size="14" class="shrink-0 text-sidebar-muted-foreground" aria-hidden="true" />
       </NavigationSidebarUserProfile>

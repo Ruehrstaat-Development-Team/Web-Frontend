@@ -20,15 +20,7 @@
     <form v-else class="grid gap-4" novalidate @submit.prevent="approve(digits, 'quick')">
       <div class="grid gap-2">
         <Label for="device-code">{{ $t("code") }}</Label>
-        <Input
-          id="device-code"
-          v-model="code"
-          inputmode="numeric"
-          autocomplete="off"
-          maxlength="7"
-          placeholder="000 000"
-          class="hud-readout h-14 text-center text-2xl tracking-[0.5em]"
-        />
+        <Input id="device-code" v-model="code" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" class="hud-readout h-14 text-center text-2xl tracking-[0.5em]" />
       </div>
       <HudAlert v-if="error" variant="error">{{ error }}</HudAlert>
       <Button type="submit" variant="primary" :disabled="busy || digits.length !== 6">

@@ -13,7 +13,16 @@
 </template>
 
 <script lang="ts" setup>
-import { PageSettingsDiscord, PageSettingsEmail, PageSettingsPasskeys, PageSettingsPassword, PageSettingsPreferences, PageSettingsProfile, PageSettingsSessions, PageSettingsTwoFactor } from "#components";
+import {
+  PageSettingsDiscord,
+  PageSettingsEmail,
+  PageSettingsPasskeys,
+  PageSettingsPassword,
+  PageSettingsPreferences,
+  PageSettingsProfile,
+  PageSettingsSessions,
+  PageSettingsTwoFactor,
+} from "#components";
 
 definePageMeta({
   middleware: ["auth"],

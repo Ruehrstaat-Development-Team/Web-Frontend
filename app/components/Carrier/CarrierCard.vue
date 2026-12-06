@@ -1,5 +1,8 @@
 <template>
-  <i18n-link :to="{ name: 'carrier-id', params: { id: carrier.id } }" class="group block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+  <i18n-link
+    :to="{ name: 'carrier-id', params: { id: carrier.id } }"
+    class="group block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+  >
     <article class="relative flex h-full flex-col bg-card transition-colors duration-200 hud-chamfer group-hover:bg-surface-bright">
       <CarrierImage :carrier="carrier" class="h-28 shrink-0">
         <Badge variant="solid" class="absolute top-3 left-3">{{ $t(`carrier.category.${carrier.category}`) }}</Badge>

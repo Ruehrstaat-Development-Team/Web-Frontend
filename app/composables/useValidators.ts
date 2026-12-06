@@ -4,7 +4,11 @@ import { z } from "zod";
 export function useValidators() {
   const { $ts } = useI18n();
 
-  const required = () => z.string({ required_error: $ts("validation.required") }).trim().min(1, $ts("validation.required"));
+  const required = () =>
+    z
+      .string({ required_error: $ts("validation.required") })
+      .trim()
+      .min(1, $ts("validation.required"));
 
   return {
     required,

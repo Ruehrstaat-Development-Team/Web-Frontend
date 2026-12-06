@@ -1,15 +1,5 @@
 <template>
-  <section
-    :class="
-      cn(
-        'relative bg-card text-card-foreground',
-        rail && 'hud-rail',
-        chamfer && 'hud-chamfer',
-        glass && 'hud-glass',
-        props.class
-      )
-    "
-  >
+  <section :class="cn('relative bg-card text-card-foreground', rail && 'hud-rail', chamfer && 'hud-chamfer', glass && 'hud-glass', props.class)">
     <div v-if="powerbar" class="hud-powerbar absolute inset-x-0 top-0" aria-hidden="true" />
     <header v-if="hasHeader" class="flex items-start justify-between gap-4 px-6 pt-5 pb-4">
       <slot name="header">
