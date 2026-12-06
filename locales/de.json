@@ -264,5 +264,16 @@
     "members-hint": "Staffelmitglieder, Redakteure und Admins.",
     "staff": "Intern",
     "staff-hint": "Nur Redakteure und Admins."
+  },
+  "information": {
+    "updated": "Aktualisiert am {date}",
+    "form": {
+      "title": "Titel",
+      "title-required": "Gib einen Titel ein.",
+      "summary": "Zusammenfassung",
+      "category": "Kategorie",
+      "visibility": "Wer es lesen kann",
+      "create": "Dokument anlegen"
+    }
   }
 }

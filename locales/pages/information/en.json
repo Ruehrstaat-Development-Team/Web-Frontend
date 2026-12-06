@@ -1,5 +1,20 @@
 {
   "title": "Information Database",
   "label": "Intel",
-  "description": "Guides and information about the squadron and its operations."
+  "description": "Guides and information about the squadron and its operations.",
+  "stat-documents": "Documents",
+  "create": "New document",
+  "create-description": "Give it a title and a category; you'll add chapters, text and images next.",
+  "search": "Search titles and text",
+  "filter-category": "Category",
+  "all-categories": "All categories",
+  "categories": "Categories",
+  "load-failed": "The documents couldn't be loaded.",
+  "retry": "Try again",
+  "empty": "There are no documents yet.",
+  "empty-staff": "There are no documents yet. Create the first one with \"New document\".",
+  "results": "Results",
+  "results-count": "{count} documents found",
+  "show-all": "Show all",
+  "no-match": "No documents match."
 }

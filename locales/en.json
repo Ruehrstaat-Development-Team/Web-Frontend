@@ -264,5 +264,16 @@
     "members-hint": "Squadron members, editors and admins.",
     "staff": "Staff",
     "staff-hint": "Editors and admins only."
+  },
+  "information": {
+    "updated": "Updated {date}",
+    "form": {
+      "title": "Title",
+      "title-required": "Enter a title.",
+      "summary": "Summary",
+      "category": "Category",
+      "visibility": "Who can read it",
+      "create": "Create document"
+    }
   }
 }
