@@ -23,8 +23,25 @@
         :stat-label="$ts('hero.commanders')"
         class="sm:col-span-2"
       />
-      <PageIndexFeatureCard to="information" :icon="LucideDatabase" code="DB" :title="$ts('onboard.information-title')" :description="$ts('onboard.information-description')" pending />
-      <PageIndexFeatureCard to="gallery" :icon="LucideImages" code="GAL" :title="$ts('onboard.gallery-title')" :description="$ts('onboard.gallery-description')" pending />
+      <PageIndexFeatureCard
+        to="information"
+        :icon="LucideDatabase"
+        code="DB"
+        :title="$ts('onboard.information-title')"
+        :description="$ts('onboard.information-description')"
+        :stat="documents"
+        :stat-label="$ts('onboard.documents')"
+      />
+      <PageIndexFeatureCard
+        to="gallery"
+        :icon="LucideImages"
+        code="GAL"
+        :title="$ts('onboard.gallery-title')"
+        :description="$ts('onboard.gallery-description')"
+        :stat="images"
+        :stat-more="moreImages"
+        :stat-label="$ts('onboard.images')"
+      />
     </div>
   </section>
 </template>
@@ -33,5 +50,5 @@
 import { LucideDatabase, LucideImages, LucideRocket, LucideUsers } from "@lucide/vue";
 
 // "What's on board": one tile per area of the site, with live counts where the API has them.
-defineProps<{ carriers: number | null; commanders: number | null }>();
+defineProps<{ carriers: number | null; commanders: number | null; documents: number | null; images: number | null; moreImages?: boolean }>();
 </script>

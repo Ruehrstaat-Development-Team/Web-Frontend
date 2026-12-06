@@ -7,8 +7,7 @@
         <div :class="['flex shrink-0 items-center justify-center bg-primary/12 text-highlight hud-chamfer-sm', large ? 'size-16' : 'size-12']">
           <component :is="icon" :class="large ? 'size-8' : 'size-6'" aria-hidden="true" />
         </div>
-        <Badge v-if="pending" variant="outline">{{ $t("onboard.pending") }}</Badge>
-        <span v-else class="hud-label text-muted-foreground/70">// {{ code }}</span>
+        <span class="hud-label text-muted-foreground/70">// {{ code }}</span>
       </div>
 
       <div :class="['mt-auto min-w-0', large && 'max-w-xl']">
@@ -18,8 +17,8 @@
         <p class="mt-2 text-sm leading-relaxed text-muted-foreground" :class="large && 'sm:text-base'">{{ description }}</p>
       </div>
 
-      <div v-if="statLabel || !pending" class="flex flex-wrap items-end justify-between gap-4">
-        <HudStat v-if="statLabel" :label="statLabel" :value="stat === null || stat === undefined ? null : $tn(stat)" :size="large ? 'lg' : 'md'" tone="highlight" />
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <HudStat v-if="statLabel" :label="statLabel" :value="stat === null || stat === undefined ? null : `${$tn(stat)}${statMore ? '+' : ''}`" :size="large ? 'lg' : 'md'" tone="highlight" />
         <span class="hud-label ml-auto flex items-center gap-1.5 text-highlight">
           {{ $t("onboard.open") }}
           <LucideArrowRight class="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -32,7 +31,7 @@
 <script lang="ts" setup>
 import type { Component } from "vue";
 
-// Home "on board" tile linking to a section of the site. `pending` marks sections without content yet.
+// Home "on board" tile linking to a section of the site, with a live count where the API has one.
 defineProps<{
   to: string;
   icon: Component;
@@ -40,8 +39,9 @@ defineProps<{
   description: string;
   code: string;
   stat?: number | null;
+  /** The stat is a lower bound ("48+"). */
+  statMore?: boolean;
   statLabel?: string;
-  pending?: boolean;
   large?: boolean;
 }>();
 </script>
