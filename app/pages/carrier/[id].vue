@@ -1,7 +1,7 @@
 <template>
   <PageHeader :page-title="pageTitle" :label="$ts('label')" :label-code="carrier?.callsign" back-navigation-name="carrier">
     <template v-if="carrier" #readout>
-      <HudStat :label="$ts('carrier.fields.location')" :value="carrier.currentLocation || '—'" size="lg" tone="highlight" align="end" />
+      <HudStat :label="$ts('carrier.fields.location')" :value="carrier.currentLocation || null" size="lg" tone="highlight" align="end" />
     </template>
     <template v-if="canEdit && !editing" #buttons>
       <Button variant="secondary" @click="editing = true">
@@ -170,8 +170,8 @@ const details = computed(() => {
     { label: $ts("carrier.fields.market-id"), value: current.marketId, mono: true },
     { label: $ts("carrier.fields.category"), value: $ts(`carrier.category.${current.category}`) },
     { label: $ts("carrier.fields.docking"), value: $ts(`carrier.dockingaccess.${current.dockingAccess}`) },
-    { label: $ts("carrier.fields.owner"), value: current.owner || "—" },
-    { label: $ts("carrier.fields.location"), value: current.currentLocation || "—" },
+    { label: $ts("carrier.fields.owner"), value: current.owner || $ts("carrier.form.no-owner") },
+    { label: $ts("carrier.fields.location"), value: current.currentLocation || "…" },
   ];
 });
 

@@ -1,32 +1,32 @@
 {
   "title": "Edit",
-  "label": "Editing",
+  "label": "Editor",
   "to-reader": "View document",
   "state": {
     "saved": "All changes saved",
     "saving": "Saving…",
     "unsaved": "Unsaved changes",
-    "conflict": "Needs your attention"
+    "conflict": "Conflict detected"
   },
   "settings": "Settings",
   "settings-title": "Document settings",
-  "settings-description": "Title, summary, category and who can read it.",
+  "settings-description": "Change title, summary, category or visibility.",
   "settings-saved": "Settings saved.",
-  "load-failed": "The document couldn't be loaded.",
+  "load-failed": "Couldn't load this document.",
   "retry": "Try again",
   "blocks": "Content",
-  "empty": "This document is empty. Drag a chapter, text or image from the left, or start here:",
+  "empty": "This document is empty. Drag a block from the left, or start with one below:",
   "danger-zone": "Delete",
-  "delete-hint": "Deleting removes the document, its images and its links for good.",
+  "delete-hint": "Permanently removes this document, its images and incoming links.",
   "delete-linked": "{count} other documents link here. Their links will show as unavailable.",
   "delete-document": "Delete document",
   "delete-document-title": "Delete \"{title}\"?",
-  "deleted": "\"{title}\" was deleted.",
+  "deleted": "\"{title}\" deleted.",
   "delete": "Delete",
   "delete-block-title": "Delete this block?",
   "delete-block-description": "This can't be undone.",
-  "delete-block-nested": "Everything inside it goes too: {count} more blocks. This can't be undone.",
-  "leave-unsaved": "Some changes couldn't be saved yet. Leave anyway?",
+  "delete-block-nested": "Also deletes {count} nested blocks inside it. This can't be undone.",
+  "leave-unsaved": "Some changes haven't been saved yet. Leave anyway?",
   "confirm": {
     "label": "Confirm action"
   }

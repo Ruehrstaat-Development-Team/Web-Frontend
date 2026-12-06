@@ -1,7 +1,7 @@
 <template>
   <PageHeader :page-title="$ts('title')" :label="$ts('label')" :description="$ts('description')">
     <template #readout>
-      <HudStat :label="$ts('stat-commanders')" :value="total ?? '—'" size="lg" tone="highlight" align="end" />
+      <HudStat :label="$ts('stat-commanders')" :value="total" size="lg" tone="highlight" align="end" />
     </template>
   </PageHeader>
 

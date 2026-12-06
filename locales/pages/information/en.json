@@ -1,20 +1,20 @@
 {
   "title": "Guides & Info",
-  "label": "Squadron handbook",
-  "description": "Ship builds, carrier checklists and squadron notes, written by members for members.",
+  "label": "Squadron guides",
+  "description": "Ship builds, carrier procedures and squadron reference guides.",
   "stat-documents": "Documents",
   "create": "New document",
-  "create-description": "Give it a title and a category; you'll add chapters, text and images next.",
-  "search": "Search titles and text",
+  "create-description": "Set a title, category and visibility first. You can add chapters, text and images on the next screen.",
+  "search": "Search titles and content",
   "filter-category": "Category",
   "all-categories": "All categories",
   "categories": "Categories",
-  "load-failed": "The documents couldn't be loaded.",
+  "load-failed": "Couldn't load documents.",
   "retry": "Try again",
-  "empty": "There are no documents yet.",
-  "empty-staff": "There are no documents yet. Create the first one with \"New document\".",
+  "empty": "No documents yet.",
+  "empty-staff": "No documents yet. Use \"New document\" to create the first one.",
   "results": "Results",
   "results-count": "{count} documents found",
   "show-all": "Show all",
-  "no-match": "No documents match."
+  "no-match": "No matching documents."
 }

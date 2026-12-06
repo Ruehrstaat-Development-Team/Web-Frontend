@@ -1,5 +1,5 @@
 {
   "title": "Carrier eintragen",
-  "label": "Staffelflotte",
-  "created": "{name} steht jetzt in der Flottenliste."
+  "label": "Squadron-Flotte",
+  "created": "{name} wurde in die Flotte eingetragen."
 }

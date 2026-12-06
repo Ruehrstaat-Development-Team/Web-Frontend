@@ -7,7 +7,7 @@
   "to-settings": "Zurück zu den Einstellungen",
   "to-login": "Zur Anmeldung",
   "invalid-title": "Bestätigung fehlgeschlagen",
-  "invalid-hint": "Starte die E-Mail-Änderung einfach nochmal in deinen Einstellungen.",
-  "missing-secret": "Dieser Link ist unvollständig. Öffne ihn am besten direkt aus der E-Mail.",
+  "invalid-hint": "Starte die E-Mail-Änderung in deinen Einstellungen erneut.",
+  "missing-secret": "Dieser Link ist unvollständig. Öffne ihn direkt aus der Bestätigungs-E-Mail.",
   "expired": "Dieser Bestätigungslink ist ungültig oder abgelaufen."
 }

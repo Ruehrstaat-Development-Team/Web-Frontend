@@ -4,7 +4,7 @@
   "description": "Deine Commander-Daten und dein Kontostatus.",
   "edit": "Einstellungen",
   "commander": "Commander",
-  "member": "Staffelmitglied",
+  "member": "Squadron-Mitglied",
   "guest": "Gast",
   "admin": "Admin",
   "account": "Kontodaten",
@@ -14,7 +14,7 @@
   "on": "Aktiv",
   "off": "Aus",
   "not-linked": "Nicht verknüpft",
-  "squadron": "Staffel",
+  "squadron": "Squadron",
   "status": "Status",
   "active": "Aktiv",
   "banned": "Gesperrt"

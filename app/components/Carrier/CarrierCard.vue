@@ -15,7 +15,7 @@
         <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
           <div class="min-w-0">
             <dt class="hud-label text-muted-foreground">{{ $t("carrier.fields.location") }}</dt>
-            <dd class="mt-0.5 flex items-center gap-1.5 truncate"><LucideMapPin class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />{{ carrier.currentLocation || "—" }}</dd>
+            <dd class="mt-0.5 flex items-center gap-1.5 truncate"><LucideMapPin class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />{{ carrier.currentLocation || "…" }}</dd>
           </div>
           <div class="min-w-0">
             <dt class="hud-label text-muted-foreground">{{ $t("carrier.fields.docking") }}</dt>
@@ -23,7 +23,7 @@
           </div>
           <div class="min-w-0">
             <dt class="hud-label text-muted-foreground">{{ $t("carrier.fields.owner") }}</dt>
-            <dd class="mt-0.5 truncate">{{ carrier.owner || "—" }}</dd>
+            <dd class="mt-0.5 truncate">{{ carrier.owner || $t("carrier.form.no-owner") }}</dd>
           </div>
           <div class="min-w-0">
             <dt class="hud-label text-muted-foreground">{{ $t("carrier.fields.services") }}</dt>

@@ -12,7 +12,7 @@
           :to="{ name: 'gallery', query: { carrier: carrierId, image: item.id } }"
           class="group relative block h-36 overflow-hidden bg-muted focus-visible:outline-none sm:h-44"
           :style="{ aspectRatio: String(ratio(item)) }"
-          :aria-label="item.title || $ts('screenshots.by', { name: item.uploader?.cmdrName ?? '—' })"
+          :aria-label="item.title || (item.uploader?.cmdrName ? $ts('screenshots.by', { name: item.uploader.cmdrName }) : $ts('screenshots.title'))"
         >
           <img v-if="item.image" :src="mediaUrl(item.image.urls.thumb)" alt="" loading="lazy" decoding="async" class="size-full object-cover" :class="item.hidden && 'opacity-50 grayscale'" />
           <GalleryReticle />

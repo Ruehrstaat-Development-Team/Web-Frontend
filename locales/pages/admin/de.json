@@ -1,12 +1,12 @@
 {
   "title": "Benutzerverwaltung",
   "label": "Admin",
-  "description": "Konten, Staffelränge, Rollen, Sperren und 2FA-Resets verwalten.",
+  "description": "Konten, Squadron-Ränge, Rollen, Sperren und 2FA-Resets verwalten.",
   "stat-operators": "Konten",
   "stat-admins": "Admins",
   "stat-banned": "Gesperrt",
   "create": "Konto anlegen",
-  "create-description": "Legt ein Konto direkt an, ohne über die öffentliche Registrierung zu gehen.",
+  "create-description": "Legt ein Konto direkt an, ohne die öffentliche Registrierung zu nutzen.",
   "edit-title": "{name} bearbeiten",
   "edit-description": "Änderungen greifen sofort.",
   "directory": "Alle Konten",
@@ -17,8 +17,8 @@
     "rank": "Nach Rang"
   },
   "load-failed": "Konten konnten nicht geladen werden",
-  "retry": "Nochmal versuchen",
-  "limit-hint": "Die API liefert maximal {limit} Benutzer. Liste und Suche sind ab dieser Grenze möglicherweise unvollständig.",
+  "retry": "Erneut versuchen",
+  "limit-hint": "Die API liefert maximal {limit} Konten. Liste und Suche können darüber hinaus unvollständig sein.",
   "results": "{count} Konten angezeigt",
   "no-match": "Kein Konto passt zur Suche.",
   "empty": "Noch keine Konten vorhanden.",
@@ -46,7 +46,7 @@
   "confirm": {
     "label": "Aktion bestätigen",
     "make-admin-title": "{name} zum Admin machen?",
-    "make-admin-description": "Admins können jeden Carrier bearbeiten und alle Konten verwalten – auch andere Admins.",
+    "make-admin-description": "Admins können jeden Carrier bearbeiten und alle Konten verwalten, einschließlich anderer Admins.",
     "revoke-admin-title": "{name} die Adminrechte entziehen?",
     "revoke-admin-description": "Danach hat das Konto keinen Zugriff mehr auf den Admin-Bereich und fremde Carrier.",
     "ban-title": "{name} sperren?",
@@ -54,7 +54,7 @@
     "unban-title": "{name} entsperren?",
     "unban-description": "Das Konto kann sich danach wieder anmelden.",
     "remove-totp-title": "Zwei-Faktor-Anmeldung von {name} entfernen?",
-    "remove-totp-description": "Für den Fall, dass Authenticator-App und Backup-Codes weg sind. Bis zur neuen Einrichtung reicht das Passwort allein.",
+    "remove-totp-description": "Für den Fall, dass Authenticator-App und Backup-Codes verloren sind. Bis zur erneuten Einrichtung reicht das Passwort allein.",
     "make-editor-title": "{name} zum Redakteur machen?",
     "make-editor-description": "Redakteure können Guides schreiben und bearbeiten (auch interne) sowie die Galerie moderieren. Weitere Adminrechte gibt es dadurch nicht.",
     "revoke-editor-title": "{name} die Redakteursrechte entziehen?",
@@ -78,10 +78,10 @@
     "password": "Passwort",
     "is-admin": "Admin",
     "is-admin-hint": "Kann jeden Carrier bearbeiten und alle Konten verwalten.",
-    "activation-mail": "Das neue Konto bekommt eine Aktivierungs-E-Mail und kann sich nach der Bestätigung anmelden.",
-    "activation-admin": "Admin-Konten sind sofort aktiv – es wird keine Aktivierungs-E-Mail verschickt.",
+    "activation-mail": "Das neue Konto erhält eine Aktivierungs-E-Mail und kann sich nach der Bestätigung anmelden.",
+    "activation-admin": "Admin-Konten sind sofort aktiv. Es wird keine Aktivierungs-E-Mail verschickt.",
     "create": "Konto anlegen",
-    "rank": "Staffelrang",
-    "rank-hint": "Jeder Rang außer „Kein Rang“ macht das Konto zum Staffelmitglied: damit lassen sich interne Mitglieder-Guides lesen und Bilder in die Galerie hochladen."
+    "rank": "Squadron-Rang",
+    "rank-hint": "Jeder Rang außer „Kein Rang“ markiert das Konto als Squadron-Mitglied. Damit sind Mitglieder-Guides und Galerie-Uploads freigeschaltet."
   }
 }

@@ -3,7 +3,7 @@
     <span class="hud-label truncate text-muted-foreground">{{ label }}</span>
     <span class="flex items-baseline gap-1.5">
       <span :class="cn('hud-readout font-semibold leading-none', sizeClass, toneClass)">
-        <slot>{{ value ?? "—" }}</slot>
+        <slot>{{ value ?? "…" }}</slot>
       </span>
       <span v-if="unit" class="hud-readout text-xs font-medium text-muted-foreground">{{ unit }}</span>
     </span>

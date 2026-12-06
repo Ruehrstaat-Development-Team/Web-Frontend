@@ -6,7 +6,7 @@
 
     <ol class="divide-y divide-border border border-border/80 bg-card">
       <li v-for="(rank, index) in ladder" :key="rank.rank" :class="['flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-muted/50 sm:gap-6 sm:px-6', rank.rank === 'none' && 'opacity-70']">
-        <span class="hud-readout w-6 shrink-0 text-xs text-muted-foreground" aria-hidden="true">{{ rank.rank === "none" ? "--" : String(index + 1).padStart(2, "0") }}</span>
+        <span class="hud-readout w-6 shrink-0 text-xs text-muted-foreground" aria-hidden="true">{{ rank.rank === "none" ? "" : String(index + 1).padStart(2, "0") }}</span>
         <HudRankInsignia :rank="rank.rank" />
         <span class="min-w-0 flex-1 truncate font-headline text-base font-semibold sm:flex-none sm:basis-44">{{ $t(`ranks.${rank.rank}`) }}</span>
         <div class="hidden h-1.5 flex-1 bg-muted sm:block" aria-hidden="true">
@@ -14,7 +14,7 @@
         </div>
         <span class="hud-readout w-14 shrink-0 text-right text-xl font-semibold text-highlight">
           <span class="sr-only">{{ $t("hero.commanders") }}:</span>
-          {{ rank.count === null ? "—" : $tn(rank.count) }}
+          {{ rank.count === null ? "…" : $tn(rank.count) }}
         </span>
       </li>
     </ol>

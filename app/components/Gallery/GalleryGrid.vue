@@ -26,7 +26,7 @@
         >
           <span class="min-w-0">
             <span v-if="item.title" class="block truncate text-sm font-medium text-foreground">{{ item.title }}</span>
-            <span class="hud-readout block truncate text-[0.6875rem] text-muted-foreground">CMDR {{ item.uploader?.cmdrName ?? "—" }}</span>
+            <span class="hud-readout block truncate text-[0.6875rem] text-muted-foreground">CMDR {{ item.uploader?.cmdrName ?? $t("unknown-cmdr") }}</span>
           </span>
           <span v-if="item.carrier" class="hud-readout shrink-0 text-[0.6875rem] text-highlight">{{ item.carrier.callsign }}</span>
         </span>

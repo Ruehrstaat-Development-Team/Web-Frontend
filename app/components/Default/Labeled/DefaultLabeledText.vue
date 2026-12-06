@@ -4,7 +4,7 @@
       {{ label }}
     </p>
     <div class="mt-1 truncate text-base font-medium text-card-foreground">
-      <slot>{{ value || "—" }}</slot>
+      <slot>{{ value || "…" }}</slot>
     </div>
   </div>
 </template>
