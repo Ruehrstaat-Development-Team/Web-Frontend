@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RUEHRSTAAT SQUADRON - Carrier Operations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed": "#5900aa",
+                        "tertiary-fixed": "#d6d0f1",
+                        "on-surface-variant": "#a5abb9",
+                        "primary-dim": "#cda8ff",
+                        "surface-tint": "#d8b9ff",
+                        "secondary": "#a19ca1",
+                        "on-secondary-container": "#c3bec2",
+                        "surface-container-low": "#111319",
+                        "on-primary-fixed-variant": "#7a26d9",
+                        "outline": "#6f7583",
+                        "on-tertiary": "#524e6a",
+                        "surface-container-lowest": "#000000",
+                        "tertiary-fixed-dim": "#c8c3e3",
+                        "secondary-dim": "#a19ca1",
+                        "on-primary": "#5a00ac",
+                        "primary-fixed": "#eddcff",
+                        "secondary-fixed-dim": "#d8d3d7",
+                        "surface-container": "#161a21",
+                        "error": "#ec7c8a",
+                        "surface-container-high": "#1b2029",
+                        "secondary-container": "#3d3a3e",
+                        "inverse-surface": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#5e5a5e",
+                        "on-primary-container": "#e0c6ff",
+                        "secondary-fixed": "#e7e1e5",
+                        "background": "#0c0e12",
+                        "inverse-primary": "#7e2cdd",
+                        "tertiary-container": "#d6d0f1",
+                        "surface-container-highest": "#202631",
+                        "on-error": "#490013",
+                        "error-container": "#7f2737",
+                        "error-dim": "#b95463",
+                        "tertiary": "#e5deff",
+                        "on-tertiary-container": "#494661",
+                        "surface": "#0c0e12",
+                        "on-secondary": "#211f23",
+                        "surface-bright": "#252c3a",
+                        "outline-variant": "#424854",
+                        "primary-container": "#6200bc",
+                        "on-tertiary-fixed-variant": "#534f6a",
+                        "surface-variant": "#202631",
+                        "surface-dim": "#0c0e12",
+                        "inverse-on-surface": "#53555a",
+                        "on-surface": "#e0e5f5",
+                        "primary-fixed-dim": "#e3cbff",
+                        "on-background": "#e0e5f5",
+                        "tertiary-dim": "#c8c3e3",
+                        "on-secondary-fixed": "#413e42",
+                        "on-error-container": "#ff97a3",
+                        "on-tertiary-fixed": "#36334d",
+                        "primary": "#d8b9ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: { "DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0c0e12;
+            background-image: 
+                linear-gradient(rgba(122, 38, 217, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(122, 38, 217, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 1px,
+                rgba(0, 0, 0, 0.1) 2px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 100;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface selection:bg-on-primary-fixed-variant selection:text-white">
+<!-- TopAppBar -->
+<header class="bg-slate-950/70 backdrop-blur-xl flex justify-between items-center w-full px-6 py-4 h-16 fixed top-0 z-50 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tighter text-[#7a26d9] drop-shadow-[0_0_8px_rgba(122,38,217,0.5)] font-headline">RUEHRSTAAT SQUADRON</span>
+<div class="h-4 w-[1px] bg-outline-variant"></div>
+<span class="font-['Space_Grotesk'] uppercase tracking-[0.1rem] text-xs text-slate-400">OPERATIONS_HUB_V.4</span>
+</div>
+<nav class="hidden md:flex items-center gap-8 font-['Space_Grotesk'] uppercase tracking-[0.1rem] text-xs">
+<a class="text-slate-400 hover:text-[#7a26d9] hover:bg-white/5 transition-colors px-2 py-1 cursor-crosshair" href="#">DASHBOARD</a>
+<a class="text-[#7a26d9] border-b border-[#7a26d9] px-2 py-1 cursor-crosshair" href="#">CARRIER HUB</a>
+<a class="text-slate-400 hover:text-[#7a26d9] hover:bg-white/5 transition-colors px-2 py-1 cursor-crosshair" href="#">FLEET LOGS</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-[#7a26d9] cursor-crosshair transition-colors">radar</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary-container rounded-full animate-pulse"></span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-[#7a26d9] cursor-crosshair transition-colors">settings</span>
+<img alt="Pilot Profile" class="w-8 h-8 object-cover border border-[#7a26d9]/30" data-alt="Portrait of a futuristic pilot in a tech-heavy dark environment with violet lighting highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiqC9JilgaVSajlgLd4nU3MfRbJ-Sgss8-AveHY0pQf-Mx8gLYg2Ez19pWjW_lKg5DvOXdjCj75W1H48jdLu0w-VxHWgcRvmQkkoRvmqvzZerfyYQgVMAn7aczMDdsDNug2y7p6oQZ7fvJ6NcxV47Mlacx6U37cDHORvBn6BjmS1kN6jXhGnVaEz-b1nMtFENBfonWHY3z99W3G9qJWkC6Yc6F-SajuRnzLTlAYSpJIfYwW-dkAfTSqgTRtbnLmszDU2NcXa-RWoI"/>
+</div>
+<div class="bg-gradient-to-r from-transparent via-[#7a26d9]/20 to-transparent h-[1px] w-full absolute bottom-0"></div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col pt-20 bg-[#0c0e12]/80 backdrop-blur-2xl w-64 border-r-0">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 bg-surface-container flex items-center justify-center border border-[#7a26d9]/20">
+<span class="material-symbols-outlined text-[#7a26d9]" style="font-variation-settings: 'FILL' 1;">token</span>
+</div>
+<div>
+<div class="text-[#e0e5f5] text-lg font-black font-headline tracking-tighter">OPERATOR_01</div>
+<div class="font-['Space_Grotesk'] tracking-widest text-[10px] font-bold text-[#7a26d9]">V-SQUADRON ELITE</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 font-['Space_Grotesk'] tracking-widest text-[10px] font-bold uppercase">
+<a class="text-slate-500 hover:text-slate-300 px-4 py-3 flex items-center gap-3 transition-all hover:bg-[#202631] hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">home_max</span>
+                Home
+            </a>
+<a class="bg-[#7a26d9]/10 text-[#7a26d9] border-l-2 border-[#7a26d9] px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span>
+                Carrier Hub
+            </a>
+<a class="text-slate-500 hover:text-slate-300 px-4 py-3 flex items-center gap-3 transition-all hover:bg-[#202631] hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">collections_bookmark</span>
+                Gallery
+            </a>
+<a class="text-slate-500 hover:text-slate-300 px-4 py-3 flex items-center gap-3 transition-all hover:bg-[#202631] hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">database</span>
+                Database
+            </a>
+<a class="text-slate-500 hover:text-slate-300 px-4 py-3 flex items-center gap-3 transition-all hover:bg-[#202631] hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+                Admin
+            </a>
+</nav>
+<div class="mt-auto p-6 space-y-4">
+<button class="w-full py-3 bg-primary-container text-white font-headline tracking-widest text-[10px] font-bold hover:shadow-[0_0_15px_rgba(122,38,217,0.4)] transition-all active:scale-95">
+                INITIATE SCAN
+            </button>
+<div class="space-y-1">
+<a class="flex items-center gap-2 text-slate-500 text-[10px] hover:text-slate-300 uppercase tracking-tighter" href="#">
+<span class="material-symbols-outlined text-xs">contact_support</span> Support
+                </a>
+<a class="flex items-center gap-2 text-slate-500 text-[10px] hover:text-slate-300 uppercase tracking-tighter" href="#">
+<span class="material-symbols-outlined text-xs text-primary-dim">sensors</span> System Status: Nominal
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 pt-24 px-8 pb-12">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-12">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<div class="w-1.5 h-1.5 bg-primary pulse"></div>
+<span class="text-primary font-label text-xs tracking-widest uppercase">Operational Command</span>
+</div>
+<h1 class="text-5xl font-headline font-bold text-on-surface tracking-tighter leading-none">CARRIER_HUB_ALPHA</h1>
+<p class="text-on-surface-variant mt-4 font-body max-w-md text-sm leading-relaxed">
+                    Fleet-wide oversight of heavy-class jump vessels and market logistics. Synchronization with the central Ruehrstaat grid is active.
+                </p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="text-[10px] font-label text-on-surface-variant tracking-[0.2em] uppercase">Sector Coordination</span>
+<span class="text-2xl font-headline font-light">CORE_SYSTEMS [0,0,1]</span>
+<div class="flex gap-1">
+<div class="h-1 w-8 bg-primary"></div>
+<div class="h-1 w-4 bg-primary/30"></div>
+<div class="h-1 w-2 bg-primary/10"></div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Active Carriers (Primary Focus) -->
+<section class="col-span-12 lg:col-span-8 space-y-6">
+<div class="bg-surface-container border-l-2 border-primary p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-7xl">rocket_launch</span>
+</div>
+<div class="flex justify-between items-center mb-8">
+<h2 class="font-headline text-lg tracking-widest uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">conveyor_belt</span>
+                            Active Carrier Deployments
+                        </h2>
+<span class="text-[10px] font-label text-on-surface-variant bg-surface-container-high px-2 py-1">2 UNITS ACTIVE</span>
+</div>
+<div class="space-y-4">
+<!-- Carrier 1 -->
+<div class="group bg-surface-container-low p-5 flex flex-col md:flex-row items-center gap-6 border border-white/5 hover:border-[#7a26d9]/30 transition-all">
+<div class="w-full md:w-32 h-32 bg-surface-container-highest relative">
+<img alt="Vessel A" class="w-full h-full object-cover mix-blend-luminosity group-hover:mix-blend-normal transition-all" data-alt="Dark futuristic cargo spaceship drifting in deep space with violet engine glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJItavUcY0ctrGG6SY2jmGVEUB7LyCJYS09Go9tiWHh1z-_k5d0ZJhjjb7FHjXoXwcvNjlVahrSYOX4cgEb0biGJNWw1E9v0J8UxCBph2o9ki16IyBJEA2ri05mPTB-qn--AdIxB41tSQiC-ZYE3RaQPxPCCvSSKQIWf-nkHkGc5_H9YMZrMYZcxvtS2cqfvkNgLK4fTeajdEqrgGUjXwoz9aqDGJ6OyPJ4zY5Y8L0gHu9y-GbBh4SzAXqIeFU27R-WsRw8JE58Tk"/>
+<div class="absolute top-1 left-1 bg-primary text-on-primary-fixed text-[8px] font-bold px-1 py-0.5">V-CLASS</div>
+</div>
+<div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="space-y-1">
+<span class="block text-[10px] font-label text-on-surface-variant uppercase">Identification</span>
+<span class="block text-sm font-bold">RSS_VOID_STRIDER</span>
+</div>
+<div class="space-y-1">
+<span class="block text-[10px] font-label text-on-surface-variant uppercase">Current Status</span>
+<span class="flex items-center gap-2 text-sm text-primary">
+<span class="w-1.5 h-1.5 bg-primary animate-pulse"></span>
+                                        CHARGING_JUMP
+                                    </span>
+</div>
+<div class="space-y-1">
+<span class="block text-[10px] font-label text-on-surface-variant uppercase">ETA Jump</span>
+<span class="block text-sm font-headline text-primary font-bold">00:04:12</span>
+</div>
+<div class="space-y-1">
+<span class="block text-[10px] font-label text-on-surface-variant uppercase">Destination</span>
+<span class="block text-sm">OMNI_STATION_B</span>
+</div>
+</div>
+<button class="p-3 border border-outline-variant hover:border-primary transition-colors text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+</div>
+<!-- Carrier 2 -->
+<div class="group bg-surface-container-low p-5 flex flex-col md:flex-row items-center gap-6 border border-white/5 hover:border-[#7a26d9]/30 transition-all">
+<div class="w-full md:w-32 h-32 bg-surface-container-highest relative">
+<img alt="Vessel B" class="w-full h-full object-cover mix-blend-luminosity group-hover:mix-blend-normal transition-all" data-alt="Massive industrial space station with bright metallic surfaces and glowing lights against the black of space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZq5gZAiN7WzNrCSJPquknD2TzitU8sJkUJNUxbGr6thiWaCDlbOtqhFcUpkIwSnsAnsbk7xPslFx_HH-BAllH-e3oAUqSZS7QPyjjYbVWZAT5P0qjo2CDsfpCokvXSMNaq3xBciTlWm9RIAmgMy7lY-ZyBVlQh3z9DixnjsexcnSeiRhcF1xtU8KqAF1IXMa_b2JMqQQtQQ6MUpAnp-Q67e15v72fx9XeErZQYdMJZdoC_k5-KyiiV4oKgkdZSUOzt-L5GOKFN4c"/>
+<div class="absolute top-1 left-1 bg-surface-container-high text-on-surface-variant text-[8px] font-bold px-1 py-0.5">H-CLASS</div>
+</div>
+<div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="space-y-1">
+<span class="block text-[10px] font-label text-on-surface-variant uppercase">Identification</span>
+<span class="block text-sm font-bold">RSS_NEBULA_REAP</span>
+</div>
+<div class="space-y-1">
+<span class="block text-[10px] font-label text-on-surface-variant uppercase">Current Status</span>
+<span class="flex items-center gap-2 text-sm text-on-surface">
+<span class="w-1.5 h-1.5 bg-outline"></span>
+                                        STATIONARY
+                                    </span>
+</div>
+<div class="space-y-1">
+<span class="block text-[10px] font-label text-on-surface-variant uppercase">Jump Cooldown</span>
+<span class="block text-sm font-headline text-on-surface-variant">READY</span>
+</div>
+<div class="space-y-1">
+<span class="block text-[10px] font-label text-on-surface-variant uppercase">Docking Port</span>
+<span class="block text-sm">G-09 VECTOR</span>
+</div>
+</div>
+<button class="p-3 border border-outline-variant hover:border-primary transition-colors text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">settings_input_component</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Jump Manifest Log -->
+<div class="bg-surface-container p-6">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline text-sm tracking-widest uppercase">Jump Manifest Log</h2>
+<button class="text-[10px] font-label text-primary hover:underline">EXPORT_DATA</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="text-on-surface-variant border-b border-white/5">
+<th class="pb-3 font-label uppercase tracking-tighter">Timestamp</th>
+<th class="pb-3 font-label uppercase tracking-tighter">Vessel</th>
+<th class="pb-3 font-label uppercase tracking-tighter">Origin</th>
+<th class="pb-3 font-label uppercase tracking-tighter">Target</th>
+<th class="pb-3 font-label uppercase tracking-tighter text-right">Fuel Index</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5 font-body">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="py-4 text-[10px] font-headline">14:22:01.09</td>
+<td class="py-4 text-primary">VOID_STRIDER</td>
+<td class="py-4">Sector 4</td>
+<td class="py-4">Omni B</td>
+<td class="py-4 text-right">0.82</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="py-4 text-[10px] font-headline">13:58:12.44</td>
+<td class="py-4 text-primary">TITAN_FORGE</td>
+<td class="py-4">Hub Central</td>
+<td class="py-4">Mining Outpost</td>
+<td class="py-4 text-right">0.91</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="py-4 text-[10px] font-headline">12:10:45.33</td>
+<td class="py-4 text-primary">NEBULA_REAP</td>
+<td class="py-4">The Fringe</td>
+<td class="py-4">Hub Central</td>
+<td class="py-4 text-right">0.45</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Sidebar Widgets -->
+<aside class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Trade Operations Summary -->
+<div class="bg-surface-container-high p-6 border-t-2 border-primary/40">
+<h2 class="font-headline text-sm tracking-widest uppercase mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+                        Trade Ops Summary
+                    </h2>
+<div class="space-y-4">
+<div class="flex justify-between items-center group">
+<span class="text-[10px] font-label text-on-surface-variant uppercase">Tritium Market</span>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold">52,440 CR</span>
+<span class="text-[10px] text-primary font-bold">+1.2%</span>
+</div>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[70%]"></div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-[10px] font-label text-on-surface-variant uppercase">Bio-Metals</span>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold">12,100 CR</span>
+<span class="text-[10px] text-error font-bold">-4.5%</span>
+</div>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error w-[40%]"></div>
+</div>
+<div class="flex justify-between items-center group">
+<span class="text-[10px] font-label text-on-surface-variant uppercase">Quantum Cells</span>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold">104,290 CR</span>
+<span class="text-[10px] text-primary font-bold">+12.8%</span>
+</div>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-white/5 space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-label text-on-surface-variant uppercase">Active Orders</span>
+<span class="text-sm font-bold">14 active</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-label text-on-surface-variant uppercase">Total Turnover</span>
+<span class="text-sm font-bold text-primary">2.4M CR</span>
+</div>
+</div>
+</div>
+<!-- Tactical Scan Widget -->
+<div class="bg-surface-container p-6 relative group overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-4">
+<span class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Local Sector Radar</span>
+<span class="material-symbols-outlined text-xs text-primary animate-pulse">adjust</span>
+</div>
+<div class="aspect-square bg-[#0c0e12] border border-white/5 relative flex items-center justify-center">
+<!-- Tactical Radar Visual -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-[80%] h-[80%] border border-primary/20 rounded-full"></div>
+<div class="w-[50%] h-[50%] border border-primary/20 rounded-full"></div>
+<div class="w-[20%] h-[20%] border border-primary/20 rounded-full"></div>
+<div class="absolute w-[1px] h-full bg-primary/30 animate-[spin_4s_linear_infinite]"></div>
+</div>
+<div class="w-1.5 h-1.5 bg-primary absolute top-[30%] left-[40%]"></div>
+<div class="w-1 h-1 bg-white absolute bottom-[20%] right-[35%] opacity-50"></div>
+<div class="w-1.5 h-1.5 bg-error absolute top-[60%] right-[20%] animate-pulse"></div>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-2">
+<div class="bg-surface-container-high p-2">
+<span class="block text-[8px] font-label text-on-surface-variant uppercase">Identified</span>
+<span class="block text-xs font-bold text-primary">3 CONTACTS</span>
+</div>
+<div class="bg-surface-container-high p-2">
+<span class="block text-[8px] font-label text-on-surface-variant uppercase">Threat Lvl</span>
+<span class="block text-xs font-bold text-error">LOW</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-surface-container border border-white/5 hover:border-primary/50 p-4 transition-all flex flex-col gap-2 items-center text-center">
+<span class="material-symbols-outlined text-on-surface-variant">rocket</span>
+<span class="text-[9px] font-label uppercase font-bold">New Jump</span>
+</button>
+<button class="bg-surface-container border border-white/5 hover:border-primary/50 p-4 transition-all flex flex-col gap-2 items-center text-center">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+<span class="text-[9px] font-label uppercase font-bold">Trade Log</span>
+</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Contextual HUD Element -->
+<div class="fixed bottom-6 right-6 z-30 flex items-center gap-4">
+<div class="bg-surface-container-highest px-4 py-2 border border-[#7a26d9]/40 flex items-center gap-3 backdrop-blur-xl">
+<div class="flex flex-col items-end">
+<span class="text-[8px] font-label text-on-surface-variant uppercase tracking-tighter leading-none mb-1">Signal Strength</span>
+<div class="flex gap-0.5">
+<div class="w-1 h-2 bg-primary"></div>
+<div class="w-1 h-2 bg-primary"></div>
+<div class="w-1 h-2 bg-primary"></div>
+<div class="w-1 h-2 bg-primary/20"></div>
+</div>
+</div>
+<div class="w-[1px] h-6 bg-white/10"></div>
+<div class="text-right">
+<span class="block text-[10px] font-headline font-bold text-on-surface tracking-widest">ENCRYPTED_LINE_01</span>
+<span class="block text-[8px] font-label text-primary uppercase">Secure Hub Connection</span>
+</div>
+</div>
+</div>
+</body></html>

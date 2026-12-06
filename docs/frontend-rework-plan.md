@@ -7,7 +7,7 @@
   - `/carrier` and `/carrier/new` are rebuilt on the new `app/components/Carrier/*` components (`CarrierCard`, `CarrierCardSkeleton`, `CarrierForm`, `CarrierImage`) and `useMoria`.
   - Still to do: `/carrier/[id]`. It is still the old page built on `Page/CarrierID/*`. Rebuild it on `CarrierForm` (edit mode) and drop the old components.
 - **Decision made after the plan:** the user/login block stays at the **bottom** of the sidebar (footer), not at the top as stitch shows and Phase 1 says.
-- `stitch/` is not in the repo. It is a local design reference only.
+- `stitch/` is committed as a design reference only. Its texts and layouts aren't specs. Remove it before the rework merges into `dev`, or move it to `design/stitch/`.
 
 ## Context
 
