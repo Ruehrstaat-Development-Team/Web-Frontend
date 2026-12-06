@@ -143,7 +143,32 @@
     "A5003": "Der Code konnte nicht bestätigt werden.",
     "A5013": "Der Anmeldelink konnte nicht bestätigt werden.",
     "A9008": "Zu viele ungültige Codes. Bitte warte einen Moment.",
-    "A9011": "Zu viele ungültige Versuche. Bitte warte einen Moment."
+    "A9011": "Zu viele ungültige Versuche. Bitte warte einen Moment.",
+    "I1001": "Der Titel muss 1 bis 120 Zeichen lang sein.",
+    "I1002": "Die Zusammenfassung darf höchstens 300 Zeichen lang sein.",
+    "I1003": "Diese Kategorie gibt es nicht.",
+    "I1004": "Diese Sichtbarkeit gibt es nicht.",
+    "I1005": "Diese Art von Block gibt es nicht.",
+    "I1006": "Der Block kann dort nicht stehen: Nur Kapitel enthalten andere Blöcke, und ein Kapitel kann nicht in sich selbst liegen.",
+    "I1007": "Kapitel lassen sich höchstens drei Ebenen tief verschachteln.",
+    "I1008": "Der Text enthält etwas, das sich nicht speichern lässt, etwa einen Link, der keine Web- oder E-Mail-Adresse ist.",
+    "I1009": "Dieser Textblock ist zu groß. Teile ihn in mehrere Blöcke auf.",
+    "I1010": "Der Kapiteltitel darf höchstens 120 Zeichen lang sein.",
+    "I1011": "Die Bildunterschrift darf höchstens 300 Zeichen lang sein.",
+    "I1012": "Diese Änderung passt nicht zu dieser Art von Block.",
+    "I1013": "Dieser Link oder diese ID ist ungültig.",
+    "I1014": "Nur Bildblöcke nehmen ein Bild auf.",
+    "I2001": "Dieses Dokument gibt es nicht, oder du darfst es nicht lesen.",
+    "I2002": "Diesen Block gibt es nicht mehr. Lade das Dokument neu.",
+    "I3001": "Jemand anderes hat diesen Block inzwischen geändert.",
+    "M1001": "Diese Datei ist kein PNG-, JPEG- oder WebP-Bild.",
+    "M1002": "Dieses Bild ist zu groß.",
+    "M1003": "Dieses Bild hat zu viele Pixel (höchstens 64 Megapixel).",
+    "M1004": "Wähle ein Bild zum Hochladen.",
+    "M2001": "Dieses Bild gibt es nicht, oder du darfst es nicht sehen.",
+    "M5001": "Das Bild konnte nicht gespeichert werden. Bitte versuch es noch einmal.",
+    "M5002": "Bild-Uploads sind auf diesem Server noch nicht eingerichtet.",
+    "M9001": "Du hast in der letzten Stunde viele Bilder hochgeladen. Bitte versuch es später noch einmal."
   },
   "reauth": {
     "label": "Sicherheitsprüfung",
@@ -216,5 +241,28 @@
   },
   "commander": {
     "you": "Du"
+  },
+  "info-category": {
+    "getting-started": "Erste Schritte",
+    "squadron": "Staffel & Regeln",
+    "fleet-carriers": "Flottenträger",
+    "ships-outfitting": "Schiffe & Ausrüstung",
+    "engineering": "Ingenieure",
+    "trading": "Handel & Transport",
+    "mining": "Bergbau",
+    "exploration": "Erkundung & Exobiologie",
+    "combat": "Kampf & AX",
+    "powerplay-bgs": "Powerplay & BGS",
+    "on-foot": "Zu Fuß (Odyssey)",
+    "tools": "Tools & Ressourcen",
+    "other": "Sonstiges"
+  },
+  "info-visibility": {
+    "public": "Öffentlich",
+    "public-hint": "Alle können es lesen, auch Besucher.",
+    "members": "Mitglieder",
+    "members-hint": "Staffelmitglieder, Redakteure und Admins.",
+    "staff": "Intern",
+    "staff-hint": "Nur Redakteure und Admins."
   }
 }

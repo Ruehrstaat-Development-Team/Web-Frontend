@@ -9,7 +9,7 @@ Keep this section current: one line per work package, so work can resume on anot
 - WP 2 Frontend admin page: done (rank select in the edit dialog, editor toggle in the row menu; tested on the local stack)
 - WP 3 API media: done (API ec461ac; `UPLOAD_DIR` must be set, see `.env.example`)
 - WP 4 API information: done (API e09db6c; 50 curl checks against the local stack pass; the check script is not in the repo)
-- WP 5 Frontend foundations: open
+- WP 5 Frontend foundations: done
 - WP 6 Frontend list: open
 - WP 7 Frontend reader: open
 - WP 8 Frontend editor: open

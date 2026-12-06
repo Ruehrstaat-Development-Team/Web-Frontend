@@ -143,7 +143,32 @@
     "A5003": "The code could not be verified.",
     "A5013": "The sign-in link could not be verified.",
     "A9008": "Too many invalid codes. Please wait a moment.",
-    "A9011": "Too many invalid attempts. Please wait a moment."
+    "A9011": "Too many invalid attempts. Please wait a moment.",
+    "I1001": "The title must be 1 to 120 characters long.",
+    "I1002": "The summary can be at most 300 characters long.",
+    "I1003": "This category doesn't exist.",
+    "I1004": "This visibility doesn't exist.",
+    "I1005": "This kind of block doesn't exist.",
+    "I1006": "The block can't be placed there: only chapters hold other blocks, and a chapter can't go into itself.",
+    "I1007": "Chapters can be nested at most three levels deep.",
+    "I1008": "The text contains something that can't be saved, such as a link that isn't a web or email address.",
+    "I1009": "This text block is too large. Split it into several blocks.",
+    "I1010": "The chapter title can be at most 120 characters long.",
+    "I1011": "The caption can be at most 300 characters long.",
+    "I1012": "This change doesn't apply to this kind of block.",
+    "I1013": "This link or ID is not valid.",
+    "I1014": "Only image blocks take an image.",
+    "I2001": "This document doesn't exist, or you can't read it.",
+    "I2002": "This block doesn't exist any more. Reload the document.",
+    "I3001": "Someone else changed this block in the meantime.",
+    "M1001": "This file isn't a PNG, JPEG or WebP image.",
+    "M1002": "This image is too large.",
+    "M1003": "This image has too many pixels (at most 64 megapixels).",
+    "M1004": "Choose an image to upload.",
+    "M2001": "This image doesn't exist, or you can't see it.",
+    "M5001": "The image couldn't be stored. Please try again.",
+    "M5002": "Image uploads aren't set up on this server yet.",
+    "M9001": "You've uploaded a lot of images in the last hour. Please try again later."
   },
   "reauth": {
     "label": "Security check",
@@ -216,5 +241,28 @@
   },
   "commander": {
     "you": "You"
+  },
+  "info-category": {
+    "getting-started": "Getting started",
+    "squadron": "Squadron & rules",
+    "fleet-carriers": "Fleet carriers",
+    "ships-outfitting": "Ships & outfitting",
+    "engineering": "Engineering",
+    "trading": "Trading & hauling",
+    "mining": "Mining",
+    "exploration": "Exploration & exobiology",
+    "combat": "Combat & AX",
+    "powerplay-bgs": "Powerplay & BGS",
+    "on-foot": "On foot (Odyssey)",
+    "tools": "Tools & resources",
+    "other": "Other"
+  },
+  "info-visibility": {
+    "public": "Public",
+    "public-hint": "Everyone can read it, including visitors.",
+    "members": "Members",
+    "members-hint": "Squadron members, editors and admins.",
+    "staff": "Staff",
+    "staff-hint": "Editors and admins only."
   }
 }
