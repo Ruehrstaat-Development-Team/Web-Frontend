@@ -13,12 +13,11 @@
   - Gallery and Information were already `PagePlaceholder` shells.
   - Phase 8: every user-facing API error code has a message in both languages. The en/de locale files have the same keys and no template text is hard-coded. Removed: the auth handoff notes, the stale `server/assets/_locales` copies, and the unused shadcn card and stepper. The progress bars format percentages per locale, and the app stops with an error when `API_BASE_URL` is missing.
 - **Before merging into `dev`:**
-  - decide on `stitch/` (see below)
   - merge the API fix `fix/admin-remove-totp`
   - have the squadron review the new home copy
 - **Dev-server gotcha:** nuxt-i18n-micro 4.1.4's translation watcher crashes with "Cannot read properties of undefined (reading 'map')" after Nitro rebuilds, for example when files are added or deleted. Restart `pnpm dev`. This is an upstream bug (the private config omits `rootDirs` outside prerendering).
 - **Decision made after the plan:** the user/login block stays at the **bottom** of the sidebar (footer), not at the top as stitch shows and Phase 1 says.
-- `stitch/` is committed as a design reference only. Its texts and layouts aren't specs. Remove it before the rework merges into `dev`, or move it to `design/stitch/`.
+- `stitch/` was removed before the merge. The design reference stays in git history: `git show 81b1719 --stat` lists its files.
 
 ## Context
 
@@ -34,7 +33,7 @@
   - it persists the bearer token in a cookie
   - the Discord callback expects `?tokend=` in the URL
   - the register form posts to a hardcoded `localhost` URL
-- **Design:** `stitch/` ("Tactical Void" HUD look) is a loose visual guideline. Its texts and duplicated layouts are not specs.
+- **Design:** `stitch/` ("Tactical Void" HUD look, now only in git history at `81b1719`) is a loose visual guideline. Its texts and duplicated layouts are not specs.
 - **Outcome:** a dev-based frontend that works with the hardened API, restyled toward stitch, covering every feature the API offers today.
 
 **Decisions made with the user:**
