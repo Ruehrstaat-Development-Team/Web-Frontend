@@ -1,6 +1,6 @@
 {
   "title": "Sign in",
-  "description": "Sign in to your Ruehrstaat Squadron account or register as a new commander.",
+  "description": "Sign in to your Ruehrstaat Squadron account or create a new one.",
   "menu": {
     "login": "Sign in",
     "register": "Register"
@@ -12,20 +12,20 @@
     "login": "Sign in",
     "or": "or",
     "passkey": "Passkey",
-    "passkey-failed": "Signing in with your passkey didn't work.",
+    "passkey-failed": "Passkey sign-in failed. Try again.",
     "discord": "Discord",
     "welcome": "Welcome back, CMDR {name}.",
     "otp-label": "Two-factor check",
     "otp-description": "Enter the 6-digit code from your authenticator app.",
     "otp": "Code",
-    "otp-backup-hint": "No access to your app? Use one of your backup codes instead.",
-    "otp-expired": "That took too long — please enter your password again.",
+    "otp-backup-hint": "If you don't have your authenticator app, enter a backup code instead.",
+    "otp-expired": "Verification timed out. Enter your password again.",
     "verify": "Verify",
     "back": "Back",
     "inactive-title": "Account not activated yet",
-    "inactive-description": "Open the link in the activation email we sent you. It stays valid for 72 hours.",
+    "inactive-description": "Open the link in your activation email. It stays valid for 72 hours.",
     "inactive-resend": "Resend activation email",
-    "inactive-resent": "A fresh activation email is on its way."
+    "inactive-resent": "Activation email sent."
   },
   "form-register": {
     "cmdr-name": "CMDR name",
@@ -35,10 +35,10 @@
     "password-repeat": "Repeat password",
     "register": "Create account",
     "success-title": "Check your inbox",
-    "success-description": "We sent an activation link to {email}.",
+    "success-description": "An activation link was sent to {email}.",
     "success-hint": "Open it within 72 hours to activate your account, then sign in.",
     "to-login": "Back to sign in",
     "closed-title": "Registration is closed",
-    "closed-description": "New accounts can't be created right now. Ping a squadron admin on Discord for access."
+    "closed-description": "New registrations are currently disabled. Contact a squadron admin on Discord for an account."
   }
 }

@@ -2,8 +2,8 @@
   <PageHeader :page-title="$ts('title')" :label="$ts('label')" :description="$ts('description')">
     <template #readout>
       <div class="flex gap-8">
-        <HudStat :label="$ts('stat-carriers')" :value="totalCarriers ?? '—'" size="lg" tone="highlight" align="end" />
-        <HudStat :label="$ts('stat-services')" :value="totalServices ?? '—'" size="lg" align="end" />
+        <HudStat :label="$ts('stat-carriers')" :value="totalCarriers" size="lg" tone="highlight" align="end" />
+        <HudStat :label="$ts('stat-services')" :value="totalServices" size="lg" align="end" />
       </div>
     </template>
     <template v-if="isAdmin" #buttons>

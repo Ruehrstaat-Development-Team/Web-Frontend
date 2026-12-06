@@ -2,9 +2,9 @@
   <PageHeader :page-title="$ts('title')" :label="$ts('label')" :description="$ts('description')">
     <template #readout>
       <div class="flex gap-8">
-        <HudStat :label="$ts('stat-operators')" :value="users ? users.length : '—'" size="lg" tone="highlight" align="end" />
-        <HudStat :label="$ts('stat-admins')" :value="users ? stats.admins : '—'" size="lg" align="end" />
-        <HudStat :label="$ts('stat-banned')" :value="users ? stats.banned : '—'" size="lg" :tone="stats.banned ? 'destructive' : 'default'" align="end" />
+        <HudStat :label="$ts('stat-operators')" :value="users ? users.length : null" size="lg" tone="highlight" align="end" />
+        <HudStat :label="$ts('stat-admins')" :value="users ? stats.admins : null" size="lg" align="end" />
+        <HudStat :label="$ts('stat-banned')" :value="users ? stats.banned : null" size="lg" :tone="stats.banned ? 'destructive' : 'default'" align="end" />
       </div>
     </template>
     <template #buttons>

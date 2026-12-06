@@ -1,17 +1,17 @@
 {
   "title": "Settings",
   "label": "Account",
-  "description": "Update your commander name, sign-in options, language and theme.",
+  "description": "Update your commander name, sign-in methods, language and theme.",
   "groups": {
     "account": "Account",
     "security": "Security",
     "interface": "Appearance & language"
   },
   "otp": "Two-factor code",
-  "wrong-password": "That password isn't right.",
+  "wrong-password": "Incorrect password.",
   "profile": {
     "title": "Profile",
-    "description": "This is how you show up on the roster and next to your carriers.",
+    "description": "This name appears on the squadron roster and next to your carriers.",
     "cmdr-name": "CMDR name",
     "nickname": "Nickname",
     "saved": "Profile saved."
@@ -23,7 +23,7 @@
     "password": "Current password",
     "submit": "Update email",
     "sent-title": "Check your new inbox",
-    "sent-description": "We sent a confirmation link to {email}. Your email updates once you open it."
+    "sent-description": "A confirmation link was sent to {email}. Your email updates once you open it."
   },
   "password": {
     "title": "Password",
@@ -39,30 +39,30 @@
     "status-on": "Active",
     "status-pending": "Pending",
     "status-off": "Off",
-    "off-description": "Add a 6-digit code from an authenticator app on top of your password.",
+    "off-description": "Require a 6-digit authenticator code in addition to your password.",
     "setup": "Set up",
-    "pending-description": "You started setting this up earlier but didn't confirm it yet. Continue to scan the code and finish.",
+    "pending-description": "Setup was started earlier but not confirmed yet. Continue to scan the QR code and finish.",
     "resume": "Continue setup",
-    "setup-description": "Scan the QR code with your authenticator app, or type in the setup key manually, then enter the code it shows.",
+    "setup-description": "Scan the QR code with your authenticator app, or enter the setup key manually, then confirm with the 6-digit code.",
     "qr-alt": "QR code for your authenticator app",
     "manual": "Setup key",
     "verify-label": "Code from your app",
     "verify": "Confirm",
-    "enabled": "Two-factor authentication is now on.",
+    "enabled": "Two-factor authentication enabled.",
     "codes-title": "Save your backup codes",
-    "codes-description": "Each code lets you sign in once if you lose your authenticator. They won't be shown again.",
+    "codes-description": "Each code works once if you lose access to your authenticator. They are shown only once.",
     "copy": "Copy",
     "copied": "Backup codes copied.",
     "download": "Download",
-    "codes-saved": "I've saved them",
-    "on-description": "Signing in asks for a code from your authenticator app or a backup code.",
+    "codes-saved": "I saved them",
+    "on-description": "Signing in requires a code from your authenticator app or a backup code.",
     "disable": "Disable",
     "disable-label": "Code or backup code to confirm",
-    "disabled": "Two-factor authentication is now off."
+    "disabled": "Two-factor authentication disabled."
   },
   "passkeys": {
     "title": "Passkeys",
-    "description": "Sign in with your fingerprint, face or device PIN instead of typing a password.",
+    "description": "Sign in with a fingerprint, face scan or device PIN instead of a password.",
     "unsupported": "This browser doesn't support passkeys.",
     "none": "No passkeys added yet.",
     "name": "Name for the new passkey",
@@ -82,24 +82,24 @@
     "off-description": "Link your Discord account for one-click sign-in.",
     "link": "Link Discord",
     "linked": "Discord account linked.",
-    "link-failed": "Couldn't link Discord. Please try again.",
+    "link-failed": "Couldn't link Discord. Try again.",
     "unlink": "Unlink",
     "unlink-confirm": "Unlink Discord",
     "unlinked": "Discord account unlinked."
   },
   "sessions": {
     "title": "Devices & sessions",
-    "description": "Signed in somewhere you don't recognise? Sign out of every device at once.",
+    "description": "End all active sessions on every device at once, including this browser.",
     "link-device": "Approve desktop app",
     "logout-all": "Sign out everywhere",
     "logout-all-confirm": "Sign out all devices",
     "logged-out-all": "Signed out on all devices.",
-    "desktop-description": "Signing in to the Ruehrstaat desktop app? Approve it here with the 6-digit code."
+    "desktop-description": "Approve a Ruehrstaat desktop app sign-in using its 6-digit code."
   },
   "preferences": {
     "title": "Preferences",
     "language": "Language",
-    "language-hint": "Also used for account emails we send you.",
+    "language-hint": "Also applies to account emails.",
     "appearance": "Theme"
   }
 }

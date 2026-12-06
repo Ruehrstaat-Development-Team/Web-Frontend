@@ -1,7 +1,7 @@
 <template>
   <PageHeader :page-title="$ts('title')" :label="$ts('label')" :description="$ts('description')">
     <template #readout>
-      <HudStat :label="$ts('stat-documents')" :value="allDocuments ? allDocuments.length : '—'" size="lg" tone="highlight" align="end" />
+      <HudStat :label="$ts('stat-documents')" :value="allDocuments ? allDocuments.length : null" size="lg" tone="highlight" align="end" />
     </template>
     <template v-if="isStaff" #buttons>
       <Button variant="primary" @click="createOpen = true">
