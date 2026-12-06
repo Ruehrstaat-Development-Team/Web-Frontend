@@ -10,10 +10,10 @@ Keep this section current: one line per work package, so work can resume on anot
 - WP 3 API media: done (API ec461ac; `UPLOAD_DIR` must be set, see `.env.example`)
 - WP 4 API information: done (API e09db6c; 50 curl checks against the local stack pass; the check script is not in the repo)
 - WP 5 Frontend foundations: done
-- WP 6 Frontend list: open
-- WP 7 Frontend reader: open
-- WP 8 Frontend editor: open
-- WP 9 API gallery: open
+- WP 6 Frontend list: done (d5998c8)
+- WP 7 Frontend reader: done (d829e69; rich text is rendered from the TipTap JSON without an editor, so it also renders on the server)
+- WP 8 Frontend editor: done (e8c99e4; drag and drop, ⋯ menu, autosave, 409 handling, image upload, settings and admin delete tested in Chromium on the local stack). The API answers 409 without the current block, so "Load theirs" and "Keep mine" reload the document first.
+- WP 9 API gallery: done (API 7466b2d; plus 5ffc197, which fixes new users being counted as squadron members)
 - WP 10 Frontend gallery: open
 - WP 11 Journal sync (optional): open
 - WP 12 Wrap-up: open
