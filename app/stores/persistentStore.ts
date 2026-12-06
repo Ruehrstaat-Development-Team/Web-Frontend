@@ -25,7 +25,9 @@ export const usePersistentStore = defineStore("persistent", {
     storage: piniaPluginPersistedstate.cookies({
       expires: new Date(new Date().getTime() + 30 * 24 * 60 * 60 * 1000),
       sameSite: "strict",
-      secure: true,
+      // Nothing secret in here. WebKit drops Secure cookies on http://localhost, which
+      // would lose the session hint (and with it the session) on every reload in dev.
+      secure: import.meta.client ? window.location.protocol === "https:" : true,
     }),
   },
 });
