@@ -4,9 +4,9 @@
     <div class="flex min-w-0 flex-1 items-center gap-4">
       <HudRankInsignia :rank="user.squadronRank" />
       <div class="min-w-0 space-y-1">
-        <p class="flex flex-wrap items-baseline gap-x-2 font-headline font-bold tracking-wide uppercase">
+        <p class="flex flex-wrap items-baseline gap-x-2 font-headline text-base font-bold">
           <span class="break-all">{{ user.cmdrName }}</span>
-          <span v-if="self" class="hud-label text-highlight">{{ $t("you") }}</span>
+          <span v-if="self" class="text-xs font-medium text-highlight">{{ $t("you") }}</span>
         </p>
         <p class="truncate text-sm text-muted-foreground">
           {{ user.nickname }} · <span class="hud-readout">{{ user.email }}</span>

@@ -1,6 +1,6 @@
 <template>
   <PageIndexHero :carriers="carrierCount" :commanders="commanderCount" />
-  <PageContent class="grid gap-20 pb-20">
+  <PageContent class="grid gap-16 pt-12 pb-20">
     <PageIndexSectionGeneralInformation :carriers="carrierCount" :commanders="commanderCount" :documents="documentCount" :images="imageCount" :more-images="moreImages" />
     <PageIndexSectionAboutUs :groups="commanderGroups" />
     <PageIndexSectionAboutElite />

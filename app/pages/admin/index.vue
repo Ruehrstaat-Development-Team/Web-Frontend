@@ -1,5 +1,5 @@
 <template>
-  <PageHeader :page-title="$ts('title')" :label="$ts('label')" label-code="ADMIN" :description="$ts('description')">
+  <PageHeader :page-title="$ts('title')" :label="$ts('label')" :description="$ts('description')">
     <template #readout>
       <div class="flex gap-8">
         <HudStat :label="$ts('stat-operators')" :value="users ? users.length : '—'" size="lg" tone="highlight" align="end" />
@@ -72,7 +72,7 @@
   <Dialog v-model:open="formOpen">
     <DialogContent class="max-w-xl">
       <DialogHeader>
-        <HudSectionLabel :code="editTarget ? 'EDIT' : 'NEW'">{{ $t("label") }}</HudSectionLabel>
+        <HudSectionLabel>{{ $t("label") }}</HudSectionLabel>
         <DialogTitle>{{ editTarget ? $t("edit-title", { name: editTarget.cmdrName }) : $t("create") }}</DialogTitle>
         <DialogDescription>{{ $t(editTarget ? "edit-description" : "create-description") }}</DialogDescription>
       </DialogHeader>

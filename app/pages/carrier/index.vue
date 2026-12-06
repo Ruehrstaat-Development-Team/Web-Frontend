@@ -1,5 +1,5 @@
 <template>
-  <PageHeader :page-title="$ts('title')" :label="$ts('label')" label-code="FLT" :description="$ts('description')">
+  <PageHeader :page-title="$ts('title')" :label="$ts('label')" :description="$ts('description')">
     <template #readout>
       <div class="flex gap-8">
         <HudStat :label="$ts('stat-carriers')" :value="totalCarriers ?? '—'" size="lg" tone="highlight" align="end" />
@@ -18,7 +18,7 @@
     <div class="grid gap-12">
       <!-- Own carriers with telemetry -->
       <section v-if="ownCarriers.length" class="grid gap-4" aria-labelledby="carriers-own">
-        <HudSectionLabel id="carriers-own" as="h2" code="OWN">{{ $t("section-own") }}</HudSectionLabel>
+        <HudSectionLabel id="carriers-own" as="h2">{{ $t("section-own") }}</HudSectionLabel>
         <div class="grid gap-4 @2xl/main:grid-cols-2 @6xl/main:grid-cols-3">
           <CarrierCard v-for="carrier in ownCarriers" :key="carrier.id" :carrier="carrier" telemetry />
         </div>
@@ -42,7 +42,7 @@
       <!-- Public registry by category, in API order -->
       <section v-for="group in visibleGroups" :key="group.category" class="grid gap-4" :aria-labelledby="`carriers-${group.category}`">
         <div class="flex items-baseline justify-between gap-4">
-          <HudSectionLabel :id="`carriers-${group.category}`" as="h2" :code="String(group.carriers.length).padStart(2, '0')">{{ $t(`carrier.category.${group.category}`) }}</HudSectionLabel>
+          <HudSectionLabel :id="`carriers-${group.category}`" as="h2" :code="String(group.carriers.length)">{{ $t(`carrier.category.${group.category}`) }}</HudSectionLabel>
         </div>
         <div class="grid gap-4 @2xl/main:grid-cols-2 @6xl/main:grid-cols-3">
           <CarrierCard v-for="carrier in group.carriers" :key="carrier.id" :carrier="carrier" />

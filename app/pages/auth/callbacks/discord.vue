@@ -2,8 +2,8 @@
   <div class="flex items-center gap-5" role="status">
     <DefaultLoader :size="32" />
     <div>
-      <HudSectionLabel code="OAUTH">Discord</HudSectionLabel>
-      <p class="mt-2 font-headline text-lg font-semibold uppercase tracking-wide">{{ $t("processing") }}</p>
+      <HudSectionLabel>Discord</HudSectionLabel>
+      <p class="mt-2 font-headline text-lg font-semibold">{{ $t("processing") }}</p>
     </div>
   </div>
 </template>

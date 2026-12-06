@@ -6,11 +6,11 @@
     </i18n-link>
     <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
       <div class="min-w-0">
-        <HudSectionLabel v-if="label" :code="labelCode" class="mb-4">{{ label }}</HudSectionLabel>
-        <h1 class="font-headline text-4xl font-bold uppercase leading-[0.95] tracking-tight text-foreground break-words sm:text-5xl lg:text-6xl">
+        <HudSectionLabel v-if="label" :code="labelCode" class="mb-3">{{ label }}</HudSectionLabel>
+        <h1 class="font-headline text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground break-words sm:text-4xl lg:text-5xl">
           {{ pageTitle }}
         </h1>
-        <p v-if="description" class="mt-5 max-w-2xl text-base text-muted-foreground">
+        <p v-if="description" class="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
           {{ description }}
         </p>
       </div>
@@ -21,10 +21,8 @@
         </div>
       </div>
     </div>
-    <div class="mt-8 flex items-center gap-1" aria-hidden="true">
-      <div class="hud-powerbar flex-1 opacity-70" />
-      <div class="h-0.5 w-6 bg-primary/40" />
-      <div class="h-0.5 w-2 bg-primary/20" />
+    <div class="relative mt-8 h-px bg-border" aria-hidden="true">
+      <div class="absolute top-0 left-0 h-0.5 w-10 bg-primary" />
     </div>
   </header>
 </template>
@@ -33,7 +31,7 @@
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
-// Stitch page header: section kicker, large uppercase title, optional readout on the right.
+// Page header: optional kicker, display title, description, and optional right-side readout/actions.
 defineProps({
   pageTitle: {
     type: String,

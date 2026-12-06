@@ -1,8 +1,8 @@
 <template>
   <header class="space-y-2">
-    <HudSectionLabel :code="code">{{ label }}</HudSectionLabel>
-    <h1 class="font-headline text-2xl font-bold uppercase tracking-tight">{{ title }}</h1>
-    <p v-if="description" class="text-sm text-muted-foreground">{{ description }}</p>
+    <HudSectionLabel>{{ label }}</HudSectionLabel>
+    <h1 class="font-headline text-2xl font-bold tracking-[-0.02em]">{{ title }}</h1>
+    <p v-if="description" class="text-sm leading-relaxed text-muted-foreground">{{ description }}</p>
   </header>
 </template>
 

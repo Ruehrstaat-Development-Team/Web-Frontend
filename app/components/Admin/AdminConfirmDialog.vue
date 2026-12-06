@@ -2,7 +2,7 @@
   <Dialog :open="!!request" @update:open="(open) => !open && !busy && close()">
     <DialogContent class="max-w-md">
       <DialogHeader>
-        <HudSectionLabel code="CONFIRM">{{ $t("confirm.label") }}</HudSectionLabel>
+        <HudSectionLabel>{{ $t("confirm.label") }}</HudSectionLabel>
         <DialogTitle>{{ request?.title }}</DialogTitle>
         <DialogDescription>{{ request?.description }}</DialogDescription>
       </DialogHeader>

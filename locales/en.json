@@ -2,23 +2,23 @@
   "layout-default": {
     "menu": {
       "home": "Home",
-      "carrier": "Carrier",
-      "information": "Information Database",
+      "carrier": "Fleet Carriers",
+      "information": "Guides & Info",
       "commanders": "Commanders",
       "gallery": "Gallery",
       "admin": "Admin",
-      "login": "Login",
-      "logout": "Logout",
+      "login": "Sign in",
+      "logout": "Sign out",
       "settings": "Settings",
       "connector": "ED-Connector",
-      "toggle-theme": "Toggle theme",
-      "toggle-language": "Toggle language",
+      "toggle-theme": "Theme",
+      "toggle-language": "Language",
       "dark": "Dark",
       "light": "Light",
       "system": "System",
       "profile": "Profile",
       "guest": "Guest",
-      "not-signed-in": "Not signed in"
+      "not-signed-in": "Signed out"
     },
     "toasts": {
       "logged-out": "Signed out."
@@ -26,9 +26,9 @@
   },
   "layout-centered": {
     "menu": {
-      "home": "Back to Homepage"
+      "home": "Back to home"
     },
-    "terminal": "Secure access"
+    "terminal": "Squadron account"
   },
   "common": {
     "edit": "Edit",
@@ -59,9 +59,9 @@
     }
   },
   "placeholder": {
-    "status": "In development",
-    "title": "Coming soon",
-    "description": "This section is still being built. Check back soon."
+    "status": "Work in progress",
+    "title": "Still in the hangar",
+    "description": "We're still building this part of the site. Check back soon."
   },
   "ranks": {
     "ruehrer": "Rührer",
@@ -184,16 +184,16 @@
     "M9001": "You've uploaded a lot of images in the last hour. Please try again later."
   },
   "reauth": {
-    "label": "Security check",
+    "label": "Quick check",
     "title": "Confirm it's you",
-    "description": "This action needs a recent sign-in. Confirm your identity to continue.",
+    "description": "This action needs a recent sign-in. Confirm your account to continue.",
     "password": "Password",
     "otp": "Two-factor code",
     "confirm": "Confirm",
     "or": "or",
     "passkey": "Use a passkey",
     "discord": "Continue with Discord",
-    "discord-hint": "Discord takes you away from this page. Repeat the action afterwards."
+    "discord-hint": "Discord takes you away from this page — just repeat the action once you're back."
   },
   "password-policy": {
     "title": "Password requirements",
@@ -238,18 +238,18 @@
       "reserve": "Reserve (cr)"
     },
     "form": {
-      "identity": "Identity",
-      "operations": "Operations",
-      "telemetry": "Telemetry",
-      "telemetry-hint": "Usually reported by the in-game connector. Only change these to correct wrong values.",
+      "identity": "Basics",
+      "operations": "Location & docking",
+      "telemetry": "Fuel, cargo & credits",
+      "telemetry-hint": "Usually synced automatically by the ED-Connector. Only edit these if a value is off.",
       "choose": "Choose…",
       "no-owner": "No owner",
-      "allow-notorious-hint": "Lets commanders with a notorious status dock.",
+      "allow-notorious-hint": "Lets commanders with notoriety dock here.",
       "services-standard": "Standard",
       "services-odyssey": "Odyssey only",
       "services-loading": "Loading services…",
-      "cargo-exceeds": "Cannot exceed the cargo space",
-      "create": "Register carrier"
+      "cargo-exceeds": "Can't exceed total cargo space",
+      "create": "Add carrier"
     }
   },
   "commander": {

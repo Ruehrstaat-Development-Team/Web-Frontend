@@ -5,161 +5,163 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * "Tactical Void" design tokens (from the stitch reference: `git show 81b1719:stitch/event_horizon_2/DESIGN.md`).
- * Surfaces are layered tonally instead of separated by borders:
+ * Ruehrstaat Squadron design tokens.
+ * Warm-neutral matte surfaces layered tonally:
  *   background < surface (sidebar) < card < muted < popover / secondary
- * `primary` is the brand violet used for fills; `highlight` is the readable
- * accent for text, icons and active states on the current background.
+ * Brand accent is Ruehrstaat Yellow (#ffb400, sampled from LogoMark.webp):
+ *   `primary` is used for fills, active indicators and CTAs (with dark ink foreground);
+ *   `highlight` is the accessible text/icon variant on the active theme's surfaces.
+ *   `warning` is shifted toward caution orange so warnings stay distinct from brand yellow.
  */
 
-/* Light: "daylight" variant of the same system, cool slate with the violet signal. */
+/* Light: warm technical-manual paper with deep burnished gold accents. */
 :root {
-  --background: #eef0f4;
-  --foreground: #141821;
+  --background: #f4f2ec;
+  --foreground: #171613;
 
-  --surface: #e4e7ed;
-  --surface-bright: #d6dbe4;
+  --surface: #eae6dc;
+  --surface-bright: #e1dcd0;
 
-  --card: #f8f9fb;
-  --card-foreground: #141821;
+  --card: #fcfbf8;
+  --card-foreground: #171613;
 
-  --muted: #e1e5ec;
-  --muted-foreground: #586172;
+  --muted: #ebe7de;
+  --muted-foreground: #5e5a50;
 
   --popover: #ffffff;
-  --popover-foreground: #141821;
+  --popover-foreground: #171613;
 
-  --border: rgb(66 72 84 / 0.16);
-  --input: #8b93a3;
+  --border: rgb(23 22 19 / 0.12);
+  --input: #9b9588;
 
-  --primary: #7a26d9;
-  --primary-strong: #6200bc;
-  --primary-foreground: #ffffff;
-  --highlight: #6519c0;
+  --primary: #ffb400;
+  --primary-strong: #e5a000;
+  --primary-foreground: #171307;
+  --highlight: #7d5000;
 
-  --secondary: #d6dbe4;
-  --secondary-foreground: #141821;
+  --secondary: #e2ddd2;
+  --secondary-foreground: #171613;
 
-  --accent: #e5def3;
-  --accent-foreground: #4f1496;
+  --accent: #ece7da;
+  --accent-foreground: #171613;
 
-  --destructive: #b4233f;
+  --destructive: #b91c3b;
   --destructive-foreground: #ffffff;
-  --destructive-container: #f8d7dd;
-  --destructive-container-foreground: #8a1a30;
+  --destructive-container: #fae0e5;
+  --destructive-container-foreground: #7f1229;
 
-  --success: #17794b;
-  --warning: #9a5a00;
-  --amber: #e09e00;
+  --success: #157347;
+  --warning: #b83b08;
+  --amber: #c2570a;
 
-  --ring: #7a26d9;
+  --ring: #8f5c00;
   --radius: 0rem;
 
-  --grid-line: rgb(122 38 217 / 0.05);
-  --scanline: rgb(20 24 33 / 0.025);
+  --grid-line: rgb(23 22 19 / 0.045);
+  --scanline: rgb(23 22 19 / 0.02);
 
-  --sidebar-background: #e4e7ed;
-  --sidebar-foreground: #3f4757;
-  --sidebar-primary: #7a26d9;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: rgb(122 38 217 / 0.12);
-  --sidebar-accent-foreground: #5214a3;
-  --sidebar-muted: #d9dde5;
-  --sidebar-muted-foreground: #677084;
-  --sidebar-border: rgb(66 72 84 / 0.14);
-  --sidebar-ring: #7a26d9;
+  --sidebar-background: #eae6dc;
+  --sidebar-foreground: #4c483f;
+  --sidebar-primary: #ffb400;
+  --sidebar-primary-foreground: #171307;
+  --sidebar-accent: rgb(255 180 0 / 0.18);
+  --sidebar-accent-foreground: #6b4400;
+  --sidebar-muted: #e0dbd0;
+  --sidebar-muted-foreground: #6b665b;
+  --sidebar-border: rgb(23 22 19 / 0.1);
+  --sidebar-ring: #8f5c00;
 
   [data-rich-colors="true"][data-sonner-toast] {
     --success-bg: #e3f4ea;
     --success-border: #9fd6b7;
     --success-text: #0f5132;
 
-    --warning-bg: #fbefd9;
-    --warning-border: #e8c27c;
-    --warning-text: #6a3d00;
+    --warning-bg: #fdece3;
+    --warning-border: #efb091;
+    --warning-text: #7c2404;
 
-    --error-bg: #f8d7dd;
-    --error-border: #eb9aa8;
+    --error-bg: #fae0e5;
+    --error-border: #eba0ae;
     --error-text: #6e1023;
 
-    --info-bg: #ebe1f8;
-    --info-border: #c4a6ec;
-    --info-text: #41107e;
+    --info-bg: #eaf2fa;
+    --info-border: #adc8e6;
+    --info-text: #1b436e;
   }
 }
 
-/* Dark: the stitch palette as designed. */
+/* Dark: matte charcoal cockpit surfaces with Ruehrstaat Yellow instrumentation. */
 .dark {
-  --background: #0c0e12;
-  --foreground: #e0e5f5;
+  --background: #0e0f12;
+  --foreground: #ecebe6;
 
-  --surface: #111319;
-  --surface-bright: #252c3a;
+  --surface: #121317;
+  --surface-bright: #24272f;
 
-  --card: #161a21;
-  --card-foreground: #e0e5f5;
+  --card: #16181d;
+  --card-foreground: #ecebe6;
 
-  --muted: #1b2029;
-  --muted-foreground: #a5abb9;
+  --muted: #1c1f26;
+  --muted-foreground: #9e9d96;
 
-  --popover: #202631;
-  --popover-foreground: #e0e5f5;
+  --popover: #1e2128;
+  --popover-foreground: #ecebe6;
 
-  --border: rgb(111 117 131 / 0.22);
-  --input: #6f7583;
+  --border: rgb(236 235 230 / 0.11);
+  --input: #5e616a;
 
-  --primary: #7a26d9;
-  --primary-strong: #6200bc;
-  --primary-foreground: #f3e9ff;
-  --highlight: #d8b9ff;
+  --primary: #ffb400;
+  --primary-strong: #e5a000;
+  --primary-foreground: #141108;
+  --highlight: #ffc233;
 
-  --secondary: #252c3a;
-  --secondary-foreground: #e0e5f5;
+  --secondary: #24272f;
+  --secondary-foreground: #ecebe6;
 
-  --accent: #1f2531;
-  --accent-foreground: #d8b9ff;
+  --accent: #22252d;
+  --accent-foreground: #ecebe6;
 
-  --destructive: #ec7c8a;
-  --destructive-foreground: #2b0510;
-  --destructive-container: #7f2737;
-  --destructive-container-foreground: #ffc2ca;
+  --destructive: #f26474;
+  --destructive-foreground: #200409;
+  --destructive-container: #5c1a26;
+  --destructive-container-foreground: #ffd0d6;
 
-  --success: #6fdc9c;
-  --warning: #ffb300;
-  --amber: #ffb300;
+  --success: #4ade80;
+  --warning: #ff7235;
+  --amber: #f08026;
 
-  --ring: #d8b9ff;
+  --ring: #ffb400;
 
-  --grid-line: rgb(122 38 217 / 0.035);
-  --scanline: rgb(0 0 0 / 0.09);
+  --grid-line: rgb(255 255 255 / 0.035);
+  --scanline: rgb(0 0 0 / 0.05);
 
-  --sidebar-background: #111319;
-  --sidebar-foreground: #a5abb9;
-  --sidebar-primary: #7a26d9;
-  --sidebar-primary-foreground: #f3e9ff;
-  --sidebar-accent: rgb(122 38 217 / 0.16);
-  --sidebar-accent-foreground: #d8b9ff;
-  --sidebar-muted: #1b2029;
-  --sidebar-muted-foreground: #8a91a0;
-  --sidebar-border: rgb(111 117 131 / 0.16);
-  --sidebar-ring: #d8b9ff;
+  --sidebar-background: #121317;
+  --sidebar-foreground: #a3a199;
+  --sidebar-primary: #ffb400;
+  --sidebar-primary-foreground: #141108;
+  --sidebar-accent: rgb(255 180 0 / 0.12);
+  --sidebar-accent-foreground: #ffc233;
+  --sidebar-muted: #1b1d23;
+  --sidebar-muted-foreground: #7a7a75;
+  --sidebar-border: rgb(236 235 230 / 0.08);
+  --sidebar-ring: #ffb400;
 
   [data-rich-colors="true"][data-sonner-toast] {
     --success-bg: #10241a;
     --success-border: #1e4a33;
     --success-text: #b8f0cf;
 
-    --warning-bg: #2a2010;
-    --warning-border: #5a4110;
-    --warning-text: #ffe1a3;
+    --warning-bg: #2a180e;
+    --warning-border: #6b3114;
+    --warning-text: #ffd0b8;
 
     --error-bg: #2a1117;
     --error-border: #7f2737;
     --error-text: #ffc2ca;
 
-    --info-bg: #1d1530;
-    --info-border: #4b2a80;
-    --info-text: #e3cbff;
+    --info-bg: #141f2b;
+    --info-border: #2a4258;
+    --info-text: #bae0ff;
   }
 }
 
@@ -177,7 +179,7 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased hud-grid;
+    @apply bg-background text-foreground font-sans antialiased;
   }
 
   h1,
@@ -190,16 +192,6 @@
   ::selection {
     background-color: var(--primary);
     color: var(--primary-foreground);
-  }
-
-  /* Faint CRT scanlines across the whole viewport (dark only). */
-  html.dark body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    background-image: repeating-linear-gradient(0deg, transparent 0 2px, var(--scanline) 2px 3px);
   }
 }
 
@@ -305,68 +297,68 @@
  * HUD utilities
  * ------------------------------------------------------------------------- */
 
-/* Small uppercase metadata label ("■ OPERATIONAL COMMAND"). */
+/* Small uppercase metadata label used sparingly for section kickers and telemetry specs. */
 @utility hud-label {
   font-family: var(--font-headline);
   font-size: 0.6875rem;
   line-height: 1rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
-/* Numbers that should read like a live instrument readout. */
+/* Tabular monospace figures for counts, callsigns and telemetry readouts. */
 @utility hud-readout {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
 
-/* 2px violet "power rail" on the leading edge of high-priority panels. */
+/* 2px Ruehrstaat Yellow rail on the leading edge of primary panels. */
 @utility hud-rail {
   box-shadow: inset 2px 0 0 0 var(--primary);
 }
 
-/* Chamfered corners (top-right and bottom-left), the system's only "shape". */
+/* Chamfered corners (top-right and bottom-left). */
 @utility hud-chamfer {
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
 }
 
 @utility hud-chamfer-sm {
-  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
 }
 
-/* Holographic floating surface. */
+/* Translucent floating surface (e.g. sidebar trigger, hero readout). */
 @utility hud-glass {
-  background-color: color-mix(in oklab, var(--card) 72%, transparent);
-  backdrop-filter: blur(20px);
+  background-color: color-mix(in oklab, var(--card) 84%, transparent);
+  backdrop-filter: blur(14px);
 }
 
-/* 135° CTA gradient, "light hitting a glass display". */
+/* Brand accent fill kept for compatibility with existing bar/button usages. */
 @utility hud-gradient {
-  background-image: linear-gradient(135deg, var(--primary), var(--primary-strong));
+  background-color: var(--primary);
 }
 
-/* Restrained glow reserved for active / hovered critical elements. */
+/* Subtle elevation reserved for active critical elements. */
 @utility hud-glow {
-  box-shadow: 0 0 20px -4px color-mix(in oklab, var(--primary) 60%, transparent);
+  box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--primary) 30%, transparent);
 }
 
-/* Faint 20px blueprint grid. */
+/* Faint 24px technical grid (for deliberate placeholders, not the global page). */
 @utility hud-grid {
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-size: 24px 24px;
 }
 
-/* Scanline texture for large surfaces. */
+/* Subtle line texture kept for compatibility. */
 @utility hud-scanlines {
-  background-image: repeating-linear-gradient(0deg, transparent 0 2px, var(--scanline) 2px 3px);
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, var(--scanline) 3px 4px);
 }
 
-/* Thin "active power" status bar along the edge of a module. */
+/* Thin 2px Ruehrstaat Yellow accent edge along the top of a panel. */
 @utility hud-powerbar {
   height: 2px;
-  background-image: linear-gradient(90deg, var(--primary), transparent);
+  background-color: var(--primary);
 }
 
 /* ---------------------------------------------------------------------------

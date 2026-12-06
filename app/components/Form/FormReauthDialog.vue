@@ -3,7 +3,7 @@
     <!-- Above other dialogs: the action that needs a fresh session may run from one. -->
     <DialogContent class="z-[60] max-w-md" overlay-class="z-[60]">
       <DialogHeader>
-        <HudSectionLabel code="A2014">{{ $t("reauth.label") }}</HudSectionLabel>
+        <HudSectionLabel>{{ $t("reauth.label") }}</HudSectionLabel>
         <DialogTitle>{{ $t("reauth.title") }}</DialogTitle>
         <DialogDescription>{{ $t("reauth.description") }}</DialogDescription>
       </DialogHeader>
@@ -29,7 +29,7 @@
       <div v-if="!otpState && (passkeySupported || user?.linkedDiscord)" class="grid gap-3">
         <div class="flex items-center gap-3 text-muted-foreground" aria-hidden="true">
           <div class="h-px flex-1 bg-border" />
-          <span class="hud-label">{{ $t("reauth.or") }}</span>
+          <span class="text-xs font-medium">{{ $t("reauth.or") }}</span>
           <div class="h-px flex-1 bg-border" />
         </div>
         <Button v-if="passkeySupported" type="button" variant="secondary" :disabled="busy" @click="submitPasskey">

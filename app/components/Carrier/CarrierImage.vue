@@ -1,11 +1,11 @@
 <template>
   <div :class="cn('relative isolate overflow-hidden bg-muted', props.class)">
     <img v-if="src && !failed" :src="src" alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" @error="failed = true" />
-    <!-- Placeholder until an image exists: tonal grid, glow, category glyph and callsign -->
+    <!-- Placeholder until an image exists: tonal grid, subtle accent, category glyph and callsign -->
     <div v-else class="absolute inset-0 hud-grid" aria-hidden="true">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,color-mix(in_oklab,var(--primary)_35%,transparent),transparent_60%)]" />
-      <component :is="glyph" class="absolute -right-4 -bottom-6 size-36 text-primary/25" :stroke-width="1" />
-      <span class="hud-readout absolute bottom-3 left-4 text-xs tracking-[0.3em] text-highlight/80">{{ carrier.callsign }}</span>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,color-mix(in_oklab,var(--primary)_18%,transparent),transparent_62%)]" />
+      <component :is="glyph" class="absolute -right-4 -bottom-6 size-36 text-primary/20" :stroke-width="1" />
+      <span class="hud-readout absolute bottom-3 left-4 text-xs tracking-[0.2em] text-highlight/90">{{ carrier.callsign }}</span>
     </div>
     <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-card/80 to-transparent" aria-hidden="true" />
     <slot />

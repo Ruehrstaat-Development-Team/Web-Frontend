@@ -1,5 +1,5 @@
 <template>
-  <PageHeader :page-title="$ts('title')" :label="$ts('label')" label-code="DOSSIER">
+  <PageHeader :page-title="$ts('title')" :label="$ts('label')">
     <template #buttons>
       <i18n-link :to="{ name: 'settings' }" :class="buttonVariants({ variant: 'secondary' })">
         <LucideSettings />
@@ -9,12 +9,12 @@
   </PageHeader>
   <PageContent v-if="user" class="pb-16">
     <div class="grid items-start gap-6 @4xl/main:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-      <HudPanel chamfer powerbar>
+      <HudPanel chamfer rail>
         <div class="flex items-center gap-5">
           <HudRankInsignia :rank="user.squadronRank" size="lg" />
           <div class="min-w-0 space-y-1">
-            <HudSectionLabel code="CMDR">{{ $t("commander") }}</HudSectionLabel>
-            <p class="truncate font-headline text-3xl font-bold uppercase tracking-tight">{{ user.cmdrName }}</p>
+            <p class="text-xs font-medium text-muted-foreground">{{ $t("commander") }}</p>
+            <p class="truncate font-headline text-2xl font-bold tracking-[-0.02em] sm:text-3xl">{{ user.cmdrName }}</p>
             <p class="truncate text-sm text-muted-foreground">{{ user.nickname }}</p>
           </div>
         </div>

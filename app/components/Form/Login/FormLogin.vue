@@ -38,7 +38,7 @@
     <!-- Step 2: second factor -->
     <form v-else-if="step === 'otp'" class="grid gap-4" novalidate @submit.prevent="submitOtp">
       <div class="space-y-2">
-        <HudSectionLabel code="2FA">{{ $t("form-login.otp-label") }}</HudSectionLabel>
+        <HudSectionLabel>{{ $t("form-login.otp-label") }}</HudSectionLabel>
         <p class="text-sm text-muted-foreground">{{ $t("form-login.otp-description") }}</p>
       </div>
       <div class="grid gap-2">

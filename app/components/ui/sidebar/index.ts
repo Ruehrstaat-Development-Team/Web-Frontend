@@ -35,7 +35,7 @@ export { default as SidebarTrigger } from "./SidebarTrigger.vue";
 export { useSidebar } from "./utils";
 
 export const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full cursor-pointer items-center gap-3 overflow-hidden border-l-2 border-l-transparent p-4 text-left font-headline text-xs font-semibold uppercase tracking-[0.16em] text-sidebar-foreground outline-none ring-sidebar-ring transition-[width,height,padding,background-color,color,border-color] hover:bg-sidebar-muted hover:text-sidebar-accent-foreground focus-visible:ring-2 active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 data-[active=true]:border-l-primary data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-muted [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+  "peer/menu-button flex w-full cursor-pointer items-center gap-3 overflow-hidden border-l-2 border-l-transparent px-3.5 py-2.5 text-left text-sm font-medium text-sidebar-foreground outline-none ring-sidebar-ring transition-[width,height,padding,background-color,color,border-color] hover:bg-sidebar-muted hover:text-foreground focus-visible:ring-2 active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 data-[active=true]:border-l-primary data-[active=true]:bg-sidebar-accent data-[active=true]:font-semibold data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-muted [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -43,8 +43,8 @@ export const sidebarMenuButtonVariants = cva(
         outline: "bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:shadow-[0_0_0_1px_var(--sidebar-accent)]",
       },
       size: {
-        default: "h-12",
-        sm: "h-7 text-[0.625rem]",
+        default: "h-10",
+        sm: "h-7 text-xs",
         lg: "h-12 group-data-[collapsible=icon]:!p-0",
       },
     },
