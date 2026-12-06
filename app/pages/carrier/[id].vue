@@ -100,6 +100,8 @@
       <HudPanel v-else :title="$ts('carrier.form.telemetry')" :icon="LucideGauge">
         <p class="text-sm text-muted-foreground">{{ $t("telemetry-restricted") }}</p>
       </HudPanel>
+
+      <GalleryCarrierStrip :carrier-id="carrier.id" class="@4xl/main:col-span-2" />
     </div>
   </PageContent>
 </template>

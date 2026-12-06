@@ -14,5 +14,11 @@
   "to-registry": "To the fleet registry",
   "load-failed": "The carrier could not be loaded",
   "retry": "Retry",
-  "saved": "{name} was updated."
+  "saved": "{name} was updated.",
+  "screenshots": {
+    "title": "Screenshots",
+    "all": "All in the gallery",
+    "by": "Screenshot by CMDR {name}",
+    "hidden": "Hidden"
+  }
 }

@@ -14,5 +14,11 @@
   "to-registry": "Zum Flottenregister",
   "load-failed": "Der Carrier konnte nicht geladen werden",
   "retry": "Erneut versuchen",
-  "saved": "{name} wurde aktualisiert."
+  "saved": "{name} wurde aktualisiert.",
+  "screenshots": {
+    "title": "Screenshots",
+    "all": "Alle in der Galerie",
+    "by": "Screenshot von CMDR {name}",
+    "hidden": "Versteckt"
+  }
 }
