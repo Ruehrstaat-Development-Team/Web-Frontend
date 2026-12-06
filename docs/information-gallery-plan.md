@@ -14,9 +14,9 @@ Keep this section current: one line per work package, so work can resume on anot
 - WP 7 Frontend reader: done (d829e69; rich text is rendered from the TipTap JSON without an editor, so it also renders on the server)
 - WP 8 Frontend editor: done (e8c99e4; drag and drop, ⋯ menu, autosave, 409 handling, image upload, settings and admin delete tested in Chromium on the local stack). The API answers 409 without the current block, so "Load theirs" and "Keep mine" reload the document first.
 - WP 9 API gallery: done (API 7466b2d; plus 5ffc197, which fixes new users being counted as squadron members)
-- WP 10 Frontend gallery: open
-- WP 11 Journal sync (optional): open
-- WP 12 Wrap-up: open
+- WP 10 Frontend gallery: done (3fb24cd, eaaecb4, 840ab0e). Album and carrier are picked once per upload batch, not per file. The home tile shows "48+" because the API has no total image count.
+- WP 11 Journal sync (optional): open. It needs a real `SquadronStartup` journal line to map the in-game rank numbers.
+- WP 12 Wrap-up: in progress. The design refresh (`feature/design-refresh`, Ruehrstaat Yellow) is merged (01c0603, f99833f); a copy pass without em dashes runs on `feature/copy-pass`. Note for local work: `nuxt typecheck` and `nuxt build` rewrite `.nuxt/` and break a running `nuxt dev`, so run them in a copy of the tree or restart the dev server afterwards.
 
 ## Context
 
