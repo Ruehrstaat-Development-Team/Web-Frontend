@@ -1,9 +1,56 @@
 {
-    "hero": {
-        "title": "Willkommen beim",
-        "title-highlight": "Ruehrstaat Squadron",
-        "description": "Trete jetzt bei. Unsere außergewöhnlich große Fleet-Carrier-Armada bietet dir die perfekte Infrastruktur für Community Goals, lukratives Trading und als mobile Basis für deinen Combat-Support.",
-        "carriers": "Träger",
-        "members": "Mitglieder"
+  "meta-description": "Willkommen beim Ruehrstaat Squadron, einer Community von Elite-Dangerous-Spielern.",
+  "hero": {
+    "label": "Elite-Dangerous-Squadron",
+    "title": "Willkommen beim",
+    "title-highlight": "Ruehrstaat Squadron",
+    "description": "Trete jetzt bei. Unsere außergewöhnlich große Fleet-Carrier-Armada bietet dir die perfekte Infrastruktur für Community Goals, lukratives Trading und als mobile Basis für deinen Combat-Support.",
+    "cta-fleet": "Zur Flotte",
+    "cta-commanders": "Zu den Commandern",
+    "status": "Squadron-Status",
+    "carriers": "Carrier",
+    "commanders": "Commander"
+  },
+  "onboard": {
+    "label": "Squadron-Netz",
+    "title": "An Bord",
+    "description": "Was diese Seite dem Squadron bietet, auf einen Blick.",
+    "carrier-title": "Carrier-Hub",
+    "carrier-description": "Die Fleet Carrier des Squadrons mit Standort, Andockrechten und Services. Besitzer halten ihre Carrier hier aktuell.",
+    "commanders-title": "Commander",
+    "commanders-description": "Die Staffelliste des Squadrons, nach Rang geordnet.",
+    "information-title": "Informationsdatenbank",
+    "information-description": "Anleitungen und Squadron-Wissen.",
+    "gallery-title": "Galerie",
+    "gallery-description": "Screenshots von den Flügen des Squadrons.",
+    "pending": "In Vorbereitung",
+    "open": "Öffnen"
+  },
+  "chain": {
+    "label": "Ruehrstaat",
+    "title": "Rangordnung",
+    "description": "Fünf Ränge, vom Rührer bis zum Brei. Die Zahlen zeigen, wie viele Commander den Rang gerade tragen.",
+    "roster": "Ganze Staffelliste"
+  },
+  "elite": {
+    "label": "Über das Spiel",
+    "title": "Elite Dangerous",
+    "game": "Elite Dangerous ist eine Weltraumsimulation von Frontier Developments. Sie spielt in einer Milchstraße im Maßstab 1:1 mit rund 400 Milliarden Sternsystemen. Commander handeln, erkunden, kämpfen und betreiben Bergbau, allein oder gemeinsam in Squadrons.",
+    "carriers": "Fleet Carrier sind Mega-Schiffe im Besitz von Spielern: mobile Stationen, die ihre Besitzer durch die Galaxie bewegen. Jeder Besitzer entscheidet, welche Services sein Carrier anbietet und wer andocken darf.",
+    "panel": "Fleet Carrier",
+    "jump-range": "Max. Sprungweite",
+    "unit-ly": "Lj",
+    "capacity": "Gesamtkapazität",
+    "services": "Mögliche Services",
+    "service": {
+      "refuel": "Betankung",
+      "repair": "Reparatur",
+      "rearm": "Munition",
+      "market": "Rohstoffmarkt",
+      "outfitting": "Ausrüstung",
+      "shipyard": "Werft",
+      "cartographics": "Universal Cartographics",
+      "black-market": "Schwarzmarkt"
     }
+  }
 }

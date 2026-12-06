@@ -1,9 +1,56 @@
 {
-    "hero": {
-        "title": "Welcome to",
-        "title-highlight": "Ruehrstaat Squadron",
-        "description": "Join us now. Our exceptionally large Fleet-Carrier fleet provides the perfect infrastructure for community goals, lucrative trading, and as a mobile base for your combat support.",
-        "carriers": "Carriers",
-        "members": "Members"
+  "meta-description": "Welcome to the Ruehrstaat Squadron, a community of Elite Dangerous players.",
+  "hero": {
+    "label": "Elite Dangerous squadron",
+    "title": "Welcome to",
+    "title-highlight": "Ruehrstaat Squadron",
+    "description": "Join us now. Our exceptionally large Fleet-Carrier fleet provides the perfect infrastructure for community goals, lucrative trading, and as a mobile base for your combat support.",
+    "cta-fleet": "Explore the fleet",
+    "cta-commanders": "Meet the commanders",
+    "status": "Squadron status",
+    "carriers": "Carriers",
+    "commanders": "Commanders"
+  },
+  "onboard": {
+    "label": "Squadron network",
+    "title": "What's on board",
+    "description": "What this site offers the squadron, at a glance.",
+    "carrier-title": "Carrier hub",
+    "carrier-description": "The squadron's fleet carriers with location, docking access and services. Owners keep their carriers up to date here.",
+    "commanders-title": "Commanders",
+    "commanders-description": "The squadron roster, grouped by rank.",
+    "information-title": "Information database",
+    "information-description": "Guides and squadron know-how.",
+    "gallery-title": "Gallery",
+    "gallery-description": "Screenshots from the squadron's flights.",
+    "pending": "In preparation",
+    "open": "Open"
+  },
+  "chain": {
+    "label": "Ruehrstaat",
+    "title": "Chain of command",
+    "description": "Five ranks, from Rührer down to Brei. The numbers show how many commanders hold each rank right now.",
+    "roster": "Full roster"
+  },
+  "elite": {
+    "label": "About the game",
+    "title": "Elite Dangerous",
+    "game": "Elite Dangerous is a space simulation by Frontier Developments, set in a 1:1 scale Milky Way with around 400 billion star systems. Commanders trade, explore, fight and mine, alone or together in squadrons.",
+    "carriers": "Fleet carriers are player-owned mega-ships: mobile stations that their owners move across the galaxy. Each owner decides which services the carrier offers and who may dock.",
+    "panel": "Fleet carrier",
+    "jump-range": "Max. jump range",
+    "unit-ly": "ly",
+    "capacity": "Total capacity",
+    "services": "Possible services",
+    "service": {
+      "refuel": "Refuelling",
+      "repair": "Repairs",
+      "rearm": "Rearming",
+      "market": "Commodity market",
+      "outfitting": "Outfitting",
+      "shipyard": "Shipyard",
+      "cartographics": "Universal Cartographics",
+      "black-market": "Black market"
     }
+  }
 }

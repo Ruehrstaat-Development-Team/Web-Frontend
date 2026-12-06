@@ -1,45 +1,51 @@
 <template>
-  <div class="w-full h-[55vh] overflow-hidden relative">
-    <ThemeImage dark_src="/BackgroundDark.webp" light_src="/BackgroundLight.webp"
-      class="w-full max-h-[55vh]" :class="{'saturate-20': $colorMode.value == 'dark'}" />
-    <div
-      class="absolute top-0 left-0 w-full h-[55vh] flex flex-col items-start justify-center bg-linear-to-r to-transparent" :class="{'from-black/80': $colorMode.value == 'dark', 'from-white/50': $colorMode.value == 'light'}">
-      <h1 class="text-6xl font-light pl-6 font-bitcount" :class="{'text-black' : $colorMode.value == 'light', 'text-white': $colorMode.value == 'dark'}">{{ $t('hero.title') }}</h1>
-      <h1 class="text-8xl font-light pl-6 text-primary font-bitcount">{{ $t('hero.title-highlight') }}</h1>
-      <p class="text-lg pl-6 text-muted-foreground max-w-2xl">
-        {{ $t('hero.description') }}
-      </p>
+  <section class="relative isolate overflow-hidden">
+    <!-- Masked instead of painted out, so the page grid shows through below the hero. -->
+    <div class="absolute inset-0 -z-10 mask-b-from-60% mask-b-to-100%" aria-hidden="true">
+      <ThemeImage dark_src="/BackgroundDark.webp" light_src="/BackgroundLight.webp" class="size-full opacity-60 dark:opacity-55 dark:saturate-50" />
+      <div class="absolute inset-0 bg-linear-to-r from-background via-background/75 to-background/10" />
     </div>
-    <div class="absolute bottom-2 right-2 bg-card grid grid-cols-2 border border-border">
-      <div class="p-4">
-        <h4 class="font-bitcount font-light">{{ $t('hero.carriers') }}</h4>
-        <p class="font-bitcount font-light text-3xl text-primary">5</p>
+
+    <div class="hero-width mx-auto flex min-h-[min(44rem,80vh)] flex-col justify-center gap-12 py-20 @6xl/main:flex-row @6xl/main:items-end @6xl/main:justify-between">
+      <div class="min-w-0 max-w-4xl">
+        <HudSectionLabel code="ED" class="mb-6">{{ $t("hero.label") }}</HudSectionLabel>
+        <h1 class="font-headline text-4xl font-bold uppercase leading-[0.9] tracking-tight @md/main:text-5xl @2xl/main:text-7xl @7xl/main:text-8xl">
+          <span class="block text-foreground">{{ $t("hero.title") }}</span>
+          <span class="block text-highlight">{{ $t("hero.title-highlight") }}</span>
+        </h1>
+        <p class="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">{{ $t("hero.description") }}</p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <i18n-link :to="{ name: 'carrier' }" :class="buttonVariants({ variant: 'primary', size: 'lg' })">
+            {{ $t("hero.cta-fleet") }}
+            <LucideArrowRight aria-hidden="true" />
+          </i18n-link>
+          <i18n-link :to="{ name: 'commanders' }" :class="buttonVariants({ variant: 'secondary', size: 'lg' })">
+            {{ $t("hero.cta-commanders") }}
+          </i18n-link>
+        </div>
       </div>
-      <div class="p-4">
-        <h4 class="font-bitcount font-light">{{ $t('hero.members') }}</h4>
-        <p class="font-bitcount font-light text-3xl text-primary">32</p>
+
+      <div class="w-full max-w-sm shrink-0 border border-border/60 p-6 hud-glass hud-chamfer">
+        <HudSectionLabel code="LIVE">{{ $t("hero.status") }}</HudSectionLabel>
+        <div class="mt-5 grid grid-cols-2 gap-6">
+          <HudStat :label="$ts('hero.carriers')" :value="carriers === null ? null : $tn(carriers)" size="lg" tone="highlight" />
+          <HudStat :label="$ts('hero.commanders')" :value="commanders === null ? null : $tn(commanders)" size="lg" tone="highlight" />
+        </div>
       </div>
     </div>
-    <div class="absolute bottom-2 left-2 grid grid-cols-2 gap-1">
-      <div class="text-highlight font-light pl-6 flex flex-row items-center gap-1 text-xs">
-        <DefaultConnectionIndicator /> Desktop-App: 
-      </div> <!-- Desktop-App Status if Desktop-App is connected -->
-      <div class="text-highlight font-light">
-        <span class="text-xs">Connected</span>
-      </div>
-      <div class="text-highlight font-light pl-6 flex flex-row items-center gap-1 text-xs">
-        <DefaultConnectionIndicator /> Live-Data:
-      </div> <!-- Websocket-Status -->
-      <div class="text-highlight font-light">
-        <span class="text-xs">Connected</span>
-      </div>
-    </div>
-  </div>
+  </section>
 </template>
 
 <script lang="ts" setup>
-const { $t } = useI18n();
+import { buttonVariants } from "@/components/ui/button";
 
+// Home hero. The counts come from the public endpoints; null shows "—" while loading or on errors.
+defineProps<{ carriers: number | null; commanders: number | null }>();
 </script>
 
-<style lang="scss" scoped></style>
+<style scoped>
+.hero-width {
+  width: 100em;
+  max-width: calc(90% - calc(var(--spacing) * 7));
+}
+</style>
