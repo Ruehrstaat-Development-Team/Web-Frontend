@@ -1,6 +1,6 @@
 {
-  "title": "Discord login",
+  "title": "Discord sign-in",
   "processing": "Signing you in…",
   "success": "Signed in with Discord.",
-  "failed": "Discord login failed. Please try again."
+  "failed": "Discord sign-in didn't work. Please try again."
 }

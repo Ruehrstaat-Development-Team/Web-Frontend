@@ -1,13 +1,13 @@
 {
-  "label": "E-Mail-Adresse",
+  "label": "E-Mail ändern",
   "title": "Neue E-Mail bestätigen",
-  "pending": "Deine neue E-Mail-Adresse wird bestätigt…",
+  "pending": "Deine neue E-Mail-Adresse wird gespeichert…",
   "success-title": "E-Mail-Adresse geändert",
-  "success-description": "Verwende ab jetzt deine neue Adresse zum Anmelden.",
+  "success-description": "Ab sofort meldest du dich mit deiner neuen Adresse an.",
   "to-settings": "Zurück zu den Einstellungen",
   "to-login": "Zur Anmeldung",
   "invalid-title": "Bestätigung fehlgeschlagen",
-  "invalid-hint": "Fordere die Änderung in deinen Kontoeinstellungen erneut an.",
-  "missing-secret": "Dieser Link ist unvollständig. Öffne ihn direkt aus der E-Mail.",
+  "invalid-hint": "Starte die E-Mail-Änderung einfach nochmal in deinen Einstellungen.",
+  "missing-secret": "Dieser Link ist unvollständig. Öffne ihn am besten direkt aus der E-Mail.",
   "expired": "Dieser Bestätigungslink ist ungültig oder abgelaufen."
 }

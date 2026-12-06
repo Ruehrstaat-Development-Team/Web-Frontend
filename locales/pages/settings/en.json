@@ -1,17 +1,17 @@
 {
   "title": "Settings",
-  "label": "System configuration",
-  "description": "Manage your profile, sign-in methods and preferences.",
+  "label": "Account",
+  "description": "Update your commander name, sign-in options, language and theme.",
   "groups": {
     "account": "Account",
     "security": "Security",
-    "interface": "Interface"
+    "interface": "Appearance & language"
   },
   "otp": "Two-factor code",
-  "wrong-password": "The password is incorrect.",
+  "wrong-password": "That password isn't right.",
   "profile": {
     "title": "Profile",
-    "description": "How you appear to the squadron.",
+    "description": "This is how you show up on the roster and next to your carriers.",
     "cmdr-name": "CMDR name",
     "nickname": "Nickname",
     "saved": "Profile saved."
@@ -21,85 +21,85 @@
     "current": "Current address",
     "new": "New address",
     "password": "Current password",
-    "submit": "Change email",
-    "sent-title": "Confirm the new address",
-    "sent-description": "We sent a confirmation link to {email}. Your address changes once you open it."
+    "submit": "Update email",
+    "sent-title": "Check your new inbox",
+    "sent-description": "We sent a confirmation link to {email}. Your email updates once you open it."
   },
   "password": {
     "title": "Password",
-    "description": "Changing your password signs you out on all devices, including this one.",
+    "description": "Changing your password signs you out on every device, including this browser.",
     "current": "Current password",
     "new": "New password",
     "repeat": "Repeat new password",
     "submit": "Change password",
-    "changed": "Password changed. Sign in with your new password."
+    "changed": "Password changed. Sign in again with your new password."
   },
   "totp": {
     "title": "Two-factor authentication",
     "status-on": "Active",
-    "status-pending": "Setup pending",
+    "status-pending": "Pending",
     "status-off": "Off",
-    "off-description": "Protect your account with a code from an authenticator app in addition to your password.",
+    "off-description": "Add a 6-digit code from an authenticator app on top of your password.",
     "setup": "Set up",
-    "pending-description": "Setup was started but not confirmed yet. Continue to scan the code and confirm it.",
+    "pending-description": "You started setting this up earlier but didn't confirm it yet. Continue to scan the code and finish.",
     "resume": "Continue setup",
-    "setup-description": "Scan the QR code with your authenticator app, or enter the key manually. Then confirm with the code it shows.",
+    "setup-description": "Scan the QR code with your authenticator app, or type in the setup key manually, then enter the code it shows.",
     "qr-alt": "QR code for your authenticator app",
     "manual": "Setup key",
-    "verify-label": "Code from the app",
+    "verify-label": "Code from your app",
     "verify": "Confirm",
-    "enabled": "Two-factor authentication is on.",
+    "enabled": "Two-factor authentication is now on.",
     "codes-title": "Save your backup codes",
-    "codes-description": "Each code signs you in once if you lose access to your app. They are shown only now.",
+    "codes-description": "Each code lets you sign in once if you lose your authenticator. They won't be shown again.",
     "copy": "Copy",
     "copied": "Backup codes copied.",
     "download": "Download",
-    "codes-saved": "I have saved them",
+    "codes-saved": "I've saved them",
     "on-description": "Signing in asks for a code from your authenticator app or a backup code.",
     "disable": "Disable",
     "disable-label": "Code or backup code to confirm",
-    "disabled": "Two-factor authentication is off."
+    "disabled": "Two-factor authentication is now off."
   },
   "passkeys": {
     "title": "Passkeys",
-    "description": "Sign in with your fingerprint, face or device PIN instead of a password.",
-    "unsupported": "This browser does not support passkeys.",
-    "none": "No passkeys yet.",
-    "name": "Name for a new passkey",
-    "name-placeholder": "e.g. Laptop",
+    "description": "Sign in with your fingerprint, face or device PIN instead of typing a password.",
+    "unsupported": "This browser doesn't support passkeys.",
+    "none": "No passkeys added yet.",
+    "name": "Name for the new passkey",
+    "name-placeholder": "e.g. Gaming PC",
     "add": "Add",
     "added": "Passkey \"{name}\" added.",
     "remove": "Remove passkey {name}",
     "remove-confirm": "Remove",
     "removed": "Passkey \"{name}\" removed.",
-    "load-failed": "Your passkeys could not be loaded."
+    "load-failed": "Couldn't load your passkeys."
   },
   "discord": {
     "status-on": "Linked",
     "status-off": "Not linked",
     "account": "Discord account",
     "on-description": "You can sign in with this Discord account.",
-    "off-description": "Link your Discord account to sign in with Discord.",
+    "off-description": "Link your Discord account for one-click sign-in.",
     "link": "Link Discord",
     "linked": "Discord account linked.",
-    "link-failed": "Linking Discord failed. Please try again.",
+    "link-failed": "Couldn't link Discord. Please try again.",
     "unlink": "Unlink",
     "unlink-confirm": "Unlink Discord",
     "unlinked": "Discord account unlinked."
   },
   "sessions": {
-    "title": "Sessions",
-    "description": "Signed in somewhere you don't recognise? Sign out on every device at once.",
+    "title": "Devices & sessions",
+    "description": "Signed in somewhere you don't recognise? Sign out of every device at once.",
     "link-device": "Approve desktop app",
     "logout-all": "Sign out everywhere",
     "logout-all-confirm": "Sign out all devices",
     "logged-out-all": "Signed out on all devices.",
-    "desktop-description": "Signing in to the desktop app? Approve it here with the code it shows."
+    "desktop-description": "Signing in to the Ruehrstaat desktop app? Approve it here with the 6-digit code."
   },
   "preferences": {
     "title": "Preferences",
     "language": "Language",
-    "language-hint": "Also used for emails we send you.",
-    "appearance": "Appearance"
+    "language-hint": "Also used for account emails we send you.",
+    "appearance": "Theme"
   }
 }

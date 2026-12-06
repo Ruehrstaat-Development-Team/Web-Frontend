@@ -2,5 +2,5 @@
   "title": "Discord-Anmeldung",
   "processing": "Anmeldung läuft…",
   "success": "Mit Discord angemeldet.",
-  "failed": "Die Discord-Anmeldung ist fehlgeschlagen. Bitte versuche es erneut."
+  "failed": "Die Anmeldung mit Discord hat nicht geklappt. Versuch es einfach nochmal."
 }

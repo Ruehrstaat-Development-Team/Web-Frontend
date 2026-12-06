@@ -2,23 +2,23 @@
   "layout-default": {
     "menu": {
       "home": "Startseite",
-      "carrier": "Flottenträger",
-      "information": "Informationsdatenbank",
-      "commanders": "Kommandanten",
+      "carrier": "Fleet Carrier",
+      "information": "Guides & Infos",
+      "commanders": "Commander",
       "gallery": "Galerie",
       "admin": "Admin",
       "login": "Anmelden",
       "logout": "Abmelden",
       "settings": "Einstellungen",
       "connector": "ED-Connector",
-      "toggle-theme": "Thema wechseln",
-      "toggle-language": "Sprache wechseln",
+      "toggle-theme": "Design",
+      "toggle-language": "Sprache",
       "dark": "Dunkel",
       "light": "Hell",
       "system": "System",
       "profile": "Profil",
       "guest": "Gast",
-      "not-signed-in": "Nicht angemeldet"
+      "not-signed-in": "Abgemeldet"
     },
     "toasts": {
       "logged-out": "Abgemeldet."
@@ -26,9 +26,9 @@
   },
   "layout-centered": {
     "menu": {
-      "home": "Zurück zur Startseite"
+      "home": "Zur Startseite"
     },
-    "terminal": "Gesicherter Zugang"
+    "terminal": "Squadron-Konto"
   },
   "common": {
     "edit": "Bearbeiten",
@@ -41,27 +41,27 @@
     "back": "Zurück"
   },
   "validation": {
-    "required": "Dieses Feld ist erforderlich.",
-    "minLength": "Mindestlänge ist {0} Zeichen.",
-    "maxLength": "Maximallänge ist {0} Zeichen.",
-    "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-    "number": "Bitte geben Sie eine gültige Nummer ein.",
-    "url": "Bitte geben Sie eine gültige URL ein.",
-    "password-policy": "Das Passwort erfüllt die Anforderungen unten nicht.",
+    "required": "Bitte füll dieses Feld aus.",
+    "minLength": "Mindestens {0} Zeichen.",
+    "maxLength": "Höchstens {0} Zeichen.",
+    "email": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "number": "Bitte gib eine gültige Zahl ein.",
+    "url": "Bitte gib eine gültige URL ein.",
+    "password-policy": "Das Passwort erfüllt noch nicht alle Anforderungen unten.",
     "password-mismatch": "Die Passwörter stimmen nicht überein.",
-    "min": "Muss mindestens {min} sein",
-    "max": "Darf höchstens {max} sein",
+    "min": "Mindestens {min}",
+    "max": "Höchstens {max}",
     "digits": "Nur Ziffern"
   },
   "toasts": {
     "info": {
-      "restricted-site": "Diese Seite ist nur für Administratoren zugänglich."
+      "restricted-site": "Dieser Bereich ist nur für Admins zugänglich."
     }
   },
   "placeholder": {
-    "status": "In Entwicklung",
-    "title": "Demnächst verfügbar",
-    "description": "Dieser Bereich befindet sich noch im Aufbau. Schau bald wieder vorbei."
+    "status": "In Arbeit",
+    "title": "Noch in der Werft",
+    "description": "An diesem Bereich schrauben wir noch. Schau bald wieder rein."
   },
   "ranks": {
     "ruehrer": "Rührer",
@@ -171,16 +171,16 @@
     "M9001": "Du hast in der letzten Stunde viele Bilder hochgeladen. Bitte versuch es später noch einmal."
   },
   "reauth": {
-    "label": "Sicherheitsprüfung",
-    "title": "Bestätige, dass du es bist",
-    "description": "Diese Aktion erfordert eine kürzliche Anmeldung. Bestätige deine Identität, um fortzufahren.",
+    "label": "Kurz bestätigen",
+    "title": "Bist du es wirklich?",
+    "description": "Für diese Aktion brauchst du eine frische Anmeldung. Bestätige kurz dein Konto.",
     "password": "Passwort",
     "otp": "Zwei-Faktor-Code",
     "confirm": "Bestätigen",
     "or": "oder",
-    "passkey": "Passkey verwenden",
+    "passkey": "Mit Passkey bestätigen",
     "discord": "Weiter mit Discord",
-    "discord-hint": "Discord führt dich von dieser Seite weg. Wiederhole die Aktion danach."
+    "discord-hint": "Discord leitet dich kurz von dieser Seite weg – starte die Aktion danach einfach nochmal."
   },
   "password-policy": {
     "title": "Passwort-Anforderungen",
@@ -225,18 +225,18 @@
       "reserve": "Reserve (cr)"
     },
     "form": {
-      "identity": "Kennung",
-      "operations": "Betrieb",
-      "telemetry": "Telemetrie",
-      "telemetry-hint": "Wird normalerweise vom Spiel-Connector gemeldet. Nur ändern, um falsche Werte zu korrigieren.",
+      "identity": "Allgemein",
+      "operations": "Standort & Andocken",
+      "telemetry": "Treibstoff, Fracht & Credits",
+      "telemetry-hint": "Wird normalerweise automatisch über den ED-Connector aktualisiert. Nur ändern, wenn ein Wert nicht stimmt.",
       "choose": "Auswählen…",
       "no-owner": "Kein Besitzer",
-      "allow-notorious-hint": "Erlaubt Commandern mit berüchtigtem Status das Andocken.",
+      "allow-notorious-hint": "Erlaubt Commandern mit Berüchtigt-Status das Andocken.",
       "services-standard": "Standard",
       "services-odyssey": "Nur Odyssey",
       "services-loading": "Dienste werden geladen…",
-      "cargo-exceeds": "Darf den Frachtraum nicht überschreiten",
-      "create": "Carrier registrieren"
+      "cargo-exceeds": "Darf nicht größer als der Frachtraum sein",
+      "create": "Carrier eintragen"
     }
   },
   "commander": {

@@ -1,9 +1,9 @@
 {
   "title": "Commander",
-  "label": "Staffelliste",
-  "description": "Die Commander der Ruehrstaat Squadron, nach Rang.",
+  "label": "Mitglieder",
+  "description": "Alle Pilotinnen und Piloten im Ruehrstaat Squadron, nach Rang sortiert.",
   "stat-commanders": "Commander",
-  "load-failed": "Die Staffelliste konnte nicht geladen werden",
-  "retry": "Erneut versuchen",
-  "empty": "Noch keine Commander auf der Liste."
+  "load-failed": "Mitgliederliste konnte nicht geladen werden",
+  "retry": "Nochmal versuchen",
+  "empty": "Noch keine Commander eingetragen."
 }

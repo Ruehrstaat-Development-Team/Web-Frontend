@@ -1,5 +1,5 @@
 {
-  "title": "Register carrier",
-  "label": "Fleet registry",
-  "created": "{name} was added to the registry."
+  "title": "Add a carrier",
+  "label": "Squadron fleet",
+  "created": "{name} is now in the fleet list."
 }

@@ -1,6 +1,6 @@
 {
   "title": "Anmelden",
-  "description": "Melde dich bei der Ruehrstaat Squadron an oder erstelle ein Konto.",
+  "description": "Melde dich beim Ruehrstaat Squadron an oder leg ein neues Konto an.",
   "menu": {
     "login": "Anmelden",
     "register": "Registrieren"
@@ -12,19 +12,19 @@
     "login": "Anmelden",
     "or": "oder",
     "passkey": "Passkey",
-    "passkey-failed": "Die Anmeldung mit dem Passkey ist fehlgeschlagen.",
+    "passkey-failed": "Die Anmeldung mit dem Passkey hat nicht geklappt.",
     "discord": "Discord",
     "welcome": "Willkommen zurück, CMDR {name}.",
-    "otp-label": "Zwei-Faktor-Authentifizierung",
+    "otp-label": "Zwei-Faktor-Prüfung",
     "otp-description": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
     "otp": "Code",
-    "otp-backup-hint": "Kein Zugriff auf die App? Verwende stattdessen einen deiner Backup-Codes.",
-    "otp-expired": "Die Anmeldung hat zu lange gedauert. Bitte gib dein Passwort erneut ein.",
+    "otp-backup-hint": "Kein Zugriff auf die App? Nimm einfach einen deiner Backup-Codes.",
+    "otp-expired": "Das hat zu lange gedauert – gib dein Passwort bitte nochmal ein.",
     "verify": "Bestätigen",
     "back": "Zurück",
-    "inactive-title": "Konto nicht aktiviert",
-    "inactive-description": "Öffne den Link in der Aktivierungs-E-Mail, die wir dir geschickt haben. Er ist 72 Stunden gültig.",
-    "inactive-resend": "Neue Aktivierungs-E-Mail senden",
+    "inactive-title": "Konto noch nicht aktiviert",
+    "inactive-description": "Öffne den Link aus unserer Aktivierungs-E-Mail. Er bleibt 72 Stunden gültig.",
+    "inactive-resend": "Aktivierungs-E-Mail nochmal senden",
     "inactive-resent": "Eine neue Aktivierungs-E-Mail ist unterwegs."
   },
   "form-register": {
@@ -33,12 +33,12 @@
     "email": "E-Mail",
     "password": "Passwort",
     "password-repeat": "Passwort wiederholen",
-    "register": "Konto erstellen",
-    "success-title": "Prüfe dein Postfach",
+    "register": "Konto anlegen",
+    "success-title": "Schau in dein Postfach",
     "success-description": "Wir haben einen Aktivierungslink an {email} geschickt.",
-    "success-hint": "Öffne ihn innerhalb von 72 Stunden, um dein Konto zu aktivieren, und melde dich dann an.",
+    "success-hint": "Öffne ihn innerhalb von 72 Stunden, dann kannst du dich anmelden.",
     "to-login": "Zur Anmeldung",
     "closed-title": "Registrierung geschlossen",
-    "closed-description": "Neue Konten können derzeit nicht erstellt werden. Wende dich für einen Zugang an einen Squadron-Admin."
+    "closed-description": "Neue Konten sind gerade nicht freigeschaltet. Schreib einfach einem Staffel-Admin auf Discord."
   }
 }

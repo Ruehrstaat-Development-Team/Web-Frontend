@@ -1,12 +1,12 @@
 {
-  "title": "Carrier",
-  "label": "Flottenregister",
-  "description": "Die Fleet Carrier der Ruehrstaat Squadron, nach Rolle.",
+  "title": "Fleet Carrier",
+  "label": "Staffelflotte",
+  "description": "Alle Carrier der Staffel nach Aufgabe sortiert – mit aktuellem System, Andockrechten und Diensten.",
   "stat-carriers": "Carrier",
-  "stat-services": "Dienste",
-  "create": "Carrier registrieren",
+  "stat-services": "Aktive Dienste",
+  "create": "Carrier eintragen",
   "section-own": "Deine Carrier",
-  "load-failed": "Carrier konnten nicht geladen werden",
-  "retry": "Erneut versuchen",
-  "empty": "Noch keine Carrier registriert."
+  "load-failed": "Flotte konnte nicht geladen werden",
+  "retry": "Nochmal versuchen",
+  "empty": "Noch keine Carrier eingetragen."
 }

@@ -1,12 +1,12 @@
 {
-  "title": "Carriers",
-  "label": "Fleet registry",
-  "description": "Fleet carriers of the Ruehrstaat Squadron, by role.",
+  "title": "Fleet Carriers",
+  "label": "Squadron fleet",
+  "description": "Every carrier in the squadron, grouped by role, with live locations and docking rules.",
   "stat-carriers": "Carriers",
-  "stat-services": "Services",
-  "create": "Register carrier",
+  "stat-services": "Active services",
+  "create": "Add carrier",
   "section-own": "Your carriers",
-  "load-failed": "Carriers could not be loaded",
-  "retry": "Retry",
-  "empty": "No carriers registered yet."
+  "load-failed": "Couldn't load the fleet",
+  "retry": "Try again",
+  "empty": "No carriers listed yet."
 }

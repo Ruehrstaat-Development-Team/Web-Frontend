@@ -1,9 +1,9 @@
 {
   "title": "Commanders",
-  "label": "Squadron roster",
-  "description": "The commanders of the Ruehrstaat Squadron, by rank.",
+  "label": "Roster",
+  "description": "Everyone flying with Ruehrstaat Squadron, sorted by rank.",
   "stat-commanders": "Commanders",
-  "load-failed": "The roster could not be loaded",
-  "retry": "Retry",
-  "empty": "No commanders on the roster yet."
+  "load-failed": "Couldn't load the commander list",
+  "retry": "Try again",
+  "empty": "No commanders listed yet."
 }

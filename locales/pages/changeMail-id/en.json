@@ -1,13 +1,13 @@
 {
-  "label": "Email address",
+  "label": "Email change",
   "title": "Confirm new email",
-  "pending": "Confirming your new email address…",
-  "success-title": "Email address changed",
+  "pending": "Updating your email address…",
+  "success-title": "Email updated",
   "success-description": "Use your new address to sign in from now on.",
   "to-settings": "Back to settings",
   "to-login": "Go to sign in",
   "invalid-title": "Confirmation failed",
-  "invalid-hint": "Request the change again in your account settings.",
-  "missing-secret": "This link is incomplete. Open it directly from the email.",
+  "invalid-hint": "Start the email change again from your account settings.",
+  "missing-secret": "This link looks incomplete. Try opening it straight from the email.",
   "expired": "This confirmation link is invalid or has expired."
 }
