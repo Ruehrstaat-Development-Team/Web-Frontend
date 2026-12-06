@@ -1,1 +1,9 @@
-{}
+{
+  "title": "Commander",
+  "label": "Staffelliste",
+  "description": "Die Commander der Ruehrstaat Squadron, nach Rang.",
+  "stat-commanders": "Commander",
+  "load-failed": "Die Staffelliste konnte nicht geladen werden",
+  "retry": "Erneut versuchen",
+  "empty": "Noch keine Commander auf der Liste."
+}

@@ -198,5 +198,8 @@
       "cargo-exceeds": "Darf den Frachtraum nicht überschreiten",
       "create": "Carrier registrieren"
     }
+  },
+  "commander": {
+    "you": "Du"
   }
 }

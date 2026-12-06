@@ -2,10 +2,12 @@
 
 ## Status (2026-12-06)
 
-- **Done:** Phases 0–4 (one or two commits each on `feature/frontend-rework`).
+- **Done:** Phases 0–5 (one or two commits each on `feature/frontend-rework`).
   - Phase 4: `/carrier`, `/carrier/new` and `/carrier/[id]` run on `app/components/Carrier/*` and `useMoria`. The old `Page/Carrier*` components are gone.
   - `/carrier/[id]` loads the public carrier first. It asks for the full one only for admins, or when the public owner name matches the user: `GET /carrier/:id` answers 403 to other members and 500 for ownerless carriers. After a save it reloads the carrier, because the PATCH response lacks the owner.
-- **Next:** Phase 5 (commanders), then 6, 7, 8.
+  - Phase 5: `/commanders` sorts the rank groups client-side and shows compact dossier cards (`app/components/Commander/CommanderCard.vue`) with the rank insignia instead of portraits; the signed-in commander's card is marked.
+- **Next:** Phase 6 (admin command center), then 7, 8.
+- **Noted for Phase 8:** `DefaultProgressDataSingle` formats its percentage with `toFixed` (not localized: "42.0%" in German too).
 - **Decision made after the plan:** the user/login block stays at the **bottom** of the sidebar (footer), not at the top as stitch shows and Phase 1 says.
 - `stitch/` is committed as a design reference only. Its texts and layouts aren't specs. Remove it before the rework merges into `dev`, or move it to `design/stitch/`.
 

@@ -198,5 +198,8 @@
       "cargo-exceeds": "Cannot exceed the cargo space",
       "create": "Register carrier"
     }
+  },
+  "commander": {
+    "you": "You"
   }
 }
