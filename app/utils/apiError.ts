@@ -13,6 +13,13 @@ export function isFetchError(error: unknown): error is FetchErrorLike {
   return error instanceof Error && error.name === "FetchError";
 }
 
+/** The fetch error itself, or the one `useAsyncData` wrapped into a NuxtError (kept as `cause`). */
+function toFetchError(error: unknown): FetchErrorLike | null {
+  if (isFetchError(error)) return error;
+  const cause = error instanceof Error ? error.cause : undefined;
+  return isFetchError(cause) ? cause : null;
+}
+
 /** API error codes the UI branches on: package letter + number, defined in the errors.go files of Ruehrstaat-API. */
 export const ApiErrorCode = {
   NotActivated: "A2002",
@@ -65,8 +72,9 @@ const RATE_LIMIT_CODES = new Set<string>([
 
 /** The `{ error, code, name, state? }` body of a failed API call, or null for network/other errors. */
 export function getApiError(error: unknown): RstApiError | null {
-  if (!isFetchError(error)) return null;
-  const data = error.data as Partial<RstApiError> | undefined;
+  const fetchError = toFetchError(error);
+  if (!fetchError) return null;
+  const data = fetchError.data as Partial<RstApiError> | undefined;
   if (!data || typeof data !== "object" || typeof data.code !== "string") return null;
   return { error: data.error ?? "", code: data.code, name: data.name ?? "", state: data.state };
 }
@@ -79,14 +87,15 @@ export function isApiError(error: unknown, ...codes: string[]): boolean {
 export function isRateLimited(error: unknown): boolean {
   const apiError = getApiError(error);
   if (apiError) return RATE_LIMIT_CODES.has(apiError.code);
-  return isFetchError(error) && error.statusCode === 429;
+  return toFetchError(error)?.statusCode === 429;
 }
 
 export function getHttpStatus(error: unknown): number | undefined {
-  return isFetchError(error) ? error.statusCode : undefined;
+  return toFetchError(error)?.statusCode;
 }
 
 /** True when the request never got an HTTP response (offline, DNS, CORS, API down). */
 export function isNetworkError(error: unknown): boolean {
-  return isFetchError(error) && error.response === undefined;
+  const fetchError = toFetchError(error);
+  return !!fetchError && fetchError.response === undefined;
 }
