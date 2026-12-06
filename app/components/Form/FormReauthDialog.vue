@@ -1,6 +1,7 @@
 <template>
   <Dialog :open="prompt.open.value" @update:open="(open) => !open && cancel()">
-    <DialogContent class="max-w-md">
+    <!-- Above other dialogs: the action that needs a fresh session may run from one. -->
+    <DialogContent class="z-[60] max-w-md" overlay-class="z-[60]">
       <DialogHeader>
         <HudSectionLabel code="A2014">{{ $t("reauth.label") }}</HudSectionLabel>
         <DialogTitle>{{ $t("reauth.title") }}</DialogTitle>
