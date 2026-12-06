@@ -1,23 +1,79 @@
-/** Blank carrier for create forms. */
-export function emptyCarrier(): Carrier {
+export const CARRIER_CATEGORY_ORDER: CarrierCategory[] = ["flagship", "freighter", "supportvessel", "other"];
+
+/** Fleet carrier tritium depot and cargo hold limits (tonnes). */
+export const CARRIER_FUEL_CAPACITY = 1000;
+export const CARRIER_CARGO_CAPACITY = 25000;
+
+/** Stats are only present on full carriers (owner/admin endpoints). */
+export function hasTelemetry(carrier: Carrier): carrier is Carrier & Required<Pick<Carrier, "fuelLevel" | "cargoSpace" | "cargoUsed" | "balance">> {
+  return carrier.fuelLevel !== undefined && carrier.cargoSpace !== undefined;
+}
+
+export function percentOf(value: number | undefined, total: number | undefined): number {
+  return value && total ? (value / total) * 100 : 0;
+}
+
+/** Owner check that works with limited carriers too (they only carry the owner's CMDR name). */
+export function isCarrierOwner(carrier: Carrier, user: User | null | undefined): boolean {
+  if (!user) return false;
+  if (carrier.ownerId) return carrier.ownerId === user.id;
+  return !!carrier.owner && carrier.owner === user.cmdrName;
+}
+
+/** Values of the carrier create/edit form. */
+export type CarrierFormValues = {
+  name: string;
+  callsign: string;
+  marketId: string;
+  category: CarrierCategory;
+  dockingAccess: DockingAccess;
+  currentLocation: string;
+  ownerId?: string;
+  allowNotorious?: boolean;
+  services: string[];
+  fuelLevel?: number;
+  cargoSpace?: number;
+  cargoUsed?: number;
+  balance?: number;
+  reserveBalance?: number;
+};
+
+export function carrierFormValues(carrier: Carrier): CarrierFormValues {
   return {
-    id: "",
-    marketId: "",
-    name: "",
-    callsign: "",
-    currentLocation: "",
-    dockingAccess: "all",
-    services: [],
-    category: "other",
-    owner: "",
-    ownerId: "",
-    fuelLevel: 0,
-    cargoSpace: 0,
-    cargoUsed: 0,
-    balance: 0,
-    reserveBalance: 0,
-    availableBalance: 0,
+    name: carrier.name,
+    callsign: carrier.callsign,
+    marketId: carrier.marketId,
+    category: carrier.category,
+    dockingAccess: carrier.dockingAccess,
+    currentLocation: carrier.currentLocation,
+    ownerId: carrier.ownerId,
+    services: carrier.services.map((service) => service.name),
+    fuelLevel: carrier.fuelLevel,
+    cargoSpace: carrier.cargoSpace,
+    cargoUsed: carrier.cargoUsed,
+    balance: carrier.balance,
+    reserveBalance: carrier.reserveBalance,
   };
 }
 
-export const CARRIER_CATEGORY_ORDER: CarrierCategory[] = ["flagship", "freighter", "supportvessel", "other"];
+/** PATCH body with only the changed fields; services are replaced as a whole. */
+export function carrierUpdateBody(original: Carrier, values: CarrierFormValues, canAssignOwner: boolean): UpdateCarrierBody {
+  const before = carrierFormValues(original);
+  const body: UpdateCarrierBody = {};
+  const scalar = ["name", "callsign", "marketId", "category", "dockingAccess", "currentLocation", "fuelLevel", "cargoSpace", "cargoUsed", "balance", "reserveBalance"] as const;
+  for (const key of scalar) {
+    if (values[key] !== undefined && values[key] !== before[key]) (body as Record<string, unknown>)[key] = values[key];
+  }
+  if (canAssignOwner && values.ownerId && values.ownerId !== before.ownerId) body.ownerId = values.ownerId;
+  const sameServices = values.services.length === before.services.length && values.services.every((name) => before.services.includes(name));
+  if (!sameServices) {
+    body.services = values.services;
+    body.overrideServices = true;
+  }
+  return body;
+}
+
+/** Standard services first, then Odyssey-only ones, each alphabetically. */
+export function sortServices<T extends CarrierService>(services: T[]): T[] {
+  return [...services].sort((a, b) => Number(a.odyssey) - Number(b.odyssey) || a.label.localeCompare(b.label));
+}

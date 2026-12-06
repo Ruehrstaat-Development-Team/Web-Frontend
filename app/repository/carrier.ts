@@ -6,7 +6,8 @@ export const carrierRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
     return fetch<Carrier[]>("public/carrier/", { method: "GET" });
   },
 
-  /** Grouped by category, already in display order (flagship, freighter, support vessel, other). */
+  /** Grouped by category, already in display order (flagship, freighter, support vessel, other).
+   *  Note: unlike the other public endpoints this one currently includes `ownerId`; don't rely on it. */
   getCarriersByCategory() {
     return fetch<CarrierGrouped[]>("public/carrier/bycategory", { method: "GET" });
   },
@@ -21,20 +22,21 @@ export const carrierRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
     return fetch<Carrier[]>("carrier/", { method: "GET", query: { full: "true" } });
   },
 
-  /** Full carrier; 403 when the user is neither owner nor admin. */
+  /** Full carrier; 403 when the user is neither owner nor admin (500 for ownerless carriers, API bug). */
   getCarrier(id: string) {
     return fetch<Carrier>(`carrier/${id}`, { method: "GET", query: { full: "true" } });
   },
 
   createCarrier(body: CreateCarrierBody) {
-    return fetch<Carrier>("carrier/", { method: "POST", body });
+    return fetch<Carrier>("carrier/", { method: "POST", body, query: { full: "true" } });
   },
 
-  /** Partial update (owner or admin). Resolves `{ edited: false }` when nothing changed. */
+  /** Partial update (owner or admin); resolves the updated carrier. Changing the owner is admin-only. */
   updateCarrier(id: string, body: UpdateCarrierBody) {
-    return fetch<{ edited: boolean }>(`carrier/${id}`, { method: "PATCH", body });
+    return fetch<Carrier>(`carrier/${id}`, { method: "PATCH", body, query: { full: "true" } });
   },
 
+  /** All known services (unordered). */
   getServices() {
     return fetch<CarrierService[]>("carrier/service", { method: "GET" });
   },

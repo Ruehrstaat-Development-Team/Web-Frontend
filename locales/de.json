@@ -47,7 +47,10 @@
     "number": "Bitte geben Sie eine gültige Nummer ein.",
     "url": "Bitte geben Sie eine gültige URL ein.",
     "password-policy": "Das Passwort erfüllt die Anforderungen unten nicht.",
-    "password-mismatch": "Die Passwörter stimmen nicht überein."
+    "password-mismatch": "Die Passwörter stimmen nicht überein.",
+    "min": "Muss mindestens {min} sein",
+    "max": "Darf höchstens {max} sein",
+    "digits": "Nur Ziffern"
   },
   "toasts": {
     "info": {
@@ -148,5 +151,52 @@
     "symbol": "Ein Sonderzeichen (z. B. ! ? # -)",
     "met": "erfüllt",
     "missing": "fehlt"
+  },
+  "carrier": {
+    "category": {
+      "flagship": "Flaggschiff",
+      "freighter": "Frachter",
+      "supportvessel": "Unterstützungsschiff",
+      "other": "Sonstige"
+    },
+    "dockingaccess": {
+      "all": "Alle",
+      "none": "Niemand",
+      "friends": "Freunde",
+      "squadron": "Squadron",
+      "squadronfriends": "Squadron & Freunde"
+    },
+    "fields": {
+      "name": "Name",
+      "callsign": "Rufzeichen",
+      "market-id": "Markt-ID",
+      "category": "Kategorie",
+      "owner": "Besitzer",
+      "location": "Standort",
+      "docking": "Andockzugang",
+      "services": "Dienste",
+      "allow-notorious": "Berüchtigte Piloten erlauben",
+      "fuel": "Treibstoff",
+      "fuel-t": "Tritium (t)",
+      "cargo": "Fracht",
+      "cargo-space": "Frachtraum (t)",
+      "cargo-used": "Fracht belegt (t)",
+      "balance": "Guthaben (cr)",
+      "reserve": "Reserve (cr)"
+    },
+    "form": {
+      "identity": "Kennung",
+      "operations": "Betrieb",
+      "telemetry": "Telemetrie",
+      "telemetry-hint": "Wird normalerweise vom Spiel-Connector gemeldet. Nur ändern, um falsche Werte zu korrigieren.",
+      "choose": "Auswählen…",
+      "no-owner": "Kein Besitzer",
+      "allow-notorious-hint": "Erlaubt Commandern mit berüchtigtem Status das Andocken.",
+      "services-standard": "Standard",
+      "services-odyssey": "Nur Odyssey",
+      "services-loading": "Dienste werden geladen…",
+      "cargo-exceeds": "Darf den Frachtraum nicht überschreiten",
+      "create": "Carrier registrieren"
+    }
   }
 }

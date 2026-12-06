@@ -1,32 +1,24 @@
 <template>
-  <PageHeader :page-title="$ts('title')" back-navigation-name="carrier"> </PageHeader>
-  <PageContent>
-    <PageCarrierIDCardGeneralDetails
-      :model-value="carrier"
-      :edit="edit"
-      :user-options="users ?? undefined"
-      :category-options="categoryOptions ?? undefined"
-      :docking-access-options="dockingAccessOptions ?? undefined"
-    />
+  <PageHeader :page-title="$ts('title')" :label="$ts('label')" label-code="NEW" back-navigation-name="carrier" />
+  <PageContent class="pb-16">
+    <CarrierForm mode="create" can-assign-owner :save="create" @cancel="navigateTo($localeRoute({ name: 'carrier' }))" />
   </PageContent>
 </template>
 
 <script lang="ts" setup>
-definePageMeta({
-  middleware: ["admin"],
-});
+import { toast } from "vue-sonner";
+import type { CarrierFormValues } from "~/utils/carrier";
 
-const { $api } = useNuxtApp();
-const carrierApi = carrierRepository($api);
-const userApi = userRepository($api);
+definePageMeta({ middleware: ["admin"] });
 
-const { data: services } = useAsyncData("carrier-services", () => carrierApi.getServices());
-const { data: users } = useAsyncData("carrier-users", () => userApi.getAllUsers());
-const { data: categoryOptions } = useAsyncData("carrier-categories", () => carrierApi.getCategories());
-const { data: dockingAccessOptions } = useAsyncData("carrier-docking-access", () => carrierApi.getDockingAccessOptions());
+const { $api, $localeRoute } = useNuxtApp();
+const { $ts } = useI18n();
 
-const carrier = ref<Carrier>(emptyCarrier());
-const edit = ref(true);
+useHead({ title: () => `${$ts("title")} | Ruehrstaat Squadron` });
+
+async function create(values: CarrierFormValues) {
+  const carrier = await carrierRepository($api).createCarrier({ ...values, ownerId: values.ownerId || null });
+  toast.success($ts("created", { name: carrier.name }));
+  await navigateTo($localeRoute({ name: "carrier-id", params: { id: carrier.id } }));
+}
 </script>
-
-<style lang="scss" scoped></style>

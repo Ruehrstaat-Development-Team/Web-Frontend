@@ -47,7 +47,10 @@
     "number": "Please enter a valid number.",
     "url": "Please enter a valid URL.",
     "password-policy": "The password does not meet the requirements below.",
-    "password-mismatch": "The passwords do not match."
+    "password-mismatch": "The passwords do not match.",
+    "min": "Must be at least {min}",
+    "max": "Must be at most {max}",
+    "digits": "Digits only"
   },
   "toasts": {
     "info": {
@@ -148,5 +151,52 @@
     "symbol": "A symbol (e.g. ! ? # -)",
     "met": "met",
     "missing": "missing"
+  },
+  "carrier": {
+    "category": {
+      "flagship": "Flagship",
+      "freighter": "Freighter",
+      "supportvessel": "Support Vessel",
+      "other": "Other"
+    },
+    "dockingaccess": {
+      "all": "All",
+      "none": "None",
+      "friends": "Friends",
+      "squadron": "Squadron",
+      "squadronfriends": "Squadron & Friends"
+    },
+    "fields": {
+      "name": "Name",
+      "callsign": "Callsign",
+      "market-id": "Market ID",
+      "category": "Category",
+      "owner": "Owner",
+      "location": "Location",
+      "docking": "Docking access",
+      "services": "Services",
+      "allow-notorious": "Allow notorious pilots",
+      "fuel": "Fuel",
+      "fuel-t": "Tritium (t)",
+      "cargo": "Cargo",
+      "cargo-space": "Cargo space (t)",
+      "cargo-used": "Cargo used (t)",
+      "balance": "Balance (cr)",
+      "reserve": "Reserve (cr)"
+    },
+    "form": {
+      "identity": "Identity",
+      "operations": "Operations",
+      "telemetry": "Telemetry",
+      "telemetry-hint": "Usually reported by the in-game connector. Only change these to correct wrong values.",
+      "choose": "Choose…",
+      "no-owner": "No owner",
+      "allow-notorious-hint": "Lets commanders with a notorious status dock.",
+      "services-standard": "Standard",
+      "services-odyssey": "Odyssey only",
+      "services-loading": "Loading services…",
+      "cargo-exceeds": "Cannot exceed the cargo space",
+      "create": "Register carrier"
+    }
   }
 }

@@ -1,24 +1,12 @@
 {
-  "carriers": "Flottenträger",
-  "carrier": {
-    "category": {
-      "flagship": "Flaggschiff",
-      "supportvessel": "Unterstützungsschiff",
-      "freighter": "Frachter",
-      "other": "Andere"
-    },
-    "dockingaccess": {
-      "all": "Alle",
-      "none": "Keine",
-      "friends": "Freunde",
-      "squadron": "Staffel",
-      "squadronfriends": "Staffel & Freunde"
-    }
-  },
-  "titles": {
-    "section": {
-      "owned": "Deine Flottenträger",
-      "all": "Alle Flottenträger"
-    }
-  }
+  "title": "Carrier",
+  "label": "Flottenregister",
+  "description": "Die Fleet Carrier der Ruehrstaat Squadron, nach Rolle.",
+  "stat-carriers": "Carrier",
+  "stat-services": "Dienste",
+  "create": "Carrier registrieren",
+  "section-own": "Deine Carrier",
+  "load-failed": "Carrier konnten nicht geladen werden",
+  "retry": "Erneut versuchen",
+  "empty": "Noch keine Carrier registriert."
 }
