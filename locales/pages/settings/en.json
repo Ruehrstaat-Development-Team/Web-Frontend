@@ -1,1 +1,105 @@
-{}
+{
+  "title": "Settings",
+  "label": "System configuration",
+  "description": "Manage your profile, sign-in methods and preferences.",
+  "groups": {
+    "account": "Account",
+    "security": "Security",
+    "interface": "Interface"
+  },
+  "otp": "Two-factor code",
+  "wrong-password": "The password is incorrect.",
+  "profile": {
+    "title": "Profile",
+    "description": "How you appear to the squadron.",
+    "cmdr-name": "CMDR name",
+    "nickname": "Nickname",
+    "saved": "Profile saved."
+  },
+  "email": {
+    "title": "Email address",
+    "current": "Current address",
+    "new": "New address",
+    "password": "Current password",
+    "submit": "Change email",
+    "sent-title": "Confirm the new address",
+    "sent-description": "We sent a confirmation link to {email}. Your address changes once you open it."
+  },
+  "password": {
+    "title": "Password",
+    "description": "Changing your password signs you out on all devices, including this one.",
+    "current": "Current password",
+    "new": "New password",
+    "repeat": "Repeat new password",
+    "submit": "Change password",
+    "changed": "Password changed. Sign in with your new password."
+  },
+  "totp": {
+    "title": "Two-factor authentication",
+    "status-on": "Active",
+    "status-pending": "Setup pending",
+    "status-off": "Off",
+    "off-description": "Protect your account with a code from an authenticator app in addition to your password.",
+    "setup": "Set up",
+    "pending-description": "Setup was started but not confirmed yet. Continue to scan the code and confirm it.",
+    "resume": "Continue setup",
+    "setup-description": "Scan the QR code with your authenticator app, or enter the key manually. Then confirm with the code it shows.",
+    "qr-alt": "QR code for your authenticator app",
+    "manual": "Setup key",
+    "verify-label": "Code from the app",
+    "verify": "Confirm",
+    "enabled": "Two-factor authentication is on.",
+    "codes-title": "Save your backup codes",
+    "codes-description": "Each code signs you in once if you lose access to your app. They are shown only now.",
+    "copy": "Copy",
+    "copied": "Backup codes copied.",
+    "download": "Download",
+    "codes-saved": "I have saved them",
+    "on-description": "Signing in asks for a code from your authenticator app or a backup code.",
+    "disable": "Disable",
+    "disable-label": "Code or backup code to confirm",
+    "disabled": "Two-factor authentication is off."
+  },
+  "passkeys": {
+    "title": "Passkeys",
+    "description": "Sign in with your fingerprint, face or device PIN instead of a password.",
+    "unsupported": "This browser does not support passkeys.",
+    "none": "No passkeys yet.",
+    "name": "Name for a new passkey",
+    "name-placeholder": "e.g. Laptop",
+    "add": "Add",
+    "added": "Passkey \"{name}\" added.",
+    "remove": "Remove passkey {name}",
+    "remove-confirm": "Remove",
+    "removed": "Passkey \"{name}\" removed.",
+    "load-failed": "Your passkeys could not be loaded."
+  },
+  "discord": {
+    "status-on": "Linked",
+    "status-off": "Not linked",
+    "account": "Discord account",
+    "on-description": "You can sign in with this Discord account.",
+    "off-description": "Link your Discord account to sign in with Discord.",
+    "link": "Link Discord",
+    "linked": "Discord account linked.",
+    "link-failed": "Linking Discord failed. Please try again.",
+    "unlink": "Unlink",
+    "unlink-confirm": "Unlink Discord",
+    "unlinked": "Discord account unlinked."
+  },
+  "sessions": {
+    "title": "Sessions",
+    "description": "Signed in somewhere you don't recognise? Sign out on every device at once.",
+    "link-device": "Approve desktop app",
+    "logout-all": "Sign out everywhere",
+    "logout-all-confirm": "Sign out all devices",
+    "logged-out-all": "Signed out on all devices.",
+    "desktop-description": "Signing in to the desktop app? Approve it here with the code it shows."
+  },
+  "preferences": {
+    "title": "Preferences",
+    "language": "Language",
+    "language-hint": "Also used for emails we send you.",
+    "appearance": "Appearance"
+  }
+}

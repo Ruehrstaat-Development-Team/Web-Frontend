@@ -1,35 +1,39 @@
 <template>
-  <div class="flex flex-col space-y-4">
-    <div class="w-full flex flex-row justify-center">
-      <Tabs v-model="selectedTab">
-        <TabsList>
-          <TabsTrigger value="login" class="w-32">{{ $t("menu.login") }}</TabsTrigger>
-          <TabsTrigger value="register" class="w-32">{{ $t("menu.register") }}</TabsTrigger>
-        </TabsList>
-      </Tabs>
-    </div>
-
-    <FormLogin v-if="selectedTab === 'login'" />
-    <FormLoginRegister v-else-if="selectedTab === 'register'" />
-  </div>
+  <Tabs :model-value="tab" @update:model-value="(value) => selectTab(value as LoginTab)">
+    <TabsList class="grid w-full grid-cols-2">
+      <TabsTrigger value="login">{{ $t("menu.login") }}</TabsTrigger>
+      <TabsTrigger value="register">{{ $t("menu.register") }}</TabsTrigger>
+    </TabsList>
+    <TabsContent value="login" class="mt-6">
+      <FormLogin />
+    </TabsContent>
+    <TabsContent value="register" class="mt-6">
+      <FormLoginRegister @done="selectTab('login')" />
+    </TabsContent>
+  </Tabs>
 </template>
 
 <script lang="ts" setup>
+type LoginTab = "login" | "register";
+
 definePageMeta({
   layout: "centered",
+  middleware: ["guest"],
 });
+
+const route = useRoute();
+const router = useRouter();
+const { $ts } = useI18n();
 
 useHead({
-  title: "Login | Ruehrstaat Squadron",
-  meta: [
-    {
-      name: "description",
-      content: "Login to the Ruehrstaat Squadron",
-    },
-  ],
+  title: () => `${$ts("title")} | Ruehrstaat Squadron`,
+  meta: [{ name: "description", content: () => $ts("description") }],
 });
 
-const selectedTab = ref("login");
-</script>
+// ?tab=register makes the register form linkable; other query params (redirect) are kept.
+const tab = computed<LoginTab>(() => (route.query.tab === "register" ? "register" : "login"));
 
-<style lang="scss" scoped></style>
+function selectTab(value: LoginTab) {
+  router.replace({ query: { ...route.query, tab: value === "register" ? "register" : undefined } });
+}
+</script>

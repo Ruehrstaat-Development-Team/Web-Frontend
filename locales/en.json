@@ -45,7 +45,9 @@
     "maxLength": "Maximum length is {0} characters.",
     "email": "Please enter a valid email address.",
     "number": "Please enter a valid number.",
-    "url": "Please enter a valid URL."
+    "url": "Please enter a valid URL.",
+    "password-policy": "The password does not meet the requirements below.",
+    "password-mismatch": "The passwords do not match."
   },
   "toasts": {
     "info": {
@@ -112,7 +114,18 @@
     "C4000": "You don't have permission to edit this carrier.",
     "DTO1002": "Some of the entered data is invalid.",
     "moria1059": "Carrier images are currently unavailable.",
-    "Mail5001": "The email could not be sent. Please try again later."
+    "Mail5001": "The email could not be sent. Please try again later.",
+    "A1011": "This link is incomplete.",
+    "A1012": "This step has expired. Please sign in again to request a new activation email.",
+    "A1014": "This language is not supported.",
+    "A1018": "The return address is not allowed.",
+    "A2004": "No password reset was requested for this account.",
+    "A2005": "No email change was requested for this account.",
+    "A2010": "Please give the passkey a name.",
+    "A5003": "The code could not be verified.",
+    "A5013": "The sign-in link could not be verified.",
+    "A9008": "Too many invalid codes. Please wait a moment.",
+    "A9011": "Too many invalid attempts. Please wait a moment."
   },
   "reauth": {
     "label": "Security check",
@@ -125,5 +138,15 @@
     "passkey": "Use a passkey",
     "discord": "Continue with Discord",
     "discord-hint": "Discord takes you away from this page. Repeat the action afterwards."
+  },
+  "password-policy": {
+    "title": "Password requirements",
+    "length": "At least {count} characters",
+    "upper": "An upper-case letter",
+    "lower": "A lower-case letter",
+    "number": "A digit",
+    "symbol": "A symbol (e.g. ! ? # -)",
+    "met": "met",
+    "missing": "missing"
   }
 }

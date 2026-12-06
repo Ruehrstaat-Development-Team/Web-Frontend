@@ -2,10 +2,10 @@
   <FormField v-slot="{ componentField }" :name="name">
     <FormItem>
       <FormLabel>{{ label }}</FormLabel>
-      <FormMessage />
       <FormControl>
         <slot v-bind="componentField"></slot>
       </FormControl>
+      <FormMessage />
     </FormItem>
   </FormField>
 </template>

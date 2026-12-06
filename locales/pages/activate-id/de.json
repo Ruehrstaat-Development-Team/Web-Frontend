@@ -1,0 +1,13 @@
+{
+  "label": "Kontoaktivierung",
+  "title": "Konto aktivieren",
+  "pending": "Dein Konto wird aktiviert…",
+  "success-title": "Konto aktiviert",
+  "already-title": "Bereits aktiviert",
+  "success-description": "Du kannst dich jetzt mit E-Mail und Passwort anmelden.",
+  "to-login": "Zur Anmeldung",
+  "invalid-title": "Aktivierung fehlgeschlagen",
+  "invalid-hint": "Melde dich mit E-Mail und Passwort an: Wir bieten dir dann an, einen neuen Aktivierungslink zu senden.",
+  "missing-secret": "Dieser Link ist unvollständig. Öffne ihn direkt aus der E-Mail.",
+  "expired": "Dieser Aktivierungslink ist ungültig oder abgelaufen."
+}

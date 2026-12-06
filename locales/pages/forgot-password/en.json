@@ -1,0 +1,11 @@
+{
+  "label": "Account recovery",
+  "title": "Reset password",
+  "description": "Enter your account's email address and we'll send you a link to choose a new password.",
+  "email": "Email",
+  "submit": "Send reset link",
+  "back-to-login": "Back to sign in",
+  "sent-title": "Check your inbox",
+  "sent-description": "If an account exists for {email}, a reset link is on its way.",
+  "sent-hint": "The link is valid for 1 hour. Check your spam folder if nothing arrives."
+}

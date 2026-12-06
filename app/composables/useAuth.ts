@@ -72,6 +72,11 @@ export function useAuth() {
       }
     },
 
+    /** Drops the local session only, e.g. after the API revoked it (password change). */
+    async forgetSession() {
+      await $session.end();
+    },
+
     /** Revokes every session of this user, on all devices. */
     async logoutAll() {
       await authApi.logoutAll();

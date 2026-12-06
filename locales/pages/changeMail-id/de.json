@@ -1,0 +1,13 @@
+{
+  "label": "E-Mail-Adresse",
+  "title": "Neue E-Mail bestätigen",
+  "pending": "Deine neue E-Mail-Adresse wird bestätigt…",
+  "success-title": "E-Mail-Adresse geändert",
+  "success-description": "Verwende ab jetzt deine neue Adresse zum Anmelden.",
+  "to-settings": "Zurück zu den Einstellungen",
+  "to-login": "Zur Anmeldung",
+  "invalid-title": "Bestätigung fehlgeschlagen",
+  "invalid-hint": "Fordere die Änderung in deinen Kontoeinstellungen erneut an.",
+  "missing-secret": "Dieser Link ist unvollständig. Öffne ihn direkt aus der E-Mail.",
+  "expired": "Dieser Bestätigungslink ist ungültig oder abgelaufen."
+}

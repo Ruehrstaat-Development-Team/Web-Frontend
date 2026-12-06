@@ -1,0 +1,15 @@
+{
+  "label": "Kontowiederherstellung",
+  "title": "Neues Passwort festlegen",
+  "description": "Alle Geräte, die bei deinem Konto angemeldet sind, werden abgemeldet.",
+  "password": "Neues Passwort",
+  "password-repeat": "Neues Passwort wiederholen",
+  "otp": "Zwei-Faktor-Code oder Backup-Code",
+  "submit": "Passwort festlegen",
+  "success-title": "Passwort geändert",
+  "success-description": "Melde dich mit deinem neuen Passwort an.",
+  "to-login": "Zur Anmeldung",
+  "invalid-title": "Link ungültig oder abgelaufen",
+  "invalid-description": "Links zum Zurücksetzen sind 1 Stunde gültig und nur einmal verwendbar.",
+  "request-new": "Neuen Link anfordern"
+}

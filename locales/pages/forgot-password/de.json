@@ -1,0 +1,11 @@
+{
+  "label": "Kontowiederherstellung",
+  "title": "Passwort zurücksetzen",
+  "description": "Gib die E-Mail-Adresse deines Kontos ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegen kannst.",
+  "email": "E-Mail",
+  "submit": "Link senden",
+  "back-to-login": "Zurück zur Anmeldung",
+  "sent-title": "Prüfe dein Postfach",
+  "sent-description": "Falls ein Konto für {email} existiert, ist ein Link zum Zurücksetzen unterwegs.",
+  "sent-hint": "Der Link ist 1 Stunde gültig. Sieh im Spam-Ordner nach, falls nichts ankommt."
+}

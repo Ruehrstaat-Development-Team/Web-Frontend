@@ -1,1 +1,105 @@
-{}
+{
+  "title": "Einstellungen",
+  "label": "Systemkonfiguration",
+  "description": "Verwalte dein Profil, deine Anmeldemethoden und Einstellungen.",
+  "groups": {
+    "account": "Konto",
+    "security": "Sicherheit",
+    "interface": "Oberfläche"
+  },
+  "otp": "Zwei-Faktor-Code",
+  "wrong-password": "Das Passwort ist falsch.",
+  "profile": {
+    "title": "Profil",
+    "description": "So erscheinst du in der Squadron.",
+    "cmdr-name": "CMDR-Name",
+    "nickname": "Spitzname",
+    "saved": "Profil gespeichert."
+  },
+  "email": {
+    "title": "E-Mail-Adresse",
+    "current": "Aktuelle Adresse",
+    "new": "Neue Adresse",
+    "password": "Aktuelles Passwort",
+    "submit": "E-Mail ändern",
+    "sent-title": "Neue Adresse bestätigen",
+    "sent-description": "Wir haben einen Bestätigungslink an {email} geschickt. Die Adresse ändert sich, sobald du ihn öffnest."
+  },
+  "password": {
+    "title": "Passwort",
+    "description": "Wenn du dein Passwort änderst, wirst du auf allen Geräten abgemeldet, auch auf diesem.",
+    "current": "Aktuelles Passwort",
+    "new": "Neues Passwort",
+    "repeat": "Neues Passwort wiederholen",
+    "submit": "Passwort ändern",
+    "changed": "Passwort geändert. Melde dich mit deinem neuen Passwort an."
+  },
+  "totp": {
+    "title": "Zwei-Faktor-Authentifizierung",
+    "status-on": "Aktiv",
+    "status-pending": "Einrichtung offen",
+    "status-off": "Aus",
+    "off-description": "Schütze dein Konto zusätzlich zum Passwort mit einem Code aus einer Authenticator-App.",
+    "setup": "Einrichten",
+    "pending-description": "Die Einrichtung wurde begonnen, aber noch nicht bestätigt. Fahre fort, um den Code zu scannen und zu bestätigen.",
+    "resume": "Einrichtung fortsetzen",
+    "setup-description": "Scanne den QR-Code mit deiner Authenticator-App oder gib den Schlüssel manuell ein. Bestätige dann mit dem angezeigten Code.",
+    "qr-alt": "QR-Code für deine Authenticator-App",
+    "manual": "Einrichtungsschlüssel",
+    "verify-label": "Code aus der App",
+    "verify": "Bestätigen",
+    "enabled": "Die Zwei-Faktor-Authentifizierung ist aktiv.",
+    "codes-title": "Speichere deine Backup-Codes",
+    "codes-description": "Jeder Code meldet dich einmal an, falls du keinen Zugriff auf deine App hast. Sie werden nur jetzt angezeigt.",
+    "copy": "Kopieren",
+    "copied": "Backup-Codes kopiert.",
+    "download": "Herunterladen",
+    "codes-saved": "Ich habe sie gespeichert",
+    "on-description": "Bei der Anmeldung wird ein Code aus deiner Authenticator-App oder ein Backup-Code abgefragt.",
+    "disable": "Deaktivieren",
+    "disable-label": "Code oder Backup-Code zur Bestätigung",
+    "disabled": "Die Zwei-Faktor-Authentifizierung ist deaktiviert."
+  },
+  "passkeys": {
+    "title": "Passkeys",
+    "description": "Melde dich mit Fingerabdruck, Gesicht oder Geräte-PIN statt mit Passwort an.",
+    "unsupported": "Dieser Browser unterstützt keine Passkeys.",
+    "none": "Noch keine Passkeys.",
+    "name": "Name für einen neuen Passkey",
+    "name-placeholder": "z. B. Laptop",
+    "add": "Hinzufügen",
+    "added": "Passkey „{name}“ hinzugefügt.",
+    "remove": "Passkey {name} entfernen",
+    "remove-confirm": "Entfernen",
+    "removed": "Passkey „{name}“ entfernt.",
+    "load-failed": "Deine Passkeys konnten nicht geladen werden."
+  },
+  "discord": {
+    "status-on": "Verknüpft",
+    "status-off": "Nicht verknüpft",
+    "account": "Discord-Konto",
+    "on-description": "Du kannst dich mit diesem Discord-Konto anmelden.",
+    "off-description": "Verknüpfe dein Discord-Konto, um dich mit Discord anzumelden.",
+    "link": "Discord verknüpfen",
+    "linked": "Discord-Konto verknüpft.",
+    "link-failed": "Die Verknüpfung mit Discord ist fehlgeschlagen. Bitte versuche es erneut.",
+    "unlink": "Trennen",
+    "unlink-confirm": "Discord trennen",
+    "unlinked": "Discord-Konto getrennt."
+  },
+  "sessions": {
+    "title": "Sitzungen",
+    "description": "Irgendwo angemeldet, wo du es nicht erwartest? Melde dich auf allen Geräten auf einmal ab.",
+    "link-device": "Desktop-App bestätigen",
+    "logout-all": "Überall abmelden",
+    "logout-all-confirm": "Alle Geräte abmelden",
+    "logged-out-all": "Auf allen Geräten abgemeldet.",
+    "desktop-description": "Meldest du dich in der Desktop-App an? Bestätige sie hier mit dem angezeigten Code."
+  },
+  "preferences": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "language-hint": "Wird auch für E-Mails an dich verwendet.",
+    "appearance": "Darstellung"
+  }
+}

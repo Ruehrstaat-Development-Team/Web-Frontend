@@ -1,4 +1,6 @@
 {
+  "title": "Anmelden",
+  "description": "Melde dich bei der Ruehrstaat Squadron an oder erstelle ein Konto.",
   "menu": {
     "login": "Anmelden",
     "register": "Registrieren"
@@ -6,14 +8,37 @@
   "form-login": {
     "email": "E-Mail",
     "password": "Passwort",
+    "forgot-password": "Passwort vergessen?",
     "login": "Anmelden",
-    "login-with-discord": "Mit Discord anmelden"
+    "or": "oder",
+    "passkey": "Passkey",
+    "passkey-failed": "Die Anmeldung mit dem Passkey ist fehlgeschlagen.",
+    "discord": "Discord",
+    "welcome": "Willkommen zurück, CMDR {name}.",
+    "otp-label": "Zwei-Faktor-Authentifizierung",
+    "otp-description": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
+    "otp": "Code",
+    "otp-backup-hint": "Kein Zugriff auf die App? Verwende stattdessen einen deiner Backup-Codes.",
+    "otp-expired": "Die Anmeldung hat zu lange gedauert. Bitte gib dein Passwort erneut ein.",
+    "verify": "Bestätigen",
+    "back": "Zurück",
+    "inactive-title": "Konto nicht aktiviert",
+    "inactive-description": "Öffne den Link in der Aktivierungs-E-Mail, die wir dir geschickt haben. Er ist 72 Stunden gültig.",
+    "inactive-resend": "Neue Aktivierungs-E-Mail senden",
+    "inactive-resent": "Eine neue Aktivierungs-E-Mail ist unterwegs."
   },
   "form-register": {
-    "nickname": "Nickname",
-    "cmdr-name": "Name des Kommandaten",
+    "cmdr-name": "CMDR-Name",
+    "nickname": "Spitzname",
     "email": "E-Mail",
     "password": "Passwort",
-    "register": "Registrieren"
+    "password-repeat": "Passwort wiederholen",
+    "register": "Konto erstellen",
+    "success-title": "Prüfe dein Postfach",
+    "success-description": "Wir haben einen Aktivierungslink an {email} geschickt.",
+    "success-hint": "Öffne ihn innerhalb von 72 Stunden, um dein Konto zu aktivieren, und melde dich dann an.",
+    "to-login": "Zur Anmeldung",
+    "closed-title": "Registrierung geschlossen",
+    "closed-description": "Neue Konten können derzeit nicht erstellt werden. Wende dich für einen Zugang an einen Squadron-Admin."
   }
 }

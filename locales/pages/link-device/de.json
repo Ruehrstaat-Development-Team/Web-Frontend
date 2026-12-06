@@ -1,0 +1,15 @@
+{
+  "label": "Desktop-App",
+  "title": "Anmeldung bestätigen",
+  "code-description": "Gib den 6-stelligen Code aus der Desktop-App ein, um sie bei deinem Konto anzumelden.",
+  "passive-description": "Die Desktop-App möchte bei deinem Konto angemeldet werden.",
+  "passive-warning": "Bestätige nur, wenn du das gerade selbst in der App gestartet hast. Sie wird als CMDR {name} angemeldet.",
+  "code": "Code",
+  "approve": "Bestätigen",
+  "deny": "Abbrechen",
+  "approved-title": "Anmeldung bestätigt",
+  "approved-description": "Kehre zur Desktop-App zurück: Sie schließt die Anmeldung selbst ab.",
+  "to-home": "Zur Startseite",
+  "code-invalid": "Der Code ist ungültig oder abgelaufen. Codes sind 5 Minuten gültig.",
+  "link-invalid": "Diese Anmeldeanfrage ist ungültig oder abgelaufen. Starte sie in der App erneut."
+}

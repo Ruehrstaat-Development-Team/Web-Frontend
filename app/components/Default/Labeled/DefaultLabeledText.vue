@@ -3,9 +3,9 @@
     <p class="hud-label text-muted-foreground">
       {{ label }}
     </p>
-    <p class="mt-1 truncate text-base font-medium text-card-foreground">
-      {{ value || "—" }}
-    </p>
+    <div class="mt-1 truncate text-base font-medium text-card-foreground">
+      <slot>{{ value || "—" }}</slot>
+    </div>
   </div>
 </template>
 

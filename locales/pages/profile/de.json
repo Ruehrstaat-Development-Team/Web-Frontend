@@ -1,1 +1,21 @@
-{}
+{
+  "title": "Profil",
+  "label": "Operator-Dossier",
+  "description": "Dein Commander-Profil.",
+  "edit": "Einstellungen",
+  "commander": "Commander",
+  "member": "Squadron-Mitglied",
+  "guest": "Gast",
+  "admin": "Administrator",
+  "account": "Konto",
+  "email": "E-Mail",
+  "rank": "Rang",
+  "two-factor": "Zwei-Faktor-Authentifizierung",
+  "on": "Aktiv",
+  "off": "Inaktiv",
+  "not-linked": "Nicht verknüpft",
+  "squadron": "Squadron",
+  "status": "Kontostatus",
+  "active": "Aktiv",
+  "banned": "Gesperrt"
+}

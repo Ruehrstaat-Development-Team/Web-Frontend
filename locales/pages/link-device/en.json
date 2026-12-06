@@ -1,0 +1,15 @@
+{
+  "label": "Desktop app",
+  "title": "Approve sign-in",
+  "code-description": "Enter the 6-digit code shown in the desktop app to sign it in to your account.",
+  "passive-description": "The desktop app asks to be signed in to your account.",
+  "passive-warning": "Approve only if you just started this in the app. It will be signed in as CMDR {name}.",
+  "code": "Code",
+  "approve": "Approve",
+  "deny": "Cancel",
+  "approved-title": "Sign-in approved",
+  "approved-description": "Return to the desktop app: it finishes signing in by itself.",
+  "to-home": "Go to start page",
+  "code-invalid": "The code is invalid or has expired. Codes are valid for 5 minutes.",
+  "link-invalid": "This sign-in request is invalid or has expired. Start again in the app."
+}

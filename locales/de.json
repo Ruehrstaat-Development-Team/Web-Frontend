@@ -45,7 +45,9 @@
     "maxLength": "Maximallänge ist {0} Zeichen.",
     "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
     "number": "Bitte geben Sie eine gültige Nummer ein.",
-    "url": "Bitte geben Sie eine gültige URL ein."
+    "url": "Bitte geben Sie eine gültige URL ein.",
+    "password-policy": "Das Passwort erfüllt die Anforderungen unten nicht.",
+    "password-mismatch": "Die Passwörter stimmen nicht überein."
   },
   "toasts": {
     "info": {
@@ -112,7 +114,18 @@
     "C4000": "Du darfst diesen Carrier nicht bearbeiten.",
     "DTO1002": "Einige der eingegebenen Daten sind ungültig.",
     "moria1059": "Carrier-Bilder sind derzeit nicht verfügbar.",
-    "Mail5001": "Die E-Mail konnte nicht gesendet werden. Bitte versuche es später erneut."
+    "Mail5001": "Die E-Mail konnte nicht gesendet werden. Bitte versuche es später erneut.",
+    "A1011": "Dieser Link ist unvollständig.",
+    "A1012": "Dieser Schritt ist abgelaufen. Melde dich erneut an, um eine neue Aktivierungs-E-Mail anzufordern.",
+    "A1014": "Diese Sprache wird nicht unterstützt.",
+    "A1018": "Die Rücksprungadresse ist nicht erlaubt.",
+    "A2004": "Für dieses Konto wurde kein Zurücksetzen angefordert.",
+    "A2005": "Für dieses Konto wurde keine E-Mail-Änderung angefordert.",
+    "A2010": "Bitte gib dem Passkey einen Namen.",
+    "A5003": "Der Code konnte nicht bestätigt werden.",
+    "A5013": "Der Anmeldelink konnte nicht bestätigt werden.",
+    "A9008": "Zu viele ungültige Codes. Bitte warte einen Moment.",
+    "A9011": "Zu viele ungültige Versuche. Bitte warte einen Moment."
   },
   "reauth": {
     "label": "Sicherheitsprüfung",
@@ -125,5 +138,15 @@
     "passkey": "Passkey verwenden",
     "discord": "Weiter mit Discord",
     "discord-hint": "Discord führt dich von dieser Seite weg. Wiederhole die Aktion danach."
+  },
+  "password-policy": {
+    "title": "Passwort-Anforderungen",
+    "length": "Mindestens {count} Zeichen",
+    "upper": "Ein Großbuchstabe",
+    "lower": "Ein Kleinbuchstabe",
+    "number": "Eine Ziffer",
+    "symbol": "Ein Sonderzeichen (z. B. ! ? # -)",
+    "met": "erfüllt",
+    "missing": "fehlt"
   }
 }

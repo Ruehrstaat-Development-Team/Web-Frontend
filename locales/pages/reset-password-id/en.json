@@ -1,0 +1,15 @@
+{
+  "label": "Account recovery",
+  "title": "Choose a new password",
+  "description": "All devices signed in to your account will be signed out.",
+  "password": "New password",
+  "password-repeat": "Repeat new password",
+  "otp": "Two-factor code or backup code",
+  "submit": "Set new password",
+  "success-title": "Password changed",
+  "success-description": "Sign in with your new password.",
+  "to-login": "Go to sign in",
+  "invalid-title": "Link invalid or expired",
+  "invalid-description": "Reset links are valid for 1 hour and can only be used once.",
+  "request-new": "Request a new link"
+}

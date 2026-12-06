@@ -7,5 +7,5 @@ const { name, formMessageId } = useFormField();
 </script>
 
 <template>
-  <ErrorMessage :id="formMessageId" as="p" :name="toValue(name)" class="text-sm font-medium text-destructive inline float-end" />
+  <ErrorMessage :id="formMessageId" as="p" :name="toValue(name)" class="text-xs font-medium text-destructive" />
 </template>

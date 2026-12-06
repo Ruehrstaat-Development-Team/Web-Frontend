@@ -1,19 +1,44 @@
 {
+  "title": "Sign in",
+  "description": "Sign in to the Ruehrstaat Squadron or create an account.",
   "menu": {
-    "login": "Login",
+    "login": "Sign in",
     "register": "Register"
   },
   "form-login": {
-    "email": "E-Mail",
+    "email": "Email",
     "password": "Password",
-    "login": "Login",
-    "login-with-discord": "Login with Discord"
+    "forgot-password": "Forgot password?",
+    "login": "Sign in",
+    "or": "or",
+    "passkey": "Passkey",
+    "passkey-failed": "Signing in with the passkey failed.",
+    "discord": "Discord",
+    "welcome": "Welcome back, CMDR {name}.",
+    "otp-label": "Two-factor authentication",
+    "otp-description": "Enter the 6-digit code from your authenticator app.",
+    "otp": "Code",
+    "otp-backup-hint": "No access to your app? Use one of your backup codes instead.",
+    "otp-expired": "The sign-in took too long. Please enter your password again.",
+    "verify": "Verify",
+    "back": "Back",
+    "inactive-title": "Account not activated",
+    "inactive-description": "Open the link in the activation email we sent you. It is valid for 72 hours.",
+    "inactive-resend": "Send a new activation email",
+    "inactive-resent": "A new activation email is on its way."
   },
   "form-register": {
+    "cmdr-name": "CMDR name",
     "nickname": "Nickname",
-    "cmdr-name": "CMDR Name",
-    "email": "E-Mail",
+    "email": "Email",
     "password": "Password",
-    "register": "Register"
+    "password-repeat": "Repeat password",
+    "register": "Create account",
+    "success-title": "Check your inbox",
+    "success-description": "We sent an activation link to {email}.",
+    "success-hint": "Open it within 72 hours to activate your account, then sign in.",
+    "to-login": "Go to sign in",
+    "closed-title": "Registration closed",
+    "closed-description": "New accounts cannot be created at the moment. Ask a squadron admin for access."
   }
 }

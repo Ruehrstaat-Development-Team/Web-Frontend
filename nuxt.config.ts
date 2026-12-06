@@ -18,6 +18,8 @@ export default defineNuxtConfig({
     "@fontsource-variable/inter",
     "@fontsource-variable/space-grotesk",
     "@fontsource-variable/jetbrains-mono",
+    // vue-sonner 2 no longer injects its own styles.
+    "vue-sonner/style.css",
     "~/assets/css/tailwind.css",
   ],
   modules: [
