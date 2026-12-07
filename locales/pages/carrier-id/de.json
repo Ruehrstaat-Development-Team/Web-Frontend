@@ -2,6 +2,7 @@
   "label": "Squadron-Flotte",
   "details": "Carrier-Daten",
   "no-services": "Keine optionalen Dienste installiert.",
+  "fuel-depot": "Tritium im Depot",
   "fuel-hint": "Zählt nur das Tritium im Tank. Vorräte im Frachtraum werden nicht mitgezählt.",
   "capacity": "Kapazität",
   "capacity-services": "Installierte Dienste",

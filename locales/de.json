@@ -611,6 +611,9 @@
     "show-held": "Nur geladene Waren zeigen",
     "empty": "Der Frachtraum ist leer.",
     "tracked": "{tracked} t von {total} t erfasst",
+    "stored": "Gelagert",
+    "tracked-counted": "Gezählt",
+    "tracked-uncounted": "Nicht gezählt",
     "tracked-hint": "Die Gesamtmenge stammt aus der Trägerverwaltung im Spiel ({time}). Ungezählte Fracht ist der Unterschied."
   }
 }

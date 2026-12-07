@@ -611,6 +611,9 @@
     "show-held": "Show held commodities only",
     "empty": "Nothing in the hold.",
     "tracked": "Tracked {tracked} t of {total} t stored",
+    "stored": "Stored",
+    "tracked-counted": "Counted",
+    "tracked-uncounted": "Not counted",
     "tracked-hint": "The total comes from carrier management in the game ({time}). Cargo nobody counted shows up as the difference."
   }
 }

@@ -2,6 +2,7 @@
   "label": "Squadron fleet",
   "details": "Carrier details",
   "no-services": "No optional services installed.",
+  "fuel-depot": "Tritium in the depot",
   "fuel-hint": "Counts Tritium in the fuel depot only. Spare Tritium in the cargo hold is not included.",
   "capacity": "Capacity",
   "capacity-services": "Installed services",

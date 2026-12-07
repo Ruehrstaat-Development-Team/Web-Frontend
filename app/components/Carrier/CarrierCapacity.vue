@@ -1,22 +1,20 @@
 <template>
-  <div class="grid gap-3">
-    <div class="flex items-baseline justify-between gap-4">
-      <p class="hud-label text-muted-foreground">{{ $t("capacity") }}</p>
-      <p class="hud-readout text-sm text-highlight">{{ $tn(total) }} t</p>
+  <HudMeter :label="$ts('capacity')" :total="total">
+    <div class="hud-bar" role="img" :aria-label="label">
+      <div
+        v-for="segment in segments"
+        :key="segment.key"
+        :class="['h-full shrink-0 transition-[width] duration-500 ease-out motion-reduce:transition-none', segment.swatch]"
+        :style="{ width: `${segment.width}%` }"
+      />
     </div>
-    <div class="capacity-bar relative flex h-3 w-full overflow-hidden bg-muted" role="img" :aria-label="label">
-      <div v-for="segment in segments" :key="segment.key" :class="['h-full shrink-0 transition-[width] duration-500 ease-out', segment.swatch]" :style="{ width: `${segment.width}%` }" />
-    </div>
-    <ul class="grid gap-1.5">
-      <li v-for="row in rows" :key="row.key" class="flex items-center gap-3 text-sm">
-        <span :class="['size-2.5 shrink-0', row.swatch]" aria-hidden="true" />
-        <span class="min-w-0 flex-1 truncate text-muted-foreground">{{ $t(`capacity-${row.key}`) }}</span>
-        <span class="hud-readout text-foreground">{{ $tn(row.value) }} t</span>
-        <span class="hud-readout w-14 shrink-0 text-right text-xs text-muted-foreground">{{ $tn(share(row.value), PERCENT) }}</span>
-      </li>
-    </ul>
-    <p class="text-xs text-muted-foreground">{{ since ? $t("journal-time", { time: since }) : $t("capacity-unknown") }}</p>
-  </div>
+    <template #legend>
+      <HudMeterRow v-for="row in rows" :key="row.key" :swatch="row.swatch" :value="row.value" :total="total">{{ $t(`capacity-${row.key}`) }}</HudMeterRow>
+    </template>
+    <template #notes>
+      <p class="text-xs text-muted-foreground">{{ since ? $t("journal-time", { time: since }) : $t("capacity-unknown") }}</p>
+    </template>
+  </HudMeter>
 </template>
 
 <script lang="ts" setup>
@@ -29,8 +27,6 @@ const props = defineProps<{
 }>();
 
 const { $ts, $tn } = useI18n();
-
-const PERCENT: Intl.NumberFormatOptions = { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 };
 
 const SWATCH = {
   services: "bg-chart-1",
@@ -84,15 +80,3 @@ const segments = computed(() => {
 
 const label = computed(() => $ts("capacity-label", { used: $tn(total.value - parts.value.free), total: $tn(total.value), free: $tn(parts.value.free) }));
 </script>
-
-<style scoped>
-/* 10% tick marks, as on the other HUD bars. */
-.capacity-bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--background) calc(10% - 1px) 10%);
-  opacity: 0.6;
-}
-</style>

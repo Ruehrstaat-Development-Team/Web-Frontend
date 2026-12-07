@@ -82,12 +82,7 @@
       <!-- Telemetry: only in full carriers (owner/admin) -->
       <HudPanel v-if="hasTelemetry(carrier)" :title="$ts('carrier.form.telemetry')" :icon="LucideGauge" rail>
         <div class="grid gap-6">
-          <div class="grid gap-2">
-            <p class="hud-label text-muted-foreground">{{ $t("carrier.fields.fuel") }}</p>
-            <DefaultProgressData :progress="percentOf(carrier.fuelLevel, CARRIER_FUEL_CAPACITY)" :data-string="`${$tn(carrier.fuelLevel)} / ${$tn(CARRIER_FUEL_CAPACITY)} t`" color="var(--amber)" />
-            <p class="text-xs text-muted-foreground">{{ $t("fuel-hint") }}</p>
-            <p v-if="carrier.fuelSince" class="text-xs text-muted-foreground">{{ $t("journal-time", { time: journalTime(carrier.fuelSince) }) }}</p>
-          </div>
+          <CarrierFuel :fuel="carrier.fuelLevel" :since="carrier.fuelSince ? journalTime(carrier.fuelSince) : undefined" />
           <CarrierCapacity :carrier="carrier" :since="carrier.cargoSince ? journalTime(carrier.cargoSince) : undefined" />
           <HudDivider>{{ $t("finances") }}</HudDivider>
           <div class="grid gap-3">

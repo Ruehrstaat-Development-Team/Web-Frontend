@@ -14,10 +14,25 @@
     </div>
 
     <div v-else class="grid gap-5">
-      <div v-if="tracking" class="grid gap-2">
-        <DefaultProgressData :progress="percentOf(held, tracking.total)" :data-string="$ts('cargo.tracked', { tracked: $tn(held), total: $tn(tracking.total) })" />
-        <p class="text-xs text-muted-foreground">{{ $t("cargo.tracked-hint", { time: fullTime(tracking.since) }) }}</p>
-      </div>
+      <HudMeter v-if="tracking" :label="$ts('cargo.stored')" :total="tracking.total">
+        <div
+          class="hud-bar"
+          role="progressbar"
+          :aria-valuenow="held"
+          aria-valuemin="0"
+          :aria-valuemax="tracking.total"
+          :aria-valuetext="$ts('cargo.tracked', { tracked: $tn(held), total: $tn(tracking.total) })"
+        >
+          <div class="h-full shrink-0 bg-chart-2 transition-[width] duration-500 ease-out motion-reduce:transition-none" :style="{ width: `${Math.min(100, percentOf(held, tracking.total))}%` }" />
+        </div>
+        <template #legend>
+          <HudMeterRow swatch="bg-chart-2" :value="held" :total="tracking.total">{{ $t("cargo.tracked-counted") }}</HudMeterRow>
+          <HudMeterRow swatch="border border-input bg-muted" :value="Math.max(0, tracking.total - held)" :total="tracking.total">{{ $t("cargo.tracked-uncounted") }}</HudMeterRow>
+        </template>
+        <template #notes>
+          <p class="text-xs text-muted-foreground">{{ $t("cargo.tracked-hint", { time: fullTime(tracking.since) }) }}</p>
+        </template>
+      </HudMeter>
 
       <p v-if="!counted" class="text-sm text-muted-foreground">
         {{ $t("cargo.not-counted") }}
@@ -55,7 +70,7 @@ import { LucideBoxes } from "@lucide/vue";
 const props = defineProps<{ carrierId: string; carrierName: string }>();
 
 const { $api } = useNuxtApp();
-const { $getLocale } = useI18n();
+const { $ts, $getLocale } = useI18n();
 const colonisationApi = colonisationRepository($api);
 const { message } = useApiError();
 const { trade, lookup } = useCommodities();

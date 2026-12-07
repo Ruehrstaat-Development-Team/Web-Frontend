@@ -1,5 +1,5 @@
 <template>
-  <div class="colonisation-bar relative w-full overflow-hidden bg-muted" :class="thin ? 'h-1.5' : 'h-3'" role="img" :aria-label="label">
+  <div class="hud-bar" role="img" :aria-label="label">
     <!-- Widest first: each layer counts everything before it, so they read as one bar. -->
     <div class="colonisation-layer chart-2-hatch" :style="{ width: `${widths.ships}%` }" />
     <div class="colonisation-layer bg-chart-2" :style="{ width: `${widths.carriers}%` }" />
@@ -16,7 +16,6 @@ const props = defineProps<{
   inShips: number;
   /** For the screen-reader label. */
   name?: string;
-  thin?: boolean;
 }>();
 
 const { $ts, $tn } = useI18n();
@@ -51,13 +50,9 @@ const label = computed(() =>
   transition: width 500ms ease-out;
 }
 
-/* 10% tick marks, as on the other HUD bars. */
-.colonisation-bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--background) calc(10% - 1px) 10%);
-  opacity: 0.6;
+@media (prefers-reduced-motion: reduce) {
+  .colonisation-layer {
+    transition: none;
+  }
 }
 </style>

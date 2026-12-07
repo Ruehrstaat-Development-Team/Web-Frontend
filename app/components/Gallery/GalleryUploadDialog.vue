@@ -68,8 +68,8 @@
                 aria-valuemax="100"
                 :aria-label="entry.file.name"
               >
-                <div class="h-1 w-full overflow-hidden bg-muted">
-                  <div class="h-full hud-gradient motion-safe:transition-[width] motion-safe:duration-200" :style="{ width: `${entry.progress * 100}%` }" />
+                <div class="hud-bar">
+                  <div class="h-full shrink-0 bg-primary motion-safe:transition-[width] motion-safe:duration-200" :style="{ width: `${entry.progress * 100}%` }" />
                 </div>
                 <span class="hud-readout text-[0.6875rem] text-muted-foreground">
                   {{ entry.progress < 1 ? $t("upload.sending", { percent: Math.round(entry.progress * 100) }) : $t("upload.processing") }}
