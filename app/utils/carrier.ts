@@ -15,6 +15,20 @@ export function compareCarriers(a: Carrier, b: Carrier): number {
 export const CARRIER_FUEL_CAPACITY = 1000;
 export const CARRIER_CARGO_CAPACITY = 25000;
 
+/** Carrier callsigns are three letters or digits, a dash and three more, e.g. `J9L-T5W`. */
+export const CARRIER_CALLSIGN_LENGTH = 6;
+export const CARRIER_CALLSIGN_PATTERN = /^[A-Z0-9]{3}-[A-Z0-9]{3}$/i;
+
+/** The letters and digits of a callsign, upper-cased, without the dash or anything else. */
+export function callsignCharacters(value: string | null | undefined): string {
+  return (value ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+/** `J9LT5W` → `J9L-T5W`; shorter input gets the dash once it reaches the second half. */
+export function formatCallsign(characters: string): string {
+  return characters.length > 3 ? `${characters.slice(0, 3)}-${characters.slice(3)}` : characters;
+}
+
 /** Stats are only present on full carriers (owner/admin endpoints). */
 export function hasTelemetry(carrier: Carrier): carrier is Carrier & Required<Pick<Carrier, "fuelLevel" | "cargoSpace" | "cargoUsed" | "balance">> {
   return carrier.fuelLevel !== undefined && carrier.cargoSpace !== undefined;

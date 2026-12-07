@@ -8,7 +8,7 @@
             <Input autocomplete="off" v-bind="field" />
           </DefaultLabeledInput>
           <DefaultLabeledInput :label="$ts('carrier.fields.callsign')" name="callsign" v-slot="field">
-            <Input autocomplete="off" spellcheck="false" class="hud-readout uppercase" v-bind="field" />
+            <CarrierCallsignInput v-bind="field" />
           </DefaultLabeledInput>
           <DefaultLabeledInput :label="$ts('carrier.fields.market-id')" name="marketId" v-slot="field">
             <Input inputmode="numeric" autocomplete="off" class="hud-readout" v-bind="field" />
@@ -203,7 +203,7 @@ const form = useForm({
       z
         .object({
           name: validators.required(),
-          callsign: validators.required(),
+          callsign: validators.required().regex(CARRIER_CALLSIGN_PATTERN, $ts("validation.callsign")),
           marketId: validators.required().regex(/^\d+$/, $ts("validation.digits")),
           category: z.string({ required_error: $ts("validation.required") }).min(1, $ts("validation.required")),
           dockingAccess: z.string({ required_error: $ts("validation.required") }).min(1, $ts("validation.required")),

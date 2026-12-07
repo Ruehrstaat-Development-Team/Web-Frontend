@@ -54,7 +54,8 @@
     "password-mismatch": "Die Passwörter stimmen nicht überein.",
     "min": "Mindestens {min}",
     "max": "Höchstens {max}",
-    "digits": "Nur Ziffern"
+    "digits": "Nur Ziffern",
+    "callsign": "Drei Buchstaben oder Ziffern, ein Bindestrich und drei weitere, z. B. J9L-T5W."
   },
   "toasts": {
     "info": {

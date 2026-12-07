@@ -54,7 +54,8 @@
     "password-mismatch": "Passwords don't match.",
     "min": "Must be at least {min}",
     "max": "Must be at most {max}",
-    "digits": "Digits only"
+    "digits": "Digits only",
+    "callsign": "Three letters or digits, a dash and three more, e.g. J9L-T5W."
   },
   "toasts": {
     "info": {
