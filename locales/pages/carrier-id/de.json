@@ -14,6 +14,19 @@
   "to-registry": "Alle Carrier",
   "load-failed": "Carrier konnte nicht geladen werden",
   "retry": "Erneut versuchen",
+  "market": {
+    "title": "Warenmarkt",
+    "unseen": "Noch niemand hat den Markt dieses Trägers mit der Desktop-App geöffnet.",
+    "sells": "Verkauft",
+    "buys": "Kauft",
+    "stock": "Vorrat",
+    "demand": "Gesucht",
+    "price": "Preis",
+    "no-orders": "Keine Kauf- oder Verkaufsaufträge.",
+    "sold-out": "Ausverkauft:",
+    "seen": "So im Spiel gesehen am {time}.",
+    "seen-traded": "So im Spiel gesehen am {time}, Käufe und Verkäufe seitdem eingerechnet."
+  },
   "saved": "{name} gespeichert.",
   "screenshots": {
     "title": "Screenshots",

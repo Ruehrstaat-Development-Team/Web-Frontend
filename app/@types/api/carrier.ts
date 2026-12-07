@@ -9,6 +9,26 @@ declare global {
     odyssey: boolean;
   };
 
+  /** One commodity of a carrier's market: it sells `stock` at `buyPrice` and buys `demand` at `sellPrice`. */
+  type CarrierMarketOrder = {
+    /** Journal symbol, "steel". */
+    commodity: string;
+    /** Name and category in the language of the game of the commander who opened the market. */
+    name: string;
+    category: string;
+    stock: number;
+    buyPrice: number;
+    demand: number;
+    sellPrice: number;
+  };
+
+  /** The market as a commander last opened it (`seenAt`), with trades counted until `updatedAt`. */
+  type CarrierMarket = {
+    seenAt: string;
+    updatedAt?: string;
+    orders: CarrierMarketOrder[];
+  };
+
   /**
    * `CarrierSerializer`. Public endpoints are "limited" (no `ownerId`); the stats
    * (fuel, cargo, balances) are only present for `GET /carrier/:id?full=true`.
@@ -31,6 +51,8 @@ declare global {
     balance?: number;
     reserveBalance?: number;
     availableBalance?: number;
+    /** Single carriers only, once someone opened the market with the desktop app. */
+    market?: CarrierMarket;
   };
 
   type CarrierGrouped = {

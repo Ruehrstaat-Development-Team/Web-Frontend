@@ -1,0 +1,26 @@
+{
+  "title": "Kolonisierung",
+  "label": "Frachtplaner",
+  "description": "Baustellen, an denen die Staffel baut, und wer was dafür transportiert.",
+  "stat-active": "Aktive Projekte",
+  "filter-status": "Status",
+  "status": {
+    "active": "Aktiv",
+    "complete": "Fertig",
+    "archived": "Archiviert",
+    "all": "Alle Projekte"
+  },
+  "load-failed": "Die Projekte konnten nicht geladen werden.",
+  "retry": "Erneut versuchen",
+  "empty-active": "Keine aktiven Projekte. Starte eines für die nächste Baustelle mit „Neues Projekt“.",
+  "empty": "Hier gibt es keine Projekte.",
+  "joined": "Dabei",
+  "commodities": "Waren",
+  "commodity-count": "Keine Waren | 1 Ware | {count} Waren",
+  "participants": "Teilnehmer",
+  "participant-count": "Keine Commander | 1 Commander | {count} Commander",
+  "carriers": "Träger",
+  "carrier-count": "Keine Träger | 1 Träger | {count} Träger",
+  "construction": "Bau",
+  "construction-progress": "{progress} gebaut"
+}

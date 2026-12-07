@@ -55,6 +55,10 @@
   --success: #157347;
   --warning: #b83b08;
   --amber: #c2570a;
+  /* Charts: cool for what is settled, Ruehrstaat Yellow for what is still in play. The blue
+     stays darker than the yellow so the two read apart without colour vision too. */
+  --chart-1: #2b679f;
+  --chart-2: var(--primary);
 
   --ring: #855400;
   --radius: 0rem;
@@ -161,6 +165,8 @@ html:not(.dark) [data-sidebar="sidebar"] {
   --success: #4ade80;
   --warning: #ff7235;
   --amber: #f08026;
+  --chart-1: #4a80b8;
+  --chart-2: var(--primary);
 
   --ring: #ffb400;
 
@@ -310,6 +316,8 @@ html:not(.dark) [data-sidebar="sidebar"] {
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-amber: var(--amber);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
 
   --color-ring: var(--ring);
 
@@ -422,6 +430,11 @@ html:not(.dark) [data-sidebar="sidebar"] {
 @utility hud-powerbar {
   height: 2px;
   background-color: var(--primary);
+}
+
+/* The second chart colour hatched: the same series, not yet where it is going. */
+@utility chart-2-hatch {
+  background-image: repeating-linear-gradient(135deg, var(--chart-2) 0 2px, color-mix(in oklab, var(--chart-2) 30%, transparent) 2px 5px);
 }
 
 /* ---------------------------------------------------------------------------

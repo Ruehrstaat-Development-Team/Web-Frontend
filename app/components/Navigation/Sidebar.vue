@@ -27,8 +27,8 @@
 import { useSidebar } from "@/components/ui/sidebar";
 
 const navigationItems = navigationMenu();
-const { isAdmin } = useAuth();
-const items = computed(() => navigationItems.items.filter((item) => !item.adminOnly || isAdmin.value));
+const { isAdmin, isMember } = useAuth();
+const items = computed(() => navigationItems.items.filter((item) => (!item.adminOnly || isAdmin.value) && (!item.membersOnly || isMember.value)));
 // Shown only inside the desktop app (see useDesktop).
 const desktop = useDesktop();
 const { $ts } = useI18n();

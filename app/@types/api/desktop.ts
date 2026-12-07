@@ -5,9 +5,18 @@ declare global {
 
   /** What a journal line sends to the API. */
   type DesktopAction = {
-    kind: "jump" | "cancel" | "access" | "service";
+    kind: "jump" | "cancel" | "access" | "service" | "seen" | "market" | "trade" | "transfer" | "stats" | "depot" | "cargo";
+    /** Body or system, docking access, service, commodity names or construction site. */
     target?: string;
+    /** service: activate…; trade: buy or sell; transfer: tocarrier, toship or mixed. */
     operation?: string;
+    /** trade, transfer, cargo and stats: tonnes. */
+    count?: number;
+    /** market: how many commodities the carrier sells and buys; missing for earlier lines. */
+    sells?: number;
+    buys?: number;
+    /** depot: how far the construction is, 0 to 1. */
+    progress?: number;
   };
 
   /** One journal line and what the app did with it. `raw` is the line itself. */

@@ -6,6 +6,7 @@
       "information": "Guides & Info",
       "commanders": "Commanders",
       "gallery": "Gallery",
+      "colonisation": "Colonisation",
       "admin": "Admin",
       "login": "Sign in",
       "logout": "Sign out",
@@ -57,7 +58,8 @@
   },
   "toasts": {
     "info": {
-      "restricted-site": "You don't have access to this page."
+      "restricted-site": "You don't have access to this page.",
+      "members-only": "Colonisation projects are for squadron members."
     }
   },
   "placeholder": {
@@ -183,7 +185,21 @@
     "M2001": "Image not found, or you don't have access to it.",
     "M5001": "Couldn't save the image. Try again.",
     "M5002": "Image uploads aren't enabled on this server.",
-    "M9001": "Upload limit reached for the last hour. Wait and try again later."
+    "M9001": "Upload limit reached for the last hour. Wait and try again later.",
+    "CO1001": "Invalid ID.",
+    "CO1002": "The name must be 1 to 120 characters.",
+    "CO1003": "Unknown commodity.",
+    "CO1004": "A commodity is listed twice.",
+    "CO1005": "Unknown project status.",
+    "CO1006": "Pick a construction site or list the required commodities.",
+    "CO2001": "This project no longer exists.",
+    "CO2002": "Nobody has docked at this construction site with the desktop app yet.",
+    "CO2003": "This carrier no longer exists.",
+    "CO4001": "Colonisation projects are for squadron members.",
+    "CO4002": "Only the project's creator and staff can change it.",
+    "CO4003": "Only the carrier's owner can add it; the owner, admins and the project's creator can remove it.",
+    "CO4004": "Too many updates. Try again in a minute.",
+    "CO5001": "Colonisation request failed. Try again."
   },
   "reauth": {
     "label": "Security check",
@@ -398,7 +414,7 @@
       "commander": "Playing as",
       "file": "File",
       "folder": "Folder",
-      "commander-mismatch": "The game runs as CMDR {name}, not the linked commander. Events of carriers you don't own are refused.",
+      "commander-mismatch": "The game runs as CMDR {name}, not the linked commander. Its carrier events are sent with your account.",
       "sent": "Sent",
       "queued": "Waiting",
       "rejected": "Refused",
@@ -456,7 +472,7 @@
       "empty-filter": "Nothing matches this filter.",
       "status": {
         "history": "Earlier",
-        "ignored": "Not sent",
+        "ignored": "Ignored",
         "skipped": "Skipped",
         "queued": "Waiting",
         "sent": "Sent",
@@ -470,15 +486,32 @@
         "not-a-service": "not a carrier service",
         "no-service-change": "no service change",
         "unreadable": "unreadable line",
+        "unknown-carrier": "not a Ruehrstaat carrier",
+        "market-gone": "replaced by a later market visit",
+        "cargo-gone": "Cargo.json no longer shows the ship",
+        "unchanged": "same as last sent",
+        "not-at-carrier": "not docked at a carrier",
         "retrying": "retrying",
-        "forbidden": "not your carrier",
+        "forbidden": "not allowed for this account",
         "refused": "refused by the API"
       },
       "actions": {
         "jump": "Jump to {target}",
         "cancel": "Jump cancelled",
         "access": "Docking: {target}",
-        "service": "{target}: {operation}"
+        "service": "{target}: {operation}",
+        "seen": "Seen at {target}",
+        "market": "Market: {sells} for sale, {buys} wanted",
+        "market-opened": "Market opened",
+        "bought": "Bought {count} t {target}",
+        "sold": "Sold {count} t {target}",
+        "transfer-tocarrier": "{count} t to the carrier: {target}",
+        "transfer-toship": "{count} t to the ship: {target}",
+        "transfer-mixed": "{count} t moved: {target}",
+        "stats": "Carrier hold: {count} t",
+        "depot": "Construction site {target}: {progress}",
+        "depot-unnamed": "Construction site: {progress}",
+        "cargo": "Ship cargo: {count} t"
       },
       "access": {
         "all": "everyone",
@@ -498,5 +531,80 @@
       "detail": "Answer",
       "file": "File"
     }
+  },
+  "commodity": {
+    "category": {
+      "chemicals": "Chemicals",
+      "consumer-items": "Consumer Items",
+      "foods": "Foods",
+      "industrial-materials": "Industrial Materials",
+      "legal-drugs": "Legal Drugs",
+      "machinery": "Machinery",
+      "medicines": "Medicines",
+      "metals": "Metals",
+      "minerals": "Minerals",
+      "slavery": "Slavery",
+      "technology": "Technology",
+      "textiles": "Textiles",
+      "waste": "Waste",
+      "weapons": "Weapons",
+      "salvage": "Salvage",
+      "nonmarketable": "Limpets"
+    }
+  },
+  "colonisation": {
+    "provided": "Handed in",
+    "on-carriers": "On carriers",
+    "in-ships": "In ships",
+    "to-buy": "Still to buy",
+    "required": "Required",
+    "covered": "Covered",
+    "surplus": "{count} t more than needed",
+    "bar-label": "{name}: {provided} of {required} t handed in, {carriers} t on carriers, {ships} t in ships",
+    "count": {
+      "title": "Count the hold",
+      "label": "Carrier cargo",
+      "description": "Enter what {name} holds now, as carrier management shows it. From then on, purchases, sales and transfers at the carrier that anyone's desktop app reports change these numbers.",
+      "whole-hold": "This is the whole hold: everything not listed is 0 t",
+      "whole-hold-hint": "Leave this off to correct single commodities only.",
+      "search": "Find a commodity",
+      "add": "Add",
+      "prefilled": "Filled in from the last count, or from what the market lists for sale.",
+      "save": "Save count",
+      "saved": "Hold of {name} counted.",
+      "empty": "No commodities listed.",
+      "remove": "Remove {name}"
+    },
+    "whole-tonnes": "Enter whole tonnes, 0 or more.",
+    "also-in": "Also in {projects}",
+    "project": {
+      "label": "Colonisation project",
+      "create": "New project",
+      "edit": "Edit project",
+      "description": "A project tracks one construction site: what it needs, and who carries how much of it.",
+      "from-site": "Seen construction site",
+      "by-hand": "Enter by hand",
+      "from-site-hint": "Sites appear here once someone docks at them with the desktop app. Their numbers then follow the game.",
+      "by-hand-hint": "For a site nobody has docked at with the app yet. Link the site later and the game's numbers take over.",
+      "no-sites": "No construction site seen yet. Dock at one with the desktop app running, or enter the requirements by hand.",
+      "site-commodities": "No commodities | 1 commodity | {count} commodities",
+      "name": "Name",
+      "system": "System",
+      "pick-site": "Pick a construction site.",
+      "requirements-needed": "List at least one commodity with 1 t or more.",
+      "name-needed": "Give the project a name."
+    }
+  },
+  "cargo": {
+    "title": "Cargo",
+    "not-counted": "The owner hasn't counted this carrier's hold yet. Until then the website only knows what the market lists for sale.",
+    "not-counted-owner": "Count the hold once; after that, trades and transfers at the carrier keep it up to date.",
+    "count": "Count hold",
+    "counted": "Hold counted on {time}; changed by trades and transfers since.",
+    "show-all": "Show all commodities",
+    "show-held": "Show held commodities only",
+    "empty": "Nothing in the hold.",
+    "tracked": "Tracked {tracked} t of {total} t stored",
+    "tracked-hint": "The total comes from carrier management in the game ({time}). Cargo nobody counted shows up as the difference."
   }
 }

@@ -1,4 +1,4 @@
-import { LucideArrowLeftRight, LucideFileArchive, LucideHome, LucideImages, LucideRocket, LucideShieldUser, LucideUsers } from "@lucide/vue";
+import { LucideArrowLeftRight, LucideConstruction, LucideFileArchive, LucideHome, LucideImages, LucideRocket, LucideShieldUser, LucideUsers } from "@lucide/vue";
 
 export default () => {
   const items: SidebarMenuItem[] = [
@@ -31,6 +31,13 @@ export default () => {
       icon: LucideImages,
       location: { name: "gallery" },
       urlCompare: "gallery",
+    },
+    {
+      title: "layout-default.menu.colonisation",
+      icon: LucideConstruction,
+      location: { name: "colonisation" },
+      urlCompare: "colonisation",
+      membersOnly: true,
     },
     {
       title: "layout-default.menu.admin",

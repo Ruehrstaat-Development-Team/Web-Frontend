@@ -1,0 +1,26 @@
+{
+  "title": "Colonisation",
+  "label": "Freight planner",
+  "description": "Construction sites the squadron is building, and who carries what for them.",
+  "stat-active": "Active projects",
+  "filter-status": "Status",
+  "status": {
+    "active": "Active",
+    "complete": "Complete",
+    "archived": "Archived",
+    "all": "All projects"
+  },
+  "load-failed": "Couldn't load the projects.",
+  "retry": "Try again",
+  "empty-active": "No active projects. Start one for the next construction site with \"New project\".",
+  "empty": "No projects here.",
+  "joined": "Joined",
+  "commodities": "Commodities",
+  "commodity-count": "No commodities | 1 commodity | {count} commodities",
+  "participants": "Participants",
+  "participant-count": "No commanders | 1 commander | {count} commanders",
+  "carriers": "Carriers",
+  "carrier-count": "No carriers | 1 carrier | {count} carriers",
+  "construction": "Construction",
+  "construction-progress": "{progress} built"
+}

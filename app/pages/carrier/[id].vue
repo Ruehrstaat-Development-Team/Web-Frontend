@@ -74,6 +74,9 @@
           </div>
           <p v-else class="text-sm text-muted-foreground">{{ $t("no-services") }}</p>
         </HudPanel>
+
+        <CarrierMarket :market="carrier.market" />
+        <CarrierCargo v-if="isMember" :carrier-id="carrier.id" :carrier-name="carrier.name" />
       </div>
 
       <!-- Telemetry: only in full carriers (owner/admin) -->
@@ -116,7 +119,7 @@ const { $api } = useNuxtApp();
 const { $ts } = useI18n();
 const route = useRoute();
 const carrierApi = carrierRepository($api);
-const { user, isLoggedIn, isAdmin, ready } = useAuth();
+const { user, isLoggedIn, isAdmin, isMember, ready } = useAuth();
 const { message } = useApiError();
 
 const carrierId = computed(() => String(route.params.id));

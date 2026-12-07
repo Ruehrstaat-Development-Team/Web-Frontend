@@ -6,6 +6,7 @@
       "information": "Guides & Infos",
       "commanders": "Commander",
       "gallery": "Galerie",
+      "colonisation": "Kolonisierung",
       "admin": "Admin",
       "login": "Anmelden",
       "logout": "Abmelden",
@@ -57,7 +58,8 @@
   },
   "toasts": {
     "info": {
-      "restricted-site": "Du hast keinen Zugriff auf diese Seite."
+      "restricted-site": "Du hast keinen Zugriff auf diese Seite.",
+      "members-only": "Kolonisierungsprojekte sind für Staffelmitglieder."
     }
   },
   "placeholder": {
@@ -183,7 +185,21 @@
     "M2001": "Dieses Bild existiert nicht, oder du hast keinen Zugriff darauf.",
     "M5001": "Das Bild konnte nicht gespeichert werden. Versuch es erneut.",
     "M5002": "Bild-Uploads sind auf diesem Server nicht eingerichtet.",
-    "M9001": "Du hast das Upload-Limit für diese Stunde erreicht. Versuch es später erneut."
+    "M9001": "Du hast das Upload-Limit für diese Stunde erreicht. Versuch es später erneut.",
+    "CO1001": "Ungültige ID.",
+    "CO1002": "Der Name muss 1 bis 120 Zeichen lang sein.",
+    "CO1003": "Unbekannte Ware.",
+    "CO1004": "Eine Ware ist doppelt aufgeführt.",
+    "CO1005": "Unbekannter Projektstatus.",
+    "CO1006": "Wähle eine Baustelle oder liste die benötigten Waren auf.",
+    "CO2001": "Dieses Projekt gibt es nicht mehr.",
+    "CO2002": "An dieser Baustelle hat noch niemand mit der Desktop-App angedockt.",
+    "CO2003": "Diesen Träger gibt es nicht mehr.",
+    "CO4001": "Kolonisierungsprojekte sind für Staffelmitglieder.",
+    "CO4002": "Nur der Ersteller des Projekts und das Team können es ändern.",
+    "CO4003": "Nur der Besitzer kann den Träger hinzufügen; Besitzer, Admins und der Ersteller des Projekts können ihn entfernen.",
+    "CO4004": "Zu viele Aktualisierungen. Versuch es in einer Minute erneut.",
+    "CO5001": "Kolonisierungsanfrage fehlgeschlagen. Versuch es erneut."
   },
   "reauth": {
     "label": "Sicherheitsprüfung",
@@ -398,7 +414,7 @@
       "commander": "Spielt als",
       "file": "Datei",
       "folder": "Ordner",
-      "commander-mismatch": "Das Spiel läuft als CMDR {name}, nicht als verknüpfter Commander. Ereignisse fremder Träger werden abgelehnt.",
+      "commander-mismatch": "Das Spiel läuft als CMDR {name}, nicht als verknüpfter Commander. Seine Träger-Ereignisse werden mit deinem Konto gesendet.",
       "sent": "Gesendet",
       "queued": "Wartend",
       "rejected": "Abgelehnt",
@@ -456,7 +472,7 @@
       "empty-filter": "Nichts passt zu diesem Filter.",
       "status": {
         "history": "Früher",
-        "ignored": "Nicht gesendet",
+        "ignored": "Ignoriert",
         "skipped": "Übersprungen",
         "queued": "Wartend",
         "sent": "Gesendet",
@@ -470,15 +486,32 @@
         "not-a-service": "kein Träger-Dienst",
         "no-service-change": "keine Dienständerung",
         "unreadable": "unlesbare Zeile",
+        "unknown-carrier": "kein Ruehrstaat-Träger",
+        "market-gone": "durch späteren Marktbesuch ersetzt",
+        "cargo-gone": "Cargo.json zeigt das Schiff nicht mehr",
+        "unchanged": "wie zuletzt gesendet",
+        "not-at-carrier": "nicht an einem Träger angedockt",
         "retrying": "neuer Versuch",
-        "forbidden": "nicht dein Träger",
+        "forbidden": "für dieses Konto nicht erlaubt",
         "refused": "von der API abgelehnt"
       },
       "actions": {
         "jump": "Sprung nach {target}",
         "cancel": "Sprung abgebrochen",
         "access": "Andocken: {target}",
-        "service": "{target}: {operation}"
+        "service": "{target}: {operation}",
+        "seen": "Gesichtet bei {target}",
+        "market": "Markt: {sells} im Verkauf, {buys} gesucht",
+        "market-opened": "Markt geöffnet",
+        "bought": "{count} t {target} gekauft",
+        "sold": "{count} t {target} verkauft",
+        "transfer-tocarrier": "{count} t zum Träger: {target}",
+        "transfer-toship": "{count} t zum Schiff: {target}",
+        "transfer-mixed": "{count} t umgeladen: {target}",
+        "stats": "Frachtraum des Trägers: {count} t",
+        "depot": "Baustelle {target}: {progress}",
+        "depot-unnamed": "Baustelle: {progress}",
+        "cargo": "Schiffsfracht: {count} t"
       },
       "access": {
         "all": "alle",
@@ -498,5 +531,80 @@
       "detail": "Antwort",
       "file": "Datei"
     }
+  },
+  "commodity": {
+    "category": {
+      "chemicals": "Chemikalien",
+      "consumer-items": "Konsumgüter",
+      "foods": "Nahrungsmittel",
+      "industrial-materials": "Industriematerialien",
+      "legal-drugs": "Legale Drogen",
+      "machinery": "Maschinen",
+      "medicines": "Medikamente",
+      "metals": "Metalle",
+      "minerals": "Mineralien",
+      "slavery": "Sklaverei",
+      "technology": "Technologie",
+      "textiles": "Textilien",
+      "waste": "Abfall",
+      "weapons": "Waffen",
+      "salvage": "Bergungsgut",
+      "nonmarketable": "Drohnen"
+    }
+  },
+  "colonisation": {
+    "provided": "Abgeliefert",
+    "on-carriers": "Auf Trägern",
+    "in-ships": "In Schiffen",
+    "to-buy": "Noch zu kaufen",
+    "required": "Benötigt",
+    "covered": "Gedeckt",
+    "surplus": "{count} t mehr als nötig",
+    "bar-label": "{name}: {provided} von {required} t abgeliefert, {carriers} t auf Trägern, {ships} t in Schiffen",
+    "count": {
+      "title": "Frachtraum zählen",
+      "label": "Trägerfracht",
+      "description": "Trage ein, was {name} gerade geladen hat, wie es die Trägerverwaltung zeigt. Danach ändern Käufe, Verkäufe und Umladungen am Träger, die eine Desktop-App meldet, diese Zahlen.",
+      "whole-hold": "Das ist der ganze Frachtraum: alles nicht Aufgeführte ist 0 t",
+      "whole-hold-hint": "Lass das aus, um nur einzelne Waren zu korrigieren.",
+      "search": "Ware suchen",
+      "add": "Hinzufügen",
+      "prefilled": "Aus der letzten Zählung übernommen, oder aus dem, was der Markt zum Verkauf anbietet.",
+      "save": "Zählung speichern",
+      "saved": "Frachtraum von {name} gezählt.",
+      "empty": "Keine Waren aufgeführt.",
+      "remove": "{name} entfernen"
+    },
+    "whole-tonnes": "Gib ganze Tonnen ein, 0 oder mehr.",
+    "also-in": "Auch in {projects}",
+    "project": {
+      "label": "Kolonisierungsprojekt",
+      "create": "Neues Projekt",
+      "edit": "Projekt bearbeiten",
+      "description": "Ein Projekt verfolgt eine Baustelle: was sie braucht und wer wie viel davon transportiert.",
+      "from-site": "Gesichtete Baustelle",
+      "by-hand": "Von Hand eingeben",
+      "from-site-hint": "Baustellen erscheinen hier, sobald jemand mit der Desktop-App dort andockt. Ihre Zahlen folgen dann dem Spiel.",
+      "by-hand-hint": "Für eine Baustelle, an der noch niemand mit der App angedockt hat. Verknüpfe die Baustelle später, dann übernehmen die Zahlen des Spiels.",
+      "no-sites": "Noch keine Baustelle gesichtet. Docke mit laufender Desktop-App an einer an, oder gib den Bedarf von Hand ein.",
+      "site-commodities": "Keine Waren | 1 Ware | {count} Waren",
+      "name": "Name",
+      "system": "System",
+      "pick-site": "Wähle eine Baustelle.",
+      "requirements-needed": "Liste mindestens eine Ware mit 1 t oder mehr auf.",
+      "name-needed": "Gib dem Projekt einen Namen."
+    }
+  },
+  "cargo": {
+    "title": "Fracht",
+    "not-counted": "Der Besitzer hat den Frachtraum dieses Trägers noch nicht gezählt. Bis dahin kennt die Website nur, was der Markt zum Verkauf anbietet.",
+    "not-counted-owner": "Zähle den Frachtraum einmal; danach halten Käufe, Verkäufe und Umladungen am Träger ihn aktuell.",
+    "count": "Frachtraum zählen",
+    "counted": "Frachtraum gezählt am {time}; seitdem durch Handel und Umladungen geändert.",
+    "show-all": "Alle Waren zeigen",
+    "show-held": "Nur geladene Waren zeigen",
+    "empty": "Der Frachtraum ist leer.",
+    "tracked": "{tracked} t von {total} t erfasst",
+    "tracked-hint": "Die Gesamtmenge stammt aus der Trägerverwaltung im Spiel ({time}). Ungezählte Fracht ist der Unterschied."
   }
 }

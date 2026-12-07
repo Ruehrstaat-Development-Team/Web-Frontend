@@ -9,6 +9,8 @@ declare global {
     children?: SidebarMenuItem[];
     /** Only shown to admins. */
     adminOnly?: boolean;
+    /** Only shown to squadron members and staff. */
+    membersOnly?: boolean;
   };
 
   export type NavigationLocation = {

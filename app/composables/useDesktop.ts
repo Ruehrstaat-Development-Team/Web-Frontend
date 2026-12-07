@@ -86,36 +86,19 @@ function createDesktop() {
     });
     if (!response.ok || !response.body) throw new DesktopBridgeError(response.status, "stream refused");
 
-    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-    let buffer = "";
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) return;
-      buffer += value;
-      let end: number;
-      while ((end = buffer.indexOf("\n\n")) >= 0) {
-        const block = buffer.slice(0, end);
-        buffer = buffer.slice(end + 2);
-        let event = "message";
-        let data = "";
-        for (const line of block.split("\n")) {
-          if (line.startsWith("event: ")) event = line.slice(7);
-          else if (line.startsWith("data: ")) data += line.slice(6);
-        }
-        if (!data) continue;
-        const payload = JSON.parse(data);
-        if (event === "status") {
-          status.value = payload as DesktopStatus;
-        } else if (event === "entry" || event === "update") {
-          merge([payload as DesktopLogEntry]);
-        } else if (event === "hello") {
-          // Subscribed: now fetch what was written before, so nothing falls in between.
-          connection.value = "live";
-          retryDelay = 1000;
-          await catchUp();
-        }
+    await readServerSentEvents(response.body, async ({ event, data }) => {
+      const payload = JSON.parse(data);
+      if (event === "status") {
+        status.value = payload as DesktopStatus;
+      } else if (event === "entry" || event === "update") {
+        merge([payload as DesktopLogEntry]);
+      } else if (event === "hello") {
+        // Subscribed: now fetch what was written before, so nothing falls in between.
+        connection.value = "live";
+        retryDelay = 1000;
+        await catchUp();
       }
-    }
+    });
   }
 
   async function run() {

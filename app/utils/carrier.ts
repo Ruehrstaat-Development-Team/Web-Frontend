@@ -88,3 +88,8 @@ export function carrierUpdateBody(original: Carrier, values: CarrierFormValues, 
 export function sortServices<T extends CarrierService>(services: T[]): T[] {
   return [...services].sort((a, b) => Number(a.odyssey) - Number(b.odyssey) || a.label.localeCompare(b.label));
 }
+
+/** i18n key of a commodity category as the game names it ("Industrial Materials" → `commodity.category.industrial-materials`). */
+export function commodityCategoryKey(category: string): string {
+  return `commodity.category.${category.trim().toLowerCase().replace(/\s+/g, "-")}`;
+}

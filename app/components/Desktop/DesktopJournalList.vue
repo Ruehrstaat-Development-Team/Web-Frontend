@@ -86,7 +86,7 @@ import { cn } from "@/lib/utils";
 
 const props = defineProps<{ entries: DeepReadonly<DesktopLogEntry[]> }>();
 
-const { $ts, $has, $getLocale } = useI18n();
+const { $ts, $tn, $has, $getLocale } = useI18n();
 
 type Filter = "carrier" | "problems" | "all";
 const filters: Filter[] = ["carrier", "problems", "all"];
@@ -159,11 +159,30 @@ function describe(action: DeepReadonly<DesktopAction>): string {
       return $ts("desktop.journal.actions.access", { target: term("access", action.target) });
     case "service":
       return $ts("desktop.journal.actions.service", { target: action.target ?? "", operation: term("operations", action.operation) });
+    case "seen":
+      return $ts("desktop.journal.actions.seen", { target: action.target ?? "" });
+    case "market":
+      return action.sells === undefined && action.buys === undefined
+        ? $ts("desktop.journal.actions.market-opened")
+        : $ts("desktop.journal.actions.market", { sells: action.sells ?? 0, buys: action.buys ?? 0 });
+    case "trade":
+      return $ts(action.operation === "sell" ? "desktop.journal.actions.sold" : "desktop.journal.actions.bought", { count: $tn(action.count ?? 0), target: action.target ?? "" });
+    case "transfer":
+      return $ts(`desktop.journal.actions.transfer-${action.operation ?? "mixed"}`, { count: $tn(action.count ?? 0), target: action.target ?? "" });
+    case "stats":
+      return $ts("desktop.journal.actions.stats", { count: $tn(action.count ?? 0) });
+    case "cargo":
+      return $ts("desktop.journal.actions.cargo", { count: $tn(action.count ?? 0) });
+    case "depot": {
+      const progress = percentFormat.value.format(action.progress ?? 0);
+      return action.target ? $ts("desktop.journal.actions.depot", { target: action.target, progress }) : $ts("desktop.journal.actions.depot-unnamed", { progress });
+    }
     default:
       return action.kind;
   }
 }
 
+const percentFormat = computed(() => new Intl.NumberFormat($getLocale(), { style: "percent", maximumFractionDigits: 1 }));
 const timeFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
 const dateTimeFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { dateStyle: "medium", timeStyle: "medium" }));
 

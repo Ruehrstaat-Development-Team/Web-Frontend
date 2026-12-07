@@ -15,6 +15,19 @@
   "load-failed": "Couldn't load this carrier",
   "retry": "Try again",
   "saved": "{name} saved.",
+  "market": {
+    "title": "Commodity market",
+    "unseen": "Nobody has opened this carrier's market with the desktop app yet.",
+    "sells": "Sells",
+    "buys": "Buys",
+    "stock": "In stock",
+    "demand": "Wanted",
+    "price": "Price",
+    "no-orders": "No buy or sell orders.",
+    "sold-out": "Sold out:",
+    "seen": "As seen in the game on {time}.",
+    "seen-traded": "As seen in the game on {time}, with purchases and sales counted since."
+  },
   "screenshots": {
     "title": "Screenshots",
     "all": "View all in gallery",
