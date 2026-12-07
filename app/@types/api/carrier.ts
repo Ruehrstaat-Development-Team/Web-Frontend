@@ -51,7 +51,13 @@ declare global {
     balance?: number;
     reserveBalance?: number;
     availableBalance?: number;
-    /** Journal times the fuel and the balances are from, once a commander's desktop app reported them. */
+    /** The rest of the owner's carrier management space usage (t), once their desktop app reported it. */
+    servicesSpace?: number;
+    shipPacksSpace?: number;
+    modulePacksSpace?: number;
+    cargoReserved?: number;
+    /** Journal times of the space usage, the fuel and the balances, once a commander's desktop app reported them. */
+    cargoSince?: string;
     fuelSince?: string;
     financeSince?: string;
     /** Single carriers only, once someone opened the market with the desktop app. */

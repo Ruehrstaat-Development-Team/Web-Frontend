@@ -88,11 +88,7 @@
             <p class="text-xs text-muted-foreground">{{ $t("fuel-hint") }}</p>
             <p v-if="carrier.fuelSince" class="text-xs text-muted-foreground">{{ $t("journal-time", { time: journalTime(carrier.fuelSince) }) }}</p>
           </div>
-          <div class="grid gap-2">
-            <p class="hud-label text-muted-foreground">{{ $t("carrier.fields.cargo") }}</p>
-            <DefaultProgressData :progress="percentOf(carrier.cargoUsed, carrier.cargoSpace)" :data-string="`${$tn(carrier.cargoUsed)} / ${$tn(carrier.cargoSpace)} t`" />
-            <p class="text-xs text-muted-foreground">{{ $t("cargo-hint") }}</p>
-          </div>
+          <CarrierCapacity :carrier="carrier" :since="carrier.cargoSince ? journalTime(carrier.cargoSince) : undefined" />
           <HudDivider>{{ $t("finances") }}</HudDivider>
           <div class="grid gap-3">
             <div class="grid gap-5 sm:grid-cols-3 @4xl/main:grid-cols-1 @7xl/main:grid-cols-3">
