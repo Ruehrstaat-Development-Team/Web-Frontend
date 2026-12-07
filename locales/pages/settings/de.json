@@ -3,6 +3,7 @@
   "label": "Konto",
   "description": "Ändere deinen CMDR-Namen, deine Anmeldemethoden, Sprache und Design.",
   "groups": {
+    "desktop": "Dieser Computer",
     "account": "Konto",
     "security": "Sicherheit",
     "interface": "Darstellung & Sprache"

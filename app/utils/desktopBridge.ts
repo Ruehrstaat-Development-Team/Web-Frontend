@@ -19,11 +19,13 @@ export function readDesktopBridge(): DesktopBridge | null {
   }
 }
 
-/** An error answer from the bridge. */
+/** An error answer from the bridge. `reason` and `dir` come with errors the site explains. */
 export class DesktopBridgeError extends Error {
   constructor(
     readonly status: number,
-    message: string
+    message: string,
+    readonly reason?: string,
+    readonly dir?: string
   ) {
     super(message);
     this.name = "DesktopBridgeError";

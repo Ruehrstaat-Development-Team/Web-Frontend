@@ -1,7 +1,7 @@
 <template>
   <SidebarMenu>
     <NavigationSidebarMenuItemCollapsible :item="selectedItem" v-if="selectedItem.children" />
-    <NavigationSidebarMenuItemStatic :item="selectedItem" v-else />
+    <NavigationSidebarMenuItemStatic :item="selectedItem" :detail="detail" v-else />
   </SidebarMenu>
 </template>
 
@@ -10,6 +10,10 @@ defineProps({
   selectedItem: {
     type: Object as PropType<SidebarMenuItem>,
     required: true,
+  },
+  detail: {
+    type: String,
+    default: undefined,
   },
 });
 </script>

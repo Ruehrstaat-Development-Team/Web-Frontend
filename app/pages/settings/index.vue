@@ -14,6 +14,7 @@
 
 <script lang="ts" setup>
 import {
+  PageSettingsDesktop,
   PageSettingsDiscord,
   PageSettingsEmail,
   PageSettingsPasskeys,
@@ -36,9 +37,13 @@ useHead({
   meta: [{ name: "description", content: () => $ts("description") }],
 });
 
-const groups = [
+const desktop = useDesktop();
+
+const groups = computed(() => [
+  // First inside the desktop app: there they are what this page is opened for, and nowhere else.
+  ...(desktop.inApp.value ? [{ id: "desktop", panels: [PageSettingsDesktop] }] : []),
   { id: "account", code: "01", panels: [PageSettingsProfile, PageSettingsEmail, PageSettingsPassword] },
   { id: "security", code: "02", panels: [PageSettingsTwoFactor, PageSettingsPasskeys, PageSettingsDiscord, PageSettingsSessions] },
   { id: "interface", code: "03", panels: [PageSettingsPreferences] },
-];
+]);
 </script>

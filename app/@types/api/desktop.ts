@@ -49,7 +49,17 @@ declare global {
       rejected: number;
       failed: number;
     };
+    /** Where the journal folder comes from. Missing in app versions without the setting. */
+    journalFolder?: {
+      /** auto: the usual place; chosen: picked on this website; env: RST_JOURNAL_DIR, fixed. */
+      source: "auto" | "chosen" | "env";
+      /** The folder can be worked out from the game's program file (Linux; not Windows). */
+      fromGame: boolean;
+    };
   };
+
+  /** Why the app didn't take a journal folder (bridge answer 422). */
+  type DesktopFolderReason = "unknown-install" | "missing" | "no-journal" | "env" | "busy";
 
   /** A desktop app signed in to the account (GET /auth/devices). */
   type DesktopDevice = {

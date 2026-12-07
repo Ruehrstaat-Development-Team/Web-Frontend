@@ -1,7 +1,8 @@
 <template>
   <HudPanel :title="$ts('desktop.status.title')" :icon="LucideMonitorCog" rail>
-    <div class="grid gap-5">
-      <section class="grid gap-2">
+    <!-- grid-cols-1 lets the column shrink to the panel: an implicit column would grow to the longest unbreakable text. -->
+    <div class="@container/status grid grid-cols-1 gap-5">
+      <section class="grid grid-cols-1 gap-2">
         <HudSectionLabel as="h3">{{ $t("desktop.status.account") }}</HudSectionLabel>
         <template v-if="status.linked">
           <p class="text-sm">
@@ -24,29 +25,27 @@
 
       <HudDivider />
 
-      <section class="grid gap-3">
+      <section class="grid grid-cols-1 gap-3">
         <HudSectionLabel as="h3">{{ $t("desktop.status.journal") }}</HudSectionLabel>
-        <HudAlert v-if="status.journal.error" variant="error">
-          {{ status.journal.dir ? $t("desktop.status.journal-error", { dir: status.journal.dir }) : $t("desktop.status.journal-missing") }}
-        </HudAlert>
-        <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
-          <template v-if="status.journal.commander">
-            <dt class="text-muted-foreground">{{ $t("desktop.status.commander") }}</dt>
-            <dd class="truncate font-medium">CMDR {{ status.journal.commander }}</dd>
-          </template>
-          <template v-if="status.journal.file">
-            <dt class="text-muted-foreground">{{ $t("desktop.status.file") }}</dt>
-            <dd class="hud-readout truncate text-xs" :title="status.journal.file">{{ status.journal.file }}</dd>
-          </template>
-          <template v-if="status.journal.dir">
-            <dt class="text-muted-foreground">{{ $t("desktop.status.folder") }}</dt>
-            <dd class="hud-readout truncate text-xs" :title="status.journal.dir">{{ status.journal.dir }}</dd>
-          </template>
+        <dl v-if="status.journal.commander" class="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 text-sm">
+          <dt class="text-muted-foreground">{{ $t("desktop.status.commander") }}</dt>
+          <dd class="truncate font-medium">CMDR {{ status.journal.commander }}</dd>
         </dl>
         <p v-if="commanderMismatch" class="text-xs text-warning">{{ $t("desktop.status.commander-mismatch", { name: status.journal.commander }) }}</p>
+        <HudAlert v-if="status.journal.error" variant="error">
+          {{ $t(journalProblem) }}
+          <i18n-link v-if="folderInSettings" :to="{ name: 'settings' }" :class="cn(buttonVariants({ variant: 'link' }), 'block h-auto p-0')">
+            {{ $t("desktop.status.choose-in-settings") }}
+          </i18n-link>
+        </HudAlert>
+        <p v-if="status.linked && !status.uploading" class="text-xs text-warning">
+          {{ $t("desktop.status.paused") }}
+          <i18n-link :to="{ name: 'settings' }" class="font-medium underline underline-offset-2 hover:text-foreground">{{ $t("desktop.status.resume-in-settings") }}</i18n-link>
+        </p>
       </section>
 
-      <div class="grid grid-cols-4 gap-3">
+      <!-- Two by two in the narrow panel: "Fehlgeschlagen" doesn't fit a quarter of it. -->
+      <div class="grid grid-cols-2 gap-x-3 gap-y-4 @sm/status:grid-cols-4">
         <HudStat :label="$ts('desktop.status.sent')" :value="status.journal.sent" size="sm" tone="success" />
         <HudStat :label="$ts('desktop.status.queued')" :value="status.journal.queued" size="sm" />
         <HudStat :label="$ts('desktop.status.rejected')" :value="status.journal.rejected" size="sm" :tone="status.journal.rejected ? 'warning' : 'default'" />
@@ -55,49 +54,45 @@
 
       <HudDivider />
 
-      <button
-        type="button"
-        role="switch"
-        :aria-checked="status.uploading"
-        :disabled="busy"
-        class="flex cursor-pointer items-center justify-between gap-4 border border-border px-4 py-3 text-left transition-colors hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-60"
-        @click="toggleUploading"
-      >
-        <span>
-          <span class="block text-sm font-medium">{{ $t("desktop.status.uploading") }}</span>
-          <span class="block text-xs text-muted-foreground">{{ $t(status.uploading ? "desktop.status.uploading-on" : "desktop.status.uploading-off") }}</span>
-        </span>
-        <span :class="['relative h-5 w-9 shrink-0 border transition-colors', status.uploading ? 'border-primary bg-primary/30' : 'border-border bg-muted']" aria-hidden="true">
-          <span :class="['absolute top-0.5 size-3.5 transition-all', status.uploading ? 'left-[1.1rem] bg-highlight' : 'left-0.5 bg-muted-foreground']" />
-        </span>
-      </button>
-
-      <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
-        <dt>{{ $t("desktop.status.device") }}</dt>
-        <dd class="truncate text-foreground">{{ status.deviceName }}</dd>
-        <dt>{{ $t("desktop.status.credential") }}</dt>
-        <dd :class="status.secretStore === 'file' ? 'text-warning' : 'text-foreground'">
-          {{ $t(status.secretStore === "file" ? "desktop.status.credential-file" : "desktop.status.credential-keyring") }}
-        </dd>
-        <dt>{{ $t("desktop.status.version") }}</dt>
-        <dd class="hud-readout text-foreground">{{ status.version }} · {{ status.os }}</dd>
-      </dl>
-
       <HudAlert v-if="error" variant="error">{{ error }}</HudAlert>
 
-      <div v-if="status.linked" class="flex flex-wrap gap-2">
-        <template v-if="confirming">
-          <Button type="button" variant="ghost" size="sm" :disabled="busy" @click="confirming = false">{{ $t("common.cancel") }}</Button>
-          <Button type="button" variant="destructive" size="sm" :disabled="busy" @click="unlink">
-            <LucideLoaderCircle v-if="busy" class="animate-spin" aria-hidden="true" />
-            {{ $t("desktop.status.unlink-confirm") }}
-          </Button>
-        </template>
-        <Button v-else type="button" variant="outline" size="sm" @click="confirming = true">
-          <LucideUnlink aria-hidden="true" />
-          {{ $t("desktop.status.unlink") }}
-        </Button>
-      </div>
+      <Collapsible v-model:open="debugOpen" class="grid grid-cols-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <template v-if="status.linked">
+            <template v-if="confirming">
+              <Button type="button" variant="ghost" size="sm" :disabled="busy" @click="confirming = false">{{ $t("common.cancel") }}</Button>
+              <Button type="button" variant="destructive" size="sm" :disabled="busy" @click="unlink">
+                <LucideLoaderCircle v-if="busy" class="animate-spin" aria-hidden="true" />
+                {{ $t("desktop.status.unlink-confirm") }}
+              </Button>
+            </template>
+            <Button v-else type="button" variant="outline" size="sm" @click="confirming = true">
+              <LucideUnlink aria-hidden="true" />
+              {{ $t("desktop.status.unlink") }}
+            </Button>
+          </template>
+          <CollapsibleTrigger
+            class="ml-auto inline-flex cursor-pointer items-center gap-1 px-1 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          >
+            {{ $t("desktop.status.debug") }}
+            <LucideChevronDown class="size-3.5 transition-transform" :class="debugOpen && 'rotate-180'" aria-hidden="true" />
+          </CollapsibleTrigger>
+        </div>
+        <CollapsibleContent>
+          <dl class="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+            <template v-if="status.journal.file">
+              <dt>{{ $t("desktop.status.file") }}</dt>
+              <dd class="hud-readout truncate text-foreground" :title="status.journal.file">{{ status.journal.file }}</dd>
+            </template>
+            <dt>{{ $t("desktop.status.device") }}</dt>
+            <dd class="truncate text-foreground">{{ status.deviceName }}</dd>
+            <dt>{{ $t("desktop.status.credential") }}</dt>
+            <dd :class="status.secretStore === 'file' ? 'text-warning' : 'text-foreground'">
+              {{ $t(status.secretStore === "file" ? "desktop.status.credential-file" : "desktop.status.credential-keyring") }}
+            </dd>
+          </dl>
+        </CollapsibleContent>
+      </Collapsible>
     </div>
   </HudPanel>
 </template>
@@ -116,12 +111,21 @@ const { $ts } = useI18n();
 
 const busy = ref(false);
 const confirming = ref(false);
+const debugOpen = ref(false);
 const error = ref<string | null>(null);
 
 const commanderMismatch = computed(() => {
   const linked = props.status.user?.cmdrName;
   const playing = props.status.journal.commander;
   return !!linked && !!playing && linked.toLowerCase() !== playing.toLowerCase();
+});
+
+// The folder is chosen in the settings, unless the app was started with RST_JOURNAL_DIR or is too old to choose one.
+const folderInSettings = computed(() => !!props.status.journalFolder && props.status.journalFolder.source !== "env");
+
+const journalProblem = computed(() => {
+  if (props.status.journal.dir) return "desktop.status.journal-broken";
+  return folderInSettings.value ? "desktop.status.journal-not-found" : "desktop.status.journal-missing";
 });
 
 async function run(action: () => Promise<void>) {
@@ -134,10 +138,6 @@ async function run(action: () => Promise<void>) {
   } finally {
     busy.value = false;
   }
-}
-
-function toggleUploading() {
-  return run(() => desktop.setUploading(!props.status.uploading));
 }
 
 function unlink() {

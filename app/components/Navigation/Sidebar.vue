@@ -11,7 +11,7 @@
       </SidebarGroup>
       <SidebarGroup class="mt-auto" v-if="desktop.inApp.value">
         <SidebarGroupContent>
-          <NavigationSidebarMenuItem v-for="item in navigationItems.bottomItems" :key="item.title" :selected-item="item" />
+          <NavigationSidebarMenuItem v-for="item in navigationItems.bottomItems" :key="item.title" :selected-item="item" :detail="appVersion" />
         </SidebarGroupContent>
       </SidebarGroup>
     </SidebarContent>
@@ -31,6 +31,12 @@ const { isAdmin } = useAuth();
 const items = computed(() => navigationItems.items.filter((item) => !item.adminOnly || isAdmin.value));
 // Shown only inside the desktop app (see useDesktop).
 const desktop = useDesktop();
+const { $ts } = useI18n();
+// Release builds carry a number (1.2.0), local builds "dev".
+const appVersion = computed(() => {
+  const version = desktop.status.value?.version;
+  return version ? $ts("layout-default.menu.connector-version", { version }) : undefined;
+});
 const { open, isMobile } = useSidebar();
 // The mobile sheet is always full width, whatever the desktop collapse state is.
 const expanded = computed(() => open.value || isMobile.value);

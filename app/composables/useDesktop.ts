@@ -40,8 +40,8 @@ function createDesktop() {
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     if (!response.ok) {
-      const data = (await response.json().catch(() => null)) as { error?: string } | null;
-      throw new DesktopBridgeError(response.status, data?.error ?? response.statusText);
+      const data = (await response.json().catch(() => null)) as { error?: string; reason?: string; dir?: string } | null;
+      throw new DesktopBridgeError(response.status, data?.error ?? response.statusText, data?.reason, data?.dir);
     }
     return (response.status === 204 ? undefined : await response.json()) as T;
   }
@@ -163,5 +163,13 @@ function createDesktop() {
     /** Signs the app out. Its credential is gone locally even when this rejects. */
     unlink: () => call<void>("POST", "/unlink"),
     setUploading: (enabled: boolean) => call<void>("POST", "/uploading", { enabled }),
+    /**
+     * Opens a file window in the app, for the game's program file or the journal folder, and
+     * waits until it is closed. Resolves with the folder now read, or undefined when cancelled.
+     * The site only labels the window: the folder is whatever the user picks in it.
+     */
+    chooseJournalFolder: (from: "game" | "folder", labels: { title: string; button: string }) => call<{ dir: string } | undefined>("POST", "/journal/folder", { from, ...labels }),
+    /** Forgets the chosen folder: the app looks in the usual place again. */
+    resetJournalFolder: () => call<void>("POST", "/journal/folder/reset"),
   };
 }

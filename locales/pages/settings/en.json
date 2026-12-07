@@ -3,6 +3,7 @@
   "label": "Account",
   "description": "Update your commander name, sign-in methods, language and theme.",
   "groups": {
+    "desktop": "This computer",
     "account": "Account",
     "security": "Security",
     "interface": "Appearance & language"
