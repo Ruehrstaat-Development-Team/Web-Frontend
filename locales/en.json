@@ -412,6 +412,7 @@
     },
     "journal": {
       "title": "Events",
+      "today": "Today",
       "filter": "Show",
       "filters": {
         "carrier": "Carrier",

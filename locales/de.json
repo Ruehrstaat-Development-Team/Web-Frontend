@@ -412,6 +412,7 @@
     },
     "journal": {
       "title": "Ereignisse",
+      "today": "Heute",
       "filter": "Anzeigen",
       "filters": {
         "carrier": "Träger",
