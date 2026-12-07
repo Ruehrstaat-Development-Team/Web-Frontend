@@ -8,6 +8,7 @@
   "balance": "Total balance",
   "reserve": "Reserved",
   "available": "Available",
+  "journal-time": "As seen in the game on {time}.",
   "telemetry-restricted": "Tritium, cargo and carrier funds are visible only to the owner and squadron admins.",
   "not-found-title": "Carrier not found",
   "not-found": "This carrier isn't listed in the squadron fleet.",

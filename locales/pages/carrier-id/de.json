@@ -8,6 +8,7 @@
   "balance": "Gesamtguthaben",
   "reserve": "Reserviert",
   "available": "Frei verfügbar",
+  "journal-time": "So im Spiel gesehen am {time}.",
   "telemetry-restricted": "Tritium, Fracht und Guthaben sind nur für den Besitzer und Squadron-Admins sichtbar.",
   "not-found-title": "Carrier nicht gefunden",
   "not-found": "Dieser Carrier steht nicht in der Squadron-Flotte.",

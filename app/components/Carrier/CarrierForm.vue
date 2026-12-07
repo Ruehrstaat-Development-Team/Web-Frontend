@@ -120,7 +120,7 @@
         <p class="mb-4 text-sm text-muted-foreground">{{ $t("carrier.form.telemetry-hint") }}</p>
         <div class="grid gap-4 sm:grid-cols-2 @4xl/main:grid-cols-5">
           <DefaultLabeledInput v-for="field in telemetryFields" :key="field.name" :label="$ts(field.label)" :name="field.name" v-slot="binding">
-            <Input type="number" inputmode="numeric" min="0" :max="field.max" step="1" class="hud-readout" v-bind="binding" />
+            <Input type="number" :inputmode="field.min === 0 ? 'numeric' : 'text'" :min="field.min" :max="field.max" step="1" class="hud-readout" v-bind="binding" />
           </DefaultLabeledInput>
         </div>
       </HudPanel>
@@ -176,23 +176,24 @@ const serviceGroups = computed(() =>
 );
 
 const telemetryFields = [
-  { name: "fuelLevel", label: "carrier.fields.fuel-t", max: CARRIER_FUEL_CAPACITY },
-  { name: "cargoSpace", label: "carrier.fields.cargo-space", max: CARRIER_CARGO_CAPACITY },
-  { name: "cargoUsed", label: "carrier.fields.cargo-used", max: CARRIER_CARGO_CAPACITY },
-  { name: "balance", label: "carrier.fields.balance", max: undefined },
-  { name: "reserveBalance", label: "carrier.fields.reserve", max: undefined },
+  { name: "fuelLevel", label: "carrier.fields.fuel-t", min: 0, max: CARRIER_FUEL_CAPACITY },
+  { name: "cargoSpace", label: "carrier.fields.cargo-space", min: 0, max: CARRIER_CARGO_CAPACITY },
+  { name: "cargoUsed", label: "carrier.fields.cargo-used", min: 0, max: CARRIER_CARGO_CAPACITY },
+  // Upkeep the bank can't cover puts a carrier into debt.
+  { name: "balance", label: "carrier.fields.balance", min: undefined, max: undefined },
+  { name: "reserveBalance", label: "carrier.fields.reserve", min: 0, max: undefined },
 ] as const;
 
 const busy = ref(false);
 const formError = ref<string | null>(null);
 
-const count = (max?: number) =>
+const count = (max?: number, min: number | null = 0) =>
   z.preprocess(
     (value) => (value === "" || value === null || value === undefined ? undefined : Number(value)),
     z
       .number({ invalid_type_error: $ts("validation.number") })
       .int($ts("validation.number"))
-      .min(0, $ts("validation.min", { min: 0 }))
+      .min(min ?? Number.MIN_SAFE_INTEGER, $ts("validation.min", { min: min ?? Number.MIN_SAFE_INTEGER }))
       .max(max ?? Number.MAX_SAFE_INTEGER, $ts("validation.max", { max: max ?? Number.MAX_SAFE_INTEGER }))
       .optional()
   );
@@ -214,7 +215,7 @@ const form = useForm({
           fuelLevel: count(CARRIER_FUEL_CAPACITY),
           cargoSpace: count(CARRIER_CARGO_CAPACITY),
           cargoUsed: count(CARRIER_CARGO_CAPACITY),
-          balance: count(),
+          balance: count(undefined, null),
           reserveBalance: count(),
         })
         .refine((values) => values.cargoUsed === undefined || values.cargoSpace === undefined || values.cargoUsed <= values.cargoSpace, {

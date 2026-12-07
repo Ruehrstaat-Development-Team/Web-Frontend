@@ -170,7 +170,15 @@ function describe(action: DeepReadonly<DesktopAction>): string {
     case "transfer":
       return $ts(`desktop.journal.actions.transfer-${action.operation ?? "mixed"}`, { count: $tn(action.count ?? 0), target: action.target ?? "" });
     case "stats":
-      return $ts("desktop.journal.actions.stats", { count: $tn(action.count ?? 0) });
+      return action.fuel === undefined
+        ? $ts("desktop.journal.actions.stats", { count: $tn(action.count ?? 0) })
+        : $ts("desktop.journal.actions.stats-fuel", { count: $tn(action.count ?? 0), fuel: $tn(action.fuel) });
+    case "finance":
+      return $ts("desktop.journal.actions.finance", { credits: $tn(action.credits ?? 0) });
+    case "bank":
+      return $ts(action.operation === "withdraw" ? "desktop.journal.actions.withdrawn" : "desktop.journal.actions.deposited", { credits: $tn(action.credits ?? 0) });
+    case "fuel":
+      return $ts("desktop.journal.actions.fuel", { count: $tn(action.count ?? 0), fuel: $tn(action.fuel ?? 0) });
     case "cargo":
       return $ts("desktop.journal.actions.cargo", { count: $tn(action.count ?? 0) });
     case "depot": {

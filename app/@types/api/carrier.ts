@@ -51,6 +51,9 @@ declare global {
     balance?: number;
     reserveBalance?: number;
     availableBalance?: number;
+    /** Journal times the fuel and the balances are from, once a commander's desktop app reported them. */
+    fuelSince?: string;
+    financeSince?: string;
     /** Single carriers only, once someone opened the market with the desktop app. */
     market?: CarrierMarket;
   };

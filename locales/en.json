@@ -510,6 +510,11 @@
         "transfer-toship": "{count} t to the ship: {target}",
         "transfer-mixed": "{count} t moved: {target}",
         "stats": "Carrier hold: {count} t",
+        "stats-fuel": "Carrier hold: {count} t, tritium: {fuel} t",
+        "finance": "Carrier bank: {credits} cr",
+        "deposited": "{credits} cr paid into the carrier",
+        "withdrawn": "{credits} cr taken from the carrier",
+        "fuel": "{count} t tritium donated, depot at {fuel} t",
         "depot": "Construction site {target}: {progress}",
         "depot-unnamed": "Construction site: {progress}",
         "cargo": "Ship cargo: {count} t"

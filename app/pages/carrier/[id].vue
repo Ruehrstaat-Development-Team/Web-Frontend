@@ -86,6 +86,7 @@
             <p class="hud-label text-muted-foreground">{{ $t("carrier.fields.fuel") }}</p>
             <DefaultProgressData :progress="percentOf(carrier.fuelLevel, CARRIER_FUEL_CAPACITY)" :data-string="`${$tn(carrier.fuelLevel)} / ${$tn(CARRIER_FUEL_CAPACITY)} t`" color="var(--amber)" />
             <p class="text-xs text-muted-foreground">{{ $t("fuel-hint") }}</p>
+            <p v-if="carrier.fuelSince" class="text-xs text-muted-foreground">{{ $t("journal-time", { time: journalTime(carrier.fuelSince) }) }}</p>
           </div>
           <div class="grid gap-2">
             <p class="hud-label text-muted-foreground">{{ $t("carrier.fields.cargo") }}</p>
@@ -93,10 +94,13 @@
             <p class="text-xs text-muted-foreground">{{ $t("cargo-hint") }}</p>
           </div>
           <HudDivider>{{ $t("finances") }}</HudDivider>
-          <div class="grid gap-5 sm:grid-cols-3 @4xl/main:grid-cols-1 @7xl/main:grid-cols-3">
-            <HudStat :label="$ts('balance')" unit="cr" tone="highlight">{{ $tn(carrier.balance) }}</HudStat>
-            <HudStat :label="$ts('reserve')" unit="cr">{{ $tn(carrier.reserveBalance ?? 0) }}</HudStat>
-            <HudStat :label="$ts('available')" unit="cr">{{ $tn(carrier.availableBalance ?? 0) }}</HudStat>
+          <div class="grid gap-3">
+            <div class="grid gap-5 sm:grid-cols-3 @4xl/main:grid-cols-1 @7xl/main:grid-cols-3">
+              <HudStat :label="$ts('balance')" unit="cr" tone="highlight">{{ $tn(carrier.balance) }}</HudStat>
+              <HudStat :label="$ts('reserve')" unit="cr">{{ $tn(carrier.reserveBalance ?? 0) }}</HudStat>
+              <HudStat :label="$ts('available')" unit="cr">{{ $tn(carrier.availableBalance ?? 0) }}</HudStat>
+            </div>
+            <p v-if="carrier.financeSince" class="text-xs text-muted-foreground">{{ $t("journal-time", { time: journalTime(carrier.financeSince) }) }}</p>
           </div>
         </div>
       </HudPanel>
@@ -116,7 +120,7 @@ import { buttonVariants } from "@/components/ui/button";
 import type { CarrierFormValues } from "~/utils/carrier";
 
 const { $api } = useNuxtApp();
-const { $ts } = useI18n();
+const { $ts, $getLocale } = useI18n();
 const route = useRoute();
 const carrierApi = carrierRepository($api);
 const { user, isLoggedIn, isAdmin, isMember, ready } = useAuth();
@@ -158,6 +162,9 @@ watch(isLoggedIn, () => {
   editing.value = false;
   refresh();
 });
+
+const journalTimeFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { dateStyle: "medium", timeStyle: "short" }));
+const journalTime = (timestamp: string) => journalTimeFormat.value.format(new Date(timestamp));
 
 const notFound = computed(() => getHttpStatus(error.value) === 404);
 const canEdit = computed(() => !!carrier.value && hasTelemetry(carrier.value) && (isAdmin.value || isCarrierOwner(carrier.value, user.value)));

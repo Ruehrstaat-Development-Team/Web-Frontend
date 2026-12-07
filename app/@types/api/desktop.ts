@@ -5,13 +5,17 @@ declare global {
 
   /** What a journal line sends to the API. */
   type DesktopAction = {
-    kind: "jump" | "cancel" | "access" | "service" | "seen" | "market" | "trade" | "transfer" | "stats" | "depot" | "cargo";
+    kind: "jump" | "cancel" | "access" | "service" | "seen" | "market" | "trade" | "transfer" | "stats" | "finance" | "bank" | "fuel" | "depot" | "cargo";
     /** Body or system, docking access, service, commodity names or construction site. */
     target?: string;
-    /** service: activate…; trade: buy or sell; transfer: tocarrier, toship or mixed. */
+    /** service: activate…; trade: buy or sell; transfer: tocarrier, toship or mixed; bank: deposit or withdraw. */
     operation?: string;
-    /** trade, transfer, cargo and stats: tonnes. */
+    /** trade, transfer, cargo and stats: tonnes; fuel: tritium donated. */
     count?: number;
+    /** stats and fuel: tritium in the carrier's depot. */
+    fuel?: number;
+    /** finance: the carrier's balance; bank: credits moved. */
+    credits?: number;
     /** market: how many commodities the carrier sells and buys; missing for earlier lines. */
     sells?: number;
     buys?: number;

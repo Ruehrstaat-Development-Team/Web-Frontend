@@ -510,6 +510,11 @@
         "transfer-toship": "{count} t zum Schiff: {target}",
         "transfer-mixed": "{count} t umgeladen: {target}",
         "stats": "Frachtraum des Trägers: {count} t",
+        "stats-fuel": "Frachtraum des Trägers: {count} t, Tritium: {fuel} t",
+        "finance": "Trägerkonto: {credits} cr",
+        "deposited": "{credits} cr auf den Träger eingezahlt",
+        "withdrawn": "{credits} cr vom Träger abgehoben",
+        "fuel": "{count} t Tritium gespendet, Depot bei {fuel} t",
         "depot": "Baustelle {target}: {progress}",
         "depot-unnamed": "Baustelle: {progress}",
         "cargo": "Schiffsfracht: {count} t"
