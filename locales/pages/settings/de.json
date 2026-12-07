@@ -94,7 +94,15 @@
     "logout-all": "Überall abmelden",
     "logout-all-confirm": "Alle Geräte abmelden",
     "logged-out-all": "Auf allen Geräten abgemeldet.",
-    "desktop-description": "Gib eine Anmeldung der Ruehrstaat-Desktop-App mit dem 6-stelligen Code frei."
+    "desktop-description": "Gib eine Anmeldung der Ruehrstaat-Desktop-App mit dem 6-stelligen Code frei.",
+    "desktop-apps": "Verknüpfte Desktop-Apps",
+    "desktop-apps-empty": "Keine Desktop-App verknüpft. Verknüpfe sie direkt in der Ruehrstaat-Desktop-App.",
+    "desktop-app-unnamed": "Desktop-App",
+    "desktop-app-meta": "Verknüpft am {linked} · zuletzt genutzt {used}",
+    "desktop-app-revoke": "Trennen",
+    "desktop-app-revoke-confirm": "App trennen",
+    "desktop-app-revoked": "Desktop-App getrennt. Sie sendet ab sofort keine Daten mehr.",
+    "desktop-apps-loading": "Verknüpfte Apps werden geladen …"
   },
   "preferences": {
     "title": "Darstellung & Sprache",

@@ -94,7 +94,15 @@
     "logout-all": "Sign out everywhere",
     "logout-all-confirm": "Sign out all devices",
     "logged-out-all": "Signed out on all devices.",
-    "desktop-description": "Approve a Ruehrstaat desktop app sign-in using its 6-digit code."
+    "desktop-description": "Approve a Ruehrstaat desktop app sign-in using its 6-digit code.",
+    "desktop-apps": "Linked desktop apps",
+    "desktop-apps-empty": "No desktop app is linked. Link one from inside the Ruehrstaat desktop app.",
+    "desktop-app-unnamed": "Desktop app",
+    "desktop-app-meta": "Linked {linked} · last used {used}",
+    "desktop-app-revoke": "Unlink",
+    "desktop-app-revoke-confirm": "Unlink app",
+    "desktop-app-revoked": "Desktop app unlinked. It stops sending data right away.",
+    "desktop-apps-loading": "Loading linked apps…"
   },
   "preferences": {
     "title": "Preferences",
