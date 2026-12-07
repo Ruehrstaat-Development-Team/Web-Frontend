@@ -376,5 +376,93 @@
       "caption-placeholder": "Caption (optional)",
       "caption-label": "Caption"
     }
+  },
+  "desktop": {
+    "status": {
+      "title": "Desktop app",
+      "account": "Linked account",
+      "linked-unknown": "Linked",
+      "api-unreachable": "Can't reach the API right now. Events wait in the queue.",
+      "other-account": "Linked to CMDR {linked}, but you're signed in here as CMDR {current}.",
+      "relink": "Link to this account",
+      "not-linked": "Not linked: nothing is sent to the API. Carrier events show up below as skipped.",
+      "link": "Link this app",
+      "journal": "Journal",
+      "journal-missing": "No journal folder found. Start the app with RST_JOURNAL_DIR pointing to it.",
+      "journal-error": "Can't read the journal in {dir}.",
+      "commander": "Playing as",
+      "file": "File",
+      "folder": "Folder",
+      "commander-mismatch": "The game runs as CMDR {name}, not the linked commander. Events of carriers you don't own are refused.",
+      "sent": "Sent",
+      "queued": "Waiting",
+      "rejected": "Refused",
+      "failed": "Failed",
+      "uploading": "Send carrier events",
+      "uploading-on": "New carrier events go to the API.",
+      "uploading-off": "Paused: new carrier events are skipped.",
+      "device": "Device",
+      "credential": "Sign-in stored in",
+      "credential-keyring": "System keyring",
+      "credential-file": "A private file (no system keyring found)",
+      "version": "Version",
+      "unlink": "Unlink app",
+      "unlink-confirm": "Unlink",
+      "app-error": "The desktop app didn't accept that. Try again."
+    },
+    "journal": {
+      "title": "Events",
+      "filter": "Show",
+      "filters": {
+        "carrier": "Carrier",
+        "problems": "Problems",
+        "all": "All"
+      },
+      "empty": "No journal lines yet. They appear here as soon as the game writes them.",
+      "empty-filter": "Nothing matches this filter.",
+      "status": {
+        "history": "Earlier",
+        "ignored": "Not sent",
+        "skipped": "Skipped",
+        "queued": "Waiting",
+        "sent": "Sent",
+        "rejected": "Refused",
+        "failed": "Failed"
+      },
+      "reasons": {
+        "before-start": "from before the app started",
+        "paused": "sending is paused",
+        "not-linked": "app not linked",
+        "not-a-service": "not a carrier service",
+        "no-service-change": "no service change",
+        "unreadable": "unreadable line",
+        "retrying": "retrying",
+        "forbidden": "not your carrier",
+        "refused": "refused by the API"
+      },
+      "actions": {
+        "jump": "Jump to {target}",
+        "cancel": "Jump cancelled",
+        "access": "Docking: {target}",
+        "service": "{target}: {operation}"
+      },
+      "access": {
+        "all": "everyone",
+        "none": "no one",
+        "friends": "friends",
+        "squadron": "squadron",
+        "squadronfriends": "squadron and friends"
+      },
+      "operations": {
+        "activate": "activated",
+        "deactivate": "deactivated",
+        "pause": "paused",
+        "resume": "resumed"
+      },
+      "carrier": "Carrier",
+      "attempts": "Attempts",
+      "detail": "Answer",
+      "file": "File"
+    }
   }
 }

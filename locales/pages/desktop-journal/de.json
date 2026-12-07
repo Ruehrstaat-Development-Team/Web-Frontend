@@ -1,0 +1,13 @@
+{
+  "label": "Desktop-App",
+  "title": "Journal-Protokoll",
+  "description": "Jede Zeile, die das Spiel in sein Journal schreibt, so wie die Desktop-App sie liest, und was die App damit gemacht hat.",
+  "connection": {
+    "live": "Live",
+    "connecting": "Verbinde …",
+    "lost": "App nicht erreichbar",
+    "none": "Nicht in der App"
+  },
+  "lost-title": "Verbindung zur Desktop-App verloren",
+  "lost": "Neuer Versuch läuft. Wurde die App geschlossen, starte sie erneut."
+}

@@ -44,8 +44,8 @@ export default () => {
     {
       title: "layout-default.menu.connector",
       icon: LucideArrowLeftRight,
-      location: { name: "information" },
-      urlCompare: "about",
+      location: { name: "desktop-journal" },
+      urlCompare: "desktop",
     },
   ];
   return {

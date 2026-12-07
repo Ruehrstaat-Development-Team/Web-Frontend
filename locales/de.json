@@ -376,5 +376,93 @@
       "caption-placeholder": "Bildunterschrift (optional)",
       "caption-label": "Bildunterschrift"
     }
+  },
+  "desktop": {
+    "status": {
+      "title": "Desktop-App",
+      "account": "Verknüpftes Konto",
+      "linked-unknown": "Verknüpft",
+      "api-unreachable": "Die API ist gerade nicht erreichbar. Ereignisse warten in der Warteschlange.",
+      "other-account": "Verknüpft mit CMDR {linked}, du bist hier aber als CMDR {current} angemeldet.",
+      "relink": "Mit diesem Konto verknüpfen",
+      "not-linked": "Nicht verknüpft: Es wird nichts an die API gesendet. Träger-Ereignisse erscheinen unten als übersprungen.",
+      "link": "App verknüpfen",
+      "journal": "Journal",
+      "journal-missing": "Kein Journal-Ordner gefunden. Starte die App mit RST_JOURNAL_DIR auf diesen Ordner.",
+      "journal-error": "Das Journal in {dir} kann nicht gelesen werden.",
+      "commander": "Spielt als",
+      "file": "Datei",
+      "folder": "Ordner",
+      "commander-mismatch": "Das Spiel läuft als CMDR {name}, nicht als verknüpfter Commander. Ereignisse fremder Träger werden abgelehnt.",
+      "sent": "Gesendet",
+      "queued": "Wartend",
+      "rejected": "Abgelehnt",
+      "failed": "Fehlgeschlagen",
+      "uploading": "Träger-Ereignisse senden",
+      "uploading-on": "Neue Träger-Ereignisse gehen an die API.",
+      "uploading-off": "Pausiert: Neue Träger-Ereignisse werden übersprungen.",
+      "device": "Gerät",
+      "credential": "Anmeldung gespeichert in",
+      "credential-keyring": "System-Schlüsselbund",
+      "credential-file": "Einer privaten Datei (kein System-Schlüsselbund gefunden)",
+      "version": "Version",
+      "unlink": "App trennen",
+      "unlink-confirm": "Trennen",
+      "app-error": "Die Desktop-App hat das nicht angenommen. Versuche es erneut."
+    },
+    "journal": {
+      "title": "Ereignisse",
+      "filter": "Anzeigen",
+      "filters": {
+        "carrier": "Träger",
+        "problems": "Probleme",
+        "all": "Alle"
+      },
+      "empty": "Noch keine Journal-Zeilen. Sie erscheinen hier, sobald das Spiel sie schreibt.",
+      "empty-filter": "Nichts passt zu diesem Filter.",
+      "status": {
+        "history": "Früher",
+        "ignored": "Nicht gesendet",
+        "skipped": "Übersprungen",
+        "queued": "Wartend",
+        "sent": "Gesendet",
+        "rejected": "Abgelehnt",
+        "failed": "Fehlgeschlagen"
+      },
+      "reasons": {
+        "before-start": "vor dem App-Start",
+        "paused": "Senden pausiert",
+        "not-linked": "App nicht verknüpft",
+        "not-a-service": "kein Träger-Dienst",
+        "no-service-change": "keine Dienständerung",
+        "unreadable": "unlesbare Zeile",
+        "retrying": "neuer Versuch",
+        "forbidden": "nicht dein Träger",
+        "refused": "von der API abgelehnt"
+      },
+      "actions": {
+        "jump": "Sprung nach {target}",
+        "cancel": "Sprung abgebrochen",
+        "access": "Andocken: {target}",
+        "service": "{target}: {operation}"
+      },
+      "access": {
+        "all": "alle",
+        "none": "niemand",
+        "friends": "Freunde",
+        "squadron": "Geschwader",
+        "squadronfriends": "Geschwader und Freunde"
+      },
+      "operations": {
+        "activate": "aktiviert",
+        "deactivate": "deaktiviert",
+        "pause": "pausiert",
+        "resume": "fortgesetzt"
+      },
+      "carrier": "Träger",
+      "attempts": "Versuche",
+      "detail": "Antwort",
+      "file": "Datei"
+    }
   }
 }

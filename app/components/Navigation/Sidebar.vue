@@ -9,7 +9,7 @@
           <NavigationSidebarMenuItem v-for="item in items" :key="item.title" :selected-item="item" />
         </SidebarGroupContent>
       </SidebarGroup>
-      <SidebarGroup class="mt-auto" v-if="persistentStore.isDesktopApp">
+      <SidebarGroup class="mt-auto" v-if="desktop.inApp.value">
         <SidebarGroupContent>
           <NavigationSidebarMenuItem v-for="item in navigationItems.bottomItems" :key="item.title" :selected-item="item" />
         </SidebarGroupContent>
@@ -29,7 +29,8 @@ import { useSidebar } from "@/components/ui/sidebar";
 const navigationItems = navigationMenu();
 const { isAdmin } = useAuth();
 const items = computed(() => navigationItems.items.filter((item) => !item.adminOnly || isAdmin.value));
-const persistentStore = usePersistentStore();
+// Shown only inside the desktop app (see useDesktop).
+const desktop = useDesktop();
 const { open, isMobile } = useSidebar();
 // The mobile sheet is always full width, whatever the desktop collapse state is.
 const expanded = computed(() => open.value || isMobile.value);

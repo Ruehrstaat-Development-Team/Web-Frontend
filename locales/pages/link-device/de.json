@@ -2,14 +2,10 @@
   "label": "Desktop-App",
   "title": "Desktop-App freigeben",
   "code-description": "Gib den 6-stelligen Code aus der Ruehrstaat-Desktop-App ein, um sie anzumelden.",
-  "passive-description": "Die Ruehrstaat-Desktop-App fordert eine Anmeldung für dein Konto an.",
-  "passive-warning": "Gib das nur frei, wenn du die Anmeldung gerade selbst gestartet hast. Die App wird als CMDR {name} angemeldet.",
   "code": "6-stelliger Code",
   "approve": "Freigeben",
-  "deny": "Abbrechen",
   "approved-title": "Desktop-App angemeldet",
   "approved-description": "Wechsle zurück zur Desktop-App. Die Anmeldung wird dort automatisch abgeschlossen.",
   "to-home": "Zur Startseite",
-  "code-invalid": "Der Code ist ungültig oder abgelaufen. Codes gelten 5 Minuten.",
-  "link-invalid": "Diese Anfrage ist ungültig oder abgelaufen. Starte die Anmeldung in der App neu."
+  "code-invalid": "Der Code ist ungültig oder abgelaufen. Codes gelten 5 Minuten."
 }

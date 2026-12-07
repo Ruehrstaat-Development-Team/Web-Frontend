@@ -41,12 +41,22 @@ export const authRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
     return fetch<MessageResponse>("auth/logout/all", { method: "POST" });
   },
 
-  /** Approves a desktop-app login request shown as a token. */
+  /** Approves a sign-in on another device that shows a 6-digit code. */
   approveQuickLogin(token: string) {
     return fetch<MessageResponse>("auth/quicklogin", { method: "PUT", body: { token } });
   },
 
+  /** Links the desktop app that asked for `token` to this account. Needs a recent sign-in (A2014). */
   approvePassiveLogin(token: string) {
     return fetch<MessageResponse>("auth/passivelogin", { method: "PUT", body: { token } });
+  },
+
+  /** Desktop apps linked to this account. */
+  listDesktopDevices() {
+    return fetch<DesktopDevice[]>("auth/devices");
+  },
+
+  revokeDesktopDevice(id: string) {
+    return fetch<MessageResponse>(`auth/devices/${encodeURIComponent(id)}`, { method: "DELETE" });
   },
 });

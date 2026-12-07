@@ -1,0 +1,20 @@
+{
+  "label": "Desktop app",
+  "title": "Link the desktop app",
+  "description": "The Ruehrstaat desktop app reads your Elite Dangerous journal and keeps your fleet carrier up to date on this site.",
+  "not-in-app-title": "Open this page in the desktop app",
+  "not-in-app": "This page links the Ruehrstaat desktop app to your account. It only works inside the app.",
+  "connecting": "Connecting to the desktop app…",
+  "unreachable-title": "The desktop app doesn't answer",
+  "unreachable": "Restart the app. If that doesn't help, it may have been stopped by a firewall or security tool.",
+  "other-account": "The app is linked to CMDR {linked}, but you're signed in here as CMDR {current}. Linking it again moves it to this account.",
+  "device": "Device",
+  "account": "Account",
+  "may": "The app may update the jump, docking access and services of carriers you own. It sends only those carrier events; the journal log shows each one.",
+  "may-not": "It can't change your account, sign in to the website or act on carriers of other commanders. You can unlink it any time in Settings.",
+  "link-expired": "The link request ran out. Try again.",
+  "approve": "Link to CMDR {name}",
+  "finishing": "Finishing in the app…",
+  "not-now": "Not now",
+  "app-error": "The desktop app couldn't start the link. Check its connection to the API and try again."
+}
