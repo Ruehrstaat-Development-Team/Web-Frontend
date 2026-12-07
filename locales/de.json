@@ -571,6 +571,8 @@
       "title": "Frachtraum zählen",
       "label": "Trägerfracht",
       "description": "Trage ein, was {name} gerade geladen hat, wie es die Trägerverwaltung zeigt. Danach ändern Käufe, Verkäufe und Umladungen am Träger, die eine Desktop-App meldet, diese Zahlen.",
+      "reserve": "Tritium als Treibstoffreserve führen",
+      "reserve-hint": "Die Treibstoffanzeige auf der Trägerseite zeigt das Tritium im Frachtraum dann gestreift neben dem Depot.",
       "whole-hold": "Das ist der ganze Frachtraum: alles nicht Aufgeführte ist 0 t",
       "whole-hold-hint": "Lass das aus, um nur einzelne Waren zu korrigieren.",
       "search": "Ware suchen",

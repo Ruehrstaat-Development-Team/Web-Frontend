@@ -59,7 +59,7 @@
     </div>
   </HudPanel>
 
-  <ColonisationCargoCountDialog v-model:open="countOpen" :carrier="{ id: carrierId, name: carrierName }" @saved="(saved) => (cargo = saved)" />
+  <ColonisationCargoCountDialog v-model:open="countOpen" :carrier="{ id: carrierId, name: carrierName }" @saved="onCounted" />
 </template>
 
 <script lang="ts" setup>
@@ -68,6 +68,7 @@ import { LucideBoxes } from "@lucide/vue";
 // What the carrier holds, as counted by its owner and changed by trades and transfers since.
 // Squadron members only.
 const props = defineProps<{ carrierId: string; carrierName: string }>();
+const emit = defineEmits<{ counted: [] }>();
 
 const { $api } = useNuxtApp();
 const { $ts, $getLocale } = useI18n();
@@ -89,6 +90,11 @@ async function load() {
   }
 }
 watch(() => props.carrierId, load, { immediate: true });
+
+function onCounted(saved: CarrierCargo) {
+  cargo.value = saved;
+  emit("counted");
+}
 
 const counted = computed(() => !!cargo.value && (!!cargo.value.countedAt || cargo.value.items.length > 0));
 const held = computed(() => (cargo.value?.items ?? []).reduce((sum, item) => sum + item.count, 0));

@@ -76,13 +76,13 @@
         </HudPanel>
 
         <CarrierMarket :market="carrier.market" />
-        <CarrierCargo v-if="isMember" :carrier-id="carrier.id" :carrier-name="carrier.name" />
+        <CarrierCargo v-if="isMember" :carrier-id="carrier.id" :carrier-name="carrier.name" @counted="refresh()" />
       </div>
 
       <!-- Telemetry: only in full carriers (owner/admin) -->
       <HudPanel v-if="hasTelemetry(carrier)" :title="$ts('carrier.form.telemetry')" :icon="LucideGauge" rail>
         <div class="grid gap-6">
-          <CarrierFuel :fuel="carrier.fuelLevel" :since="carrier.fuelSince ? journalTime(carrier.fuelSince) : undefined" />
+          <CarrierFuel :fuel="carrier.fuelLevel" :reserve="carrier.fuelReserve" :since="carrier.fuelSince ? journalTime(carrier.fuelSince) : undefined" />
           <CarrierCapacity :carrier="carrier" :since="carrier.cargoSince ? journalTime(carrier.cargoSince) : undefined" />
           <HudDivider>{{ $t("finances") }}</HudDivider>
           <div class="grid gap-3">

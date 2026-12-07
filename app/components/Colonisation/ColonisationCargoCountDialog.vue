@@ -15,6 +15,14 @@
         <ColonisationAmounts v-model="rows" id-prefix="cargo-count" />
 
         <label class="flex items-start gap-3 text-sm">
+          <input v-model="tritiumReserve" type="checkbox" class="mt-0.5 size-4 shrink-0 accent-primary" />
+          <span class="grid gap-0.5">
+            <span>{{ $t("colonisation.count.reserve") }}</span>
+            <span class="text-xs text-muted-foreground">{{ $t("colonisation.count.reserve-hint") }}</span>
+          </span>
+        </label>
+
+        <label class="flex items-start gap-3 text-sm">
           <input v-model="wholeHold" type="checkbox" class="mt-0.5 size-4 shrink-0 accent-primary" />
           <span class="grid gap-0.5">
             <span>{{ $t("colonisation.count.whole-hold") }}</span>
@@ -52,6 +60,7 @@ const { message } = useApiError();
 
 const rows = ref<CommodityAmount[]>([]);
 const wholeHold = ref(true);
+const tritiumReserve = ref(false);
 const prefilled = ref(false);
 const loading = ref(false);
 const busy = ref(false);
@@ -60,6 +69,7 @@ const formError = ref<string | null>(null);
 /** The last count with what changed since; without one, what the market lists for sale. */
 async function prefill(id: string): Promise<CommodityAmount[]> {
   const cargo = await colonisationApi.getCarrierCargo(id);
+  tritiumReserve.value = cargo.tritiumReserve;
   const held = cargo.items.filter((item) => item.count > 0).map((item) => ({ commodity: item.commodity, amount: item.count }));
   if (held.length || cargo.countedAt) return held;
   const carrier = await carrierApi.getPublicCarrier(id);
@@ -70,6 +80,7 @@ watch(open, async (isOpen) => {
   if (!isOpen || !props.carrier) return;
   rows.value = [];
   wholeHold.value = true;
+  tritiumReserve.value = false;
   formError.value = null;
   loading.value = true;
   try {
@@ -93,7 +104,7 @@ async function save() {
   formError.value = null;
   try {
     const items = rows.value.map((row) => ({ commodity: row.commodity, count: row.amount }));
-    const cargo = await colonisationApi.countCarrierCargo(carrier.id, { items, wholeHold: wholeHold.value });
+    const cargo = await colonisationApi.countCarrierCargo(carrier.id, { items, wholeHold: wholeHold.value, tritiumReserve: tritiumReserve.value });
     open.value = false;
     toast.success($ts("colonisation.count.saved", { name: carrier.name }));
     emit("saved", cargo);

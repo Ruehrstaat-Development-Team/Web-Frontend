@@ -46,6 +46,8 @@ declare global {
     ownerId?: string;
     ownerDiscordId?: string;
     fuelLevel?: number;
+    /** The tritium in the hold (t), when the owner keeps it as reserve fuel. */
+    fuelReserve?: number;
     cargoSpace?: number;
     cargoUsed?: number;
     balance?: number;

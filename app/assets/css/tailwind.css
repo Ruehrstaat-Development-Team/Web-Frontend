@@ -451,6 +451,11 @@ html:not(.dark) [data-sidebar="sidebar"] {
   }
 }
 
+/* Amber (fuel) hatched: tritium kept in the hold, not yet in the depot. */
+@utility amber-hatch {
+  background-image: repeating-linear-gradient(135deg, var(--amber) 0 2px, color-mix(in oklab, var(--amber) 30%, transparent) 2px 5px);
+}
+
 /* The second chart colour hatched: the same series, not yet where it is going. */
 @utility chart-2-hatch {
   background-image: repeating-linear-gradient(135deg, var(--chart-2) 0 2px, color-mix(in oklab, var(--chart-2) 30%, transparent) 2px 5px);

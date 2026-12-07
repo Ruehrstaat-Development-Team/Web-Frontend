@@ -571,6 +571,8 @@
       "title": "Count the hold",
       "label": "Carrier cargo",
       "description": "Enter what {name} holds now, as carrier management shows it. From then on, purchases, sales and transfers at the carrier that anyone's desktop app reports change these numbers.",
+      "reserve": "Keep the tritium as reserve fuel",
+      "reserve-hint": "The fuel gauge on the carrier page then shows the tritium in the hold, striped beside the depot.",
       "whole-hold": "This is the whole hold: everything not listed is 0 t",
       "whole-hold-hint": "Leave this off to correct single commodities only.",
       "search": "Find a commodity",

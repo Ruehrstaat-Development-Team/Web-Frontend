@@ -119,9 +119,12 @@ declare global {
     cargoSpace?: number;
     cargoSince?: string;
     canCount: boolean;
+    /** The owner keeps the tritium in the hold as reserve fuel. */
+    tritiumReserve: boolean;
   };
 
-  type CountCarrierCargoBody = { items: { commodity: string; count: number }[]; wholeHold: boolean };
+  /** Leave tritiumReserve out to keep the setting. */
+  type CountCarrierCargoBody = { items: { commodity: string; count: number }[]; wholeHold: boolean; tritiumReserve?: boolean };
 }
 
 export {};
