@@ -18,11 +18,12 @@
 <script lang="ts" setup>
 import { draggable } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { infoBlockIcon } from "./blocks";
-import type { TreeDragSource } from "./dnd";
+import { setBlockDragPreview, type TreeDragSource } from "./dnd";
 
-// A block type to drag into the structure tree; clicking adds it at the end of the document.
+// A block type to drag into the document; clicking adds it at the end.
 const props = defineProps<{ type: InfoBlockType; disabled?: boolean }>();
 defineEmits<{ add: [] }>();
+const { $ts } = useI18n();
 
 const element = ref<HTMLElement | null>(null);
 const dragging = ref(false);
@@ -34,6 +35,7 @@ watchEffect((onCleanup) => {
       element: element.value,
       canDrag: () => !props.disabled,
       getInitialData: (): TreeDragSource => ({ kind: "info-new", type: props.type }),
+      onGenerateDragPreview: ({ nativeSetDragImage }) => setBlockDragPreview(nativeSetDragImage, props.type, $ts(`information.editor.types.${props.type}`)),
       onDragStart: () => (dragging.value = true),
       onDrop: () => (dragging.value = false),
     })

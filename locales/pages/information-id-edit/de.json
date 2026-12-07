@@ -15,7 +15,6 @@
   "load-failed": "Dokument konnte nicht geladen werden.",
   "retry": "Erneut versuchen",
   "blocks": "Inhalt",
-  "empty": "Dieses Dokument ist leer. Ziehe links einen Block hinein oder starte hier:",
   "danger-zone": "Löschen",
   "delete-hint": "Löscht das Dokument, seine Bilder und alle Verlinkungen dauerhaft.",
   "delete-linked": "{count} andere Dokumente verlinken hierher. Diese Links werden danach als nicht verfügbar angezeigt.",

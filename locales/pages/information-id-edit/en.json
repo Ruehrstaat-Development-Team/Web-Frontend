@@ -15,7 +15,6 @@
   "load-failed": "Couldn't load this document.",
   "retry": "Try again",
   "blocks": "Content",
-  "empty": "This document is empty. Drag a block from the left, or start with one below:",
   "danger-zone": "Delete",
   "delete-hint": "Permanently removes this document, its images and incoming links.",
   "delete-linked": "{count} other documents link here. Their links will show as unavailable.",

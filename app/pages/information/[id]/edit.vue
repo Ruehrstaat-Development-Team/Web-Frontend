@@ -43,41 +43,31 @@
           :disabled="false"
           @select="selectBlock"
           @create="createBlock"
-          @move="(id, to) => editor.moveBlock(id, to)"
           @step="stepBlock"
           @remove="requestDelete"
         />
       </aside>
 
       <section class="min-w-0 max-w-4xl" :aria-label="$ts('blocks')">
-        <div v-if="!editor.tree.value.roots.length" class="grid place-items-center gap-3 border border-dashed border-border py-16 text-center">
-          <LucideLayers class="size-9 text-muted-foreground" aria-hidden="true" />
-          <p class="max-w-sm text-sm text-muted-foreground">{{ $t("empty") }}</p>
-          <div class="flex flex-wrap justify-center gap-2">
-            <Button v-for="type in INFO_BLOCK_TYPES" :key="type" variant="secondary" size="sm" @click="createBlock(type, { parentId: null, index: 0 })">
-              <component :is="infoBlockIcon(type)" aria-hidden="true" />
-              {{ $t(`information.editor.types.${type}`) }}
-            </Button>
-          </div>
-        </div>
-        <div class="grid gap-3">
-          <InformationEditorBlock
-            v-for="node in editor.tree.value.order"
-            :key="node.block.id"
-            :ref="(component) => setBlockRef(node.block.id, component)"
-            :node="node"
-            :state="editor.states[node.block.id] ?? 'saved'"
-            :revision="editor.revisions[node.block.id] ?? 0"
-            :selected="selectedId === node.block.id"
-            :doc-links="docLinks"
-            @focus="selectedId = node.block.id"
-            @edit="editor.edit(node.block.id, $event)"
-            @upload="editor.uploadImage(node.block.id, $event)"
-            @retry="editor.retry(node.block.id)"
-            @keep-mine="editor.keepMine(node.block.id)"
-            @load-theirs="editor.loadTheirs(node.block.id)"
-          />
-        </div>
+        <InformationEditorDocument
+          ref="documentView"
+          :tree="editor.tree.value"
+          :states="editor.states"
+          :revisions="editor.revisions"
+          :selected-id="selectedId"
+          :doc-links="docLinks"
+          :busy="editor.busy.value"
+          @focus="(id) => (selectedId = id)"
+          @edit="(id, change) => editor.edit(id, change)"
+          @upload="(id, file) => editor.uploadImage(id, file)"
+          @retry="(id) => editor.retry(id)"
+          @keep-mine="(id) => editor.keepMine(id)"
+          @load-theirs="(id) => editor.loadTheirs(id)"
+          @create="createBlock"
+          @move="(id, to) => editor.moveBlock(id, to)"
+          @step="stepBlock"
+          @remove="requestDelete"
+        />
       </section>
     </div>
   </div>
@@ -110,15 +100,13 @@
 </template>
 
 <script lang="ts" setup>
-import type { ComponentPublicInstance } from "vue";
-import { LucideCheck, LucideLayers, LucideSettings2, LucideTriangleAlert } from "@lucide/vue";
+import { LucideCheck, LucideSettings2, LucideTriangleAlert } from "@lucide/vue";
 import { toast } from "vue-sonner";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import type { ConfirmRequest } from "~/components/Admin/AdminConfirmDialog.vue";
 import type { InfoMoveStep, InfoPlacement } from "~/utils/infoTree";
 import type { DocLinkOptions } from "~/components/Information/editor/docLink";
-import { INFO_BLOCK_TYPES, infoBlockIcon } from "~/components/Information/editor/blocks";
 
 definePageMeta({ middleware: ["staff"] });
 
@@ -157,17 +145,13 @@ const docLinks: DocLinkOptions = {
 
 // --- Selection and focus --------------------------------------------------------------------------
 const selectedId = ref<string | null>(null);
-const blockRefs = new Map<string, { focus: () => void }>();
-function setBlockRef(id: string, component: Element | ComponentPublicInstance | null) {
-  if (component) blockRefs.set(id, component as unknown as { focus: () => void });
-  else blockRefs.delete(id);
-}
+const documentView = ref<{ focus: (id: string) => void } | null>(null);
 
 function selectBlock(id: string, focus = false) {
   selectedId.value = id;
   nextTick(() => {
     document.getElementById(`edit-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    if (focus) setTimeout(() => blockRefs.get(id)?.focus(), 300);
+    if (focus) setTimeout(() => documentView.value?.focus(id), 300);
   });
 }
 
@@ -179,7 +163,11 @@ async function createBlock(type: InfoBlockType, at: InfoPlacement) {
 
 function stepBlock(id: string, step: InfoMoveStep) {
   const to = placementForStep(editor.tree.value, id, step);
-  if (to) void editor.moveBlock(id, to);
+  if (!to) return;
+  void editor.moveBlock(id, to);
+  // The move shows at once; follow the block so it stays on screen where you are working.
+  selectedId.value = id;
+  nextTick(() => document.getElementById(`edit-${id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
 }
 
 const confirm = ref<ConfirmRequest | null>(null);
