@@ -13,7 +13,10 @@ const forwardedProps = useForwardProps(delegatedProps);
 </script>
 
 <template>
-  <SelectScrollDownButton v-bind="forwardedProps" :class="cn('flex cursor-default items-center justify-center py-1', props.class)">
+  <SelectScrollDownButton
+    v-bind="forwardedProps"
+    :class="cn('absolute inset-x-0 bottom-0 z-10 flex h-7 cursor-default items-center justify-center bg-linear-to-t from-popover from-40% to-transparent text-muted-foreground', props.class)"
+  >
     <slot>
       <ChevronDown class="h-4 w-4" />
     </slot>

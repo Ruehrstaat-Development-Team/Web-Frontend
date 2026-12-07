@@ -28,7 +28,7 @@ const forwardedProps = useForwardProps(delegatedProps);
       </SelectItemIndicator>
     </span>
 
-    <SelectItemText>
+    <SelectItemText class="flex min-w-0 items-center gap-2 [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0">
       <slot />
     </SelectItemText>
   </SelectItem>
