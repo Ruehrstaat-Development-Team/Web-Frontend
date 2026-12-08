@@ -1,18 +1,18 @@
 {
   "title": "Settings",
   "label": "Account",
-  "description": "Update your commander name, sign-in methods, language and theme.",
+  "description": "Your commander name, how you sign in, linked devices, language and theme.",
   "groups": {
     "desktop": "This computer",
-    "account": "Account",
-    "security": "Security",
-    "interface": "Appearance & language"
+    "commander": "Commander",
+    "sign-in": "Sign-in & security",
+    "devices": "Devices",
+    "interface": "Language & theme"
   },
   "otp": "Two-factor code",
   "wrong-password": "Incorrect password.",
   "profile": {
-    "title": "Profile",
-    "description": "This name appears on the squadron roster and next to your carriers.",
+    "description": "Shown on the squadron roster and next to your carriers. Spell it as in the game: the desktop app only sends the journals of this commander and your other accounts.",
     "cmdr-name": "CMDR name",
     "alt-title": "Other Elite accounts",
     "alt-description": "Playing more than one Elite account, for example for more carriers? Add their commander names. The desktop app then sends their journals with this account too; it holds back the journals of commanders you haven't listed.",
@@ -21,12 +21,12 @@
     "alt-add": "Add account",
     "alt-limit": "That's the limit: {max} other accounts.",
     "alt-too-long": "At most 64 characters.",
-    "nickname": "Nickname",
-    "saved": "Profile saved."
+    "saved": "CMDR name saved.",
+    "alt-none": "None. Add them if you play more than one Elite account.",
+    "alt-saved": "Other accounts saved."
   },
   "email": {
     "title": "Email address",
-    "current": "Current address",
     "new": "New address",
     "password": "Current password",
     "submit": "Update email",
@@ -35,21 +35,16 @@
   },
   "password": {
     "title": "Password",
-    "description": "Changing your password signs you out on every device, including this browser.",
     "current": "Current password",
     "new": "New password",
     "repeat": "Repeat new password",
     "submit": "Change password",
-    "changed": "Password changed. Sign in again with your new password."
+    "changed": "Password changed. Sign in again with your new password.",
+    "summary": "Changing it signs you out on every device."
   },
   "totp": {
     "title": "Two-factor authentication",
-    "status-on": "Active",
-    "status-pending": "Pending",
-    "status-off": "Off",
-    "off-description": "Require a 6-digit authenticator code in addition to your password.",
     "setup": "Set up",
-    "pending-description": "Setup was started earlier but not confirmed yet. Continue to scan the QR code and finish.",
     "resume": "Continue setup",
     "setup-description": "Scan the QR code with your authenticator app, or enter the setup key manually, then confirm with the 6-digit code.",
     "qr-alt": "QR code for your authenticator app",
@@ -66,13 +61,16 @@
     "on-description": "Signing in requires a code from your authenticator app or a backup code.",
     "disable": "Disable",
     "disable-label": "Code or backup code to confirm",
-    "disabled": "Two-factor authentication disabled."
+    "disabled": "Two-factor authentication disabled.",
+    "summary-on": "On. Signing in asks for a code from your authenticator app.",
+    "summary-pending": "Setup isn't finished yet.",
+    "summary-off": "Off. Add a 6-digit code from an authenticator app to your sign-in.",
+    "later": "Finish later"
   },
   "passkeys": {
     "title": "Passkeys",
     "description": "Sign in with a fingerprint, face scan or device PIN instead of a password.",
     "unsupported": "This browser doesn't support passkeys.",
-    "none": "No passkeys added yet.",
     "name": "Name for the new passkey",
     "name-placeholder": "e.g. Gaming PC",
     "add": "Add",
@@ -80,13 +78,11 @@
     "remove": "Remove passkey {name}",
     "remove-confirm": "Remove",
     "removed": "Passkey \"{name}\" removed.",
-    "load-failed": "Couldn't load your passkeys."
+    "load-failed": "Couldn't load your passkeys.",
+    "summary-none": "None. Sign in with a fingerprint, face scan or device PIN.",
+    "manage": "Manage"
   },
   "discord": {
-    "status-on": "Linked",
-    "status-off": "Not linked",
-    "account": "Discord account",
-    "on-description": "You can sign in with this Discord account.",
     "off-description": "Link your Discord account for one-click sign-in.",
     "link": "Link Discord",
     "linked": "Discord account linked.",
@@ -96,26 +92,33 @@
     "unlinked": "Discord account unlinked."
   },
   "sessions": {
-    "title": "Devices & sessions",
-    "description": "End all active sessions on every device at once, including this browser.",
-    "link-device": "Approve desktop app",
+    "description": "Ends every session, this browser included.",
+    "link-device": "Enter code",
     "logout-all": "Sign out everywhere",
     "logout-all-confirm": "Sign out all devices",
     "logged-out-all": "Signed out on all devices.",
-    "desktop-description": "Approve a Ruehrstaat desktop app sign-in using its 6-digit code.",
+    "desktop-description": "Approve a sign-in with the 6-digit code the app shows.",
     "desktop-apps": "Linked desktop apps",
-    "desktop-apps-empty": "No desktop app is linked. Link one from inside the Ruehrstaat desktop app.",
     "desktop-app-unnamed": "Desktop app",
     "desktop-app-meta": "Linked {linked} · last used {used}",
     "desktop-app-revoke": "Unlink",
     "desktop-app-revoke-confirm": "Unlink app",
     "desktop-app-revoked": "Desktop app unlinked. It stops sending data right away.",
-    "desktop-apps-loading": "Loading linked apps…"
+    "desktop-apps-loading": "Loading linked apps…",
+    "approve-title": "Desktop app sign-in",
+    "desktop-apps-none": "None linked yet.",
+    "manage": "Manage",
+    "logout-all-short": "Sign out"
   },
   "preferences": {
-    "title": "Preferences",
     "language": "Language",
     "language-hint": "Also applies to account emails.",
-    "appearance": "Theme"
-  }
+    "appearance": "Theme",
+    "theme-hint": {
+      "dark": "Always dark.",
+      "light": "Always light.",
+      "system": "Follows your device."
+    }
+  },
+  "change": "Change"
 }

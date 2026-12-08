@@ -6,7 +6,6 @@ declare global {
   type User = {
     id: string;
     email: string;
-    nickname: string;
     cmdrName: string;
     /** The user's other Elite accounts. The desktop app sends their journals with this account too. */
     altCmdrNames?: string[];
@@ -37,7 +36,6 @@ declare global {
 
   type EditUserBody = {
     email?: string;
-    nickname?: string;
     cmdrName?: string;
     /** Replaces the list; the API trims it and drops empty names, repeats and the main commander. */
     altCmdrNames?: string[];
@@ -50,7 +48,6 @@ declare global {
 
   type AdminCreateUserBody = {
     email: string;
-    nickname: string;
     cmdrName: string;
     password: string;
     isAdmin?: boolean;

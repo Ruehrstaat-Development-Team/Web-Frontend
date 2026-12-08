@@ -9,7 +9,7 @@
           <span v-if="self" class="text-xs font-medium text-highlight">{{ $t("you") }}</span>
         </p>
         <p class="truncate text-sm text-muted-foreground">
-          {{ user.nickname }} · <span class="hud-readout">{{ user.email }}</span>
+          <span class="hud-readout">{{ user.email }}</span>
         </p>
         <ul class="flex flex-wrap gap-1.5 pt-1" :aria-label="$ts('status')">
           <li v-if="user.isAdmin">

@@ -1,26 +1,28 @@
 <template>
   <PageHeader :page-title="$ts('title')" :label="$ts('label')" :description="$ts('description')" />
   <PageContent v-if="user" class="pb-16">
-    <div class="grid gap-10">
-      <section v-for="group in groups" :key="group.id" class="grid gap-4" :aria-labelledby="`settings-${group.id}`">
-        <HudSectionLabel :id="`settings-${group.id}`" as="h2">{{ $t(`groups.${group.id}`) }}</HudSectionLabel>
-        <div class="grid items-start gap-4 @4xl/main:grid-cols-2">
-          <component :is="panel" v-for="(panel, index) in group.panels" :key="index" :user="user" />
-        </div>
-      </section>
+    <!-- Two independent columns on wide screens, so an open editor only pushes down its own column. -->
+    <div class="grid items-start gap-6 @5xl/main:grid-cols-2">
+      <div v-for="(column, index) in columns" :key="index" class="grid gap-6">
+        <HudPanel v-for="group in column" :id="`settings-${group.id}`" :key="group.id" :title="$ts(`groups.${group.id}`)" :icon="group.icon" :padded="false" class="scroll-mt-16 @container/panel">
+          <component :is="panel" v-for="(panel, panelIndex) in group.panels" :key="panelIndex" :user="user" />
+        </HudPanel>
+      </div>
     </div>
   </PageContent>
 </template>
 
 <script lang="ts" setup>
+import { LucideIdCard, LucideKeyRound, LucideMonitorCog, LucideMonitorSmartphone, LucideSlidersHorizontal } from "@lucide/vue";
 import {
+  PageSettingsCmdrName,
   PageSettingsDesktop,
   PageSettingsDiscord,
   PageSettingsEmail,
+  PageSettingsOtherCommanders,
   PageSettingsPasskeys,
   PageSettingsPassword,
   PageSettingsPreferences,
-  PageSettingsProfile,
   PageSettingsSessions,
   PageSettingsTwoFactor,
 } from "#components";
@@ -39,11 +41,16 @@ useHead({
 
 const desktop = useDesktop();
 
-const groups = computed(() => [
-  // First inside the desktop app: there they are what this page is opened for, and nowhere else.
-  ...(desktop.inApp.value ? [{ id: "desktop", panels: [PageSettingsDesktop] }] : []),
-  { id: "account", code: "01", panels: [PageSettingsProfile, PageSettingsEmail, PageSettingsPassword] },
-  { id: "security", code: "02", panels: [PageSettingsTwoFactor, PageSettingsPasskeys, PageSettingsDiscord, PageSettingsSessions] },
-  { id: "interface", code: "03", panels: [PageSettingsPreferences] },
+const columns = computed(() => [
+  [
+    // First inside the desktop app: there they are what this page is opened for, and nowhere else.
+    ...(desktop.inApp.value ? [{ id: "desktop", icon: LucideMonitorCog, panels: [PageSettingsDesktop] }] : []),
+    { id: "commander", icon: LucideIdCard, panels: [PageSettingsCmdrName, PageSettingsOtherCommanders] },
+    { id: "sign-in", icon: LucideKeyRound, panels: [PageSettingsEmail, PageSettingsPassword, PageSettingsTwoFactor, PageSettingsPasskeys, PageSettingsDiscord] },
+  ],
+  [
+    { id: "devices", icon: LucideMonitorSmartphone, panels: [PageSettingsSessions] },
+    { id: "interface", icon: LucideSlidersHorizontal, panels: [PageSettingsPreferences] },
+  ],
 ]);
 </script>

@@ -36,7 +36,7 @@
                 </FormControl>
                 <SelectContent>
                   <SelectItem v-for="option in owners" :key="option.id" :value="option.id">
-                    {{ option.cmdrName }} <span class="text-muted-foreground">({{ option.nickname }})</span>
+                    {{ option.cmdrName }}
                   </SelectItem>
                 </SelectContent>
               </Select>

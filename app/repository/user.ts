@@ -7,7 +7,7 @@ export const userRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
     return fetch<User>("users/@me", { method: "GET", query: { full: "true" } });
   },
 
-  /** Own profile (nickname, cmdrName). Admins may also edit others (fresh session required). */
+  /** Own profile (cmdrName, other commanders). Admins may also edit others (fresh session required). */
   editUser(id: string, body: EditUserBody) {
     return fetch<MessageResponse>(`users/${id}`, { method: "PATCH", body });
   },

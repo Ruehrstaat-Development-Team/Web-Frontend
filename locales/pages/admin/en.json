@@ -10,7 +10,7 @@
   "edit-title": "Edit {name}",
   "edit-description": "Changes apply immediately.",
   "directory": "All accounts",
-  "search": "Search by CMDR name, nickname or email",
+  "search": "Search by CMDR name or email",
   "sort": {
     "label": "Sort by",
     "name": "By name",
@@ -73,7 +73,6 @@
   },
   "form": {
     "cmdr-name": "CMDR name",
-    "nickname": "Nickname",
     "email": "Email",
     "password": "Password",
     "is-admin": "Admin",

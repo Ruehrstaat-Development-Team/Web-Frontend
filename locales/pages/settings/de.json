@@ -1,18 +1,18 @@
 {
   "title": "Einstellungen",
   "label": "Konto",
-  "description": "Ändere deinen CMDR-Namen, deine Anmeldemethoden, Sprache und Design.",
+  "description": "Dein CMDR-Name, deine Anmeldung, verknüpfte Geräte, Sprache und Design.",
   "groups": {
     "desktop": "Dieser Computer",
-    "account": "Konto",
-    "security": "Sicherheit",
-    "interface": "Darstellung & Sprache"
+    "commander": "Commander",
+    "sign-in": "Anmeldung & Sicherheit",
+    "devices": "Geräte",
+    "interface": "Sprache & Design"
   },
   "otp": "Zwei-Faktor-Code",
   "wrong-password": "Das Passwort stimmt nicht.",
   "profile": {
-    "title": "Profil",
-    "description": "Unter diesem Namen erscheinst du in der Mitgliederliste und bei deinen Carriern.",
+    "description": "Steht in der Mitgliederliste und bei deinen Carriern. Schreib ihn wie im Spiel: Die Desktop-App sendet nur die Journale dieses Commanders und deiner weiteren Accounts.",
     "cmdr-name": "CMDR-Name",
     "alt-title": "Weitere Elite-Accounts",
     "alt-description": "Du spielst mehr als einen Elite-Account, etwa für mehr Carrier? Trag ihre Commander-Namen ein. Die Desktop-App sendet ihre Journale dann auch mit diesem Konto; Journale von Commandern, die hier fehlen, hält sie zurück.",
@@ -21,12 +21,12 @@
     "alt-add": "Account hinzufügen",
     "alt-limit": "Mehr geht nicht: höchstens {max} weitere Accounts.",
     "alt-too-long": "Höchstens 64 Zeichen.",
-    "nickname": "Spitzname",
-    "saved": "Profil gespeichert."
+    "saved": "CMDR-Name gespeichert.",
+    "alt-none": "Keine. Trag sie ein, wenn du mehr als einen Elite-Account spielst.",
+    "alt-saved": "Weitere Accounts gespeichert."
   },
   "email": {
     "title": "E-Mail-Adresse",
-    "current": "Aktuelle Adresse",
     "new": "Neue Adresse",
     "password": "Aktuelles Passwort",
     "submit": "E-Mail ändern",
@@ -35,21 +35,16 @@
   },
   "password": {
     "title": "Passwort",
-    "description": "Nach einer Passwortänderung wirst du auf allen Geräten abgemeldet, auch hier im Browser.",
     "current": "Aktuelles Passwort",
     "new": "Neues Passwort",
     "repeat": "Neues Passwort wiederholen",
     "submit": "Passwort ändern",
-    "changed": "Passwort geändert. Melde dich jetzt mit dem neuen Passwort an."
+    "changed": "Passwort geändert. Melde dich jetzt mit dem neuen Passwort an.",
+    "summary": "Eine Änderung meldet dich auf allen Geräten ab."
   },
   "totp": {
     "title": "Zwei-Faktor-Authentifizierung",
-    "status-on": "Aktiv",
-    "status-pending": "Offen",
-    "status-off": "Aus",
-    "off-description": "Sichere dein Konto zusätzlich zum Passwort mit einem 6-stelligen Code aus einer Authenticator-App.",
     "setup": "Einrichten",
-    "pending-description": "Die Einrichtung wurde gestartet, aber noch nicht bestätigt. Scanne den Code erneut, um sie abzuschließen.",
     "resume": "Weiter einrichten",
     "setup-description": "Scanne den QR-Code mit deiner Authenticator-App oder gib den Schlüssel manuell ein. Bestätige anschließend mit dem angezeigten Code.",
     "qr-alt": "QR-Code für deine Authenticator-App",
@@ -66,13 +61,16 @@
     "on-description": "Beim Anmelden wird ein Code aus deiner Authenticator-App oder ein Backup-Code abgefragt.",
     "disable": "Deaktivieren",
     "disable-label": "Code oder Backup-Code zur Bestätigung",
-    "disabled": "Zwei-Faktor-Schutz deaktiviert."
+    "disabled": "Zwei-Faktor-Schutz deaktiviert.",
+    "summary-on": "An. Bei der Anmeldung fragen wir nach einem Code aus deiner Authenticator-App.",
+    "summary-pending": "Die Einrichtung ist noch nicht abgeschlossen.",
+    "summary-off": "Aus. Sichere deine Anmeldung zusätzlich mit einem 6-stelligen Code aus einer Authenticator-App.",
+    "later": "Später abschließen"
   },
   "passkeys": {
     "title": "Passkeys",
     "description": "Melde dich per Fingerabdruck, Gesichtserkennung oder Geräte-PIN statt mit Passwort an.",
     "unsupported": "Dieser Browser unterstützt keine Passkeys.",
-    "none": "Noch keine Passkeys hinterlegt.",
     "name": "Name für den neuen Passkey",
     "name-placeholder": "z. B. Gaming-PC",
     "add": "Hinzufügen",
@@ -80,13 +78,11 @@
     "remove": "Passkey {name} entfernen",
     "remove-confirm": "Entfernen",
     "removed": "Passkey „{name}“ entfernt.",
-    "load-failed": "Passkeys konnten nicht geladen werden."
+    "load-failed": "Passkeys konnten nicht geladen werden.",
+    "summary-none": "Keine. Melde dich per Fingerabdruck, Gesichtsscan oder Geräte-PIN an.",
+    "manage": "Verwalten"
   },
   "discord": {
-    "status-on": "Verknüpft",
-    "status-off": "Nicht verknüpft",
-    "account": "Discord-Konto",
-    "on-description": "Du kannst dich mit diesem Discord-Konto anmelden.",
     "off-description": "Verknüpfe dein Discord-Konto, um dich mit einem Klick anzumelden.",
     "link": "Discord verknüpfen",
     "linked": "Discord-Konto verknüpft.",
@@ -96,26 +92,33 @@
     "unlinked": "Discord-Konto getrennt."
   },
   "sessions": {
-    "title": "Geräte & Sitzungen",
-    "description": "Beende alle aktiven Sitzungen auf sämtlichen Geräten auf einmal, auch in diesem Browser.",
-    "link-device": "Desktop-App freigeben",
+    "description": "Beendet jede Sitzung, auch hier im Browser.",
+    "link-device": "Code eingeben",
     "logout-all": "Überall abmelden",
     "logout-all-confirm": "Alle Geräte abmelden",
     "logged-out-all": "Auf allen Geräten abgemeldet.",
-    "desktop-description": "Gib eine Anmeldung der Ruehrstaat-Desktop-App mit dem 6-stelligen Code frei.",
+    "desktop-description": "Bestätige eine Anmeldung mit dem 6-stelligen Code aus der App.",
     "desktop-apps": "Verknüpfte Desktop-Apps",
-    "desktop-apps-empty": "Keine Desktop-App verknüpft. Verknüpfe sie direkt in der Ruehrstaat-Desktop-App.",
     "desktop-app-unnamed": "Desktop-App",
     "desktop-app-meta": "Verknüpft am {linked} · zuletzt genutzt {used}",
     "desktop-app-revoke": "Trennen",
     "desktop-app-revoke-confirm": "App trennen",
     "desktop-app-revoked": "Desktop-App getrennt. Sie sendet ab sofort keine Daten mehr.",
-    "desktop-apps-loading": "Verknüpfte Apps werden geladen …"
+    "desktop-apps-loading": "Verknüpfte Apps werden geladen …",
+    "approve-title": "Anmeldung der Desktop-App",
+    "desktop-apps-none": "Noch keine verknüpft.",
+    "manage": "Verwalten",
+    "logout-all-short": "Abmelden"
   },
   "preferences": {
-    "title": "Darstellung & Sprache",
     "language": "Sprache",
     "language-hint": "Gilt auch für Konto-E-Mails.",
-    "appearance": "Design"
-  }
+    "appearance": "Design",
+    "theme-hint": {
+      "dark": "Immer dunkel.",
+      "light": "Immer hell.",
+      "system": "Folgt deinem Gerät."
+    }
+  },
+  "change": "Ändern"
 }

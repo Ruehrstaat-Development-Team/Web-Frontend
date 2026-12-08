@@ -1,34 +1,39 @@
 <template>
-  <HudPanel :title="$ts('password.title')" :icon="LucideLockKeyhole">
-    <form class="grid gap-4" novalidate @submit="onSubmit">
-      <p class="text-sm text-muted-foreground">{{ $t("password.description") }}</p>
-      <input type="email" name="username" autocomplete="username" :value="user.email" class="sr-only" tabindex="-1" aria-hidden="true" readonly />
-      <DefaultLabeledInput :label="$ts('password.current')" name="oldPassword" v-slot="field">
-        <Input type="password" autocomplete="current-password" v-bind="field" />
-      </DefaultLabeledInput>
-      <DefaultLabeledInput :label="$ts('password.new')" name="newPassword" v-slot="field">
-        <Input type="password" autocomplete="new-password" v-bind="field" />
-      </DefaultLabeledInput>
-      <FormPasswordChecklist :password="form.values.newPassword" class="-mt-1" />
-      <DefaultLabeledInput :label="$ts('password.repeat')" name="passwordRepeat" v-slot="field">
-        <Input type="password" autocomplete="new-password" v-bind="field" />
-      </DefaultLabeledInput>
-      <DefaultLabeledInput v-if="user.hasTotp" :label="$ts('otp')" name="otp" v-slot="field">
-        <Input autocomplete="one-time-code" spellcheck="false" autocapitalize="off" class="hud-readout tracking-[0.3em]" v-bind="field" />
-      </DefaultLabeledInput>
-      <HudAlert v-if="formError" variant="error">{{ formError }}</HudAlert>
-      <div class="flex justify-end">
-        <Button type="submit" variant="secondary" :disabled="busy">
-          <LucideLoaderCircle v-if="busy" class="animate-spin" />
-          {{ $t("password.submit") }}
-        </Button>
-      </div>
-    </form>
-  </HudPanel>
+  <PageSettingsRow v-model:open="open" :label="$ts('password.title')">
+    {{ $t("password.summary") }}
+    <template v-if="!open" #action>
+      <Button type="button" variant="outline" size="sm" :aria-expanded="open" @click="open = true">{{ $t("change") }}</Button>
+    </template>
+    <template #editor>
+      <form class="grid max-w-md gap-4" novalidate @submit="onSubmit">
+        <input type="email" name="username" autocomplete="username" :value="user.email" class="sr-only" tabindex="-1" aria-hidden="true" readonly />
+        <DefaultLabeledInput :label="$ts('password.current')" name="oldPassword" v-slot="field">
+          <Input type="password" autocomplete="current-password" v-bind="field" />
+        </DefaultLabeledInput>
+        <DefaultLabeledInput :label="$ts('password.new')" name="newPassword" v-slot="field">
+          <Input type="password" autocomplete="new-password" v-bind="field" />
+        </DefaultLabeledInput>
+        <FormPasswordChecklist :password="form.values.newPassword" class="-mt-1" />
+        <DefaultLabeledInput :label="$ts('password.repeat')" name="passwordRepeat" v-slot="field">
+          <Input type="password" autocomplete="new-password" v-bind="field" />
+        </DefaultLabeledInput>
+        <DefaultLabeledInput v-if="user.hasTotp" :label="$ts('otp')" name="otp" v-slot="field">
+          <Input autocomplete="one-time-code" spellcheck="false" autocapitalize="off" class="hud-readout tracking-[0.3em]" v-bind="field" />
+        </DefaultLabeledInput>
+        <HudAlert v-if="formError" variant="error">{{ formError }}</HudAlert>
+        <div class="flex justify-end gap-2">
+          <Button type="button" variant="ghost" @click="open = false">{{ $t("common.cancel") }}</Button>
+          <Button type="submit" variant="primary" :disabled="busy">
+            <LucideLoaderCircle v-if="busy" class="animate-spin" />
+            {{ $t("password.submit") }}
+          </Button>
+        </div>
+      </form>
+    </template>
+  </PageSettingsRow>
 </template>
 
 <script lang="ts" setup>
-import { LucideLockKeyhole } from "@lucide/vue";
 import { toast } from "vue-sonner";
 import { z } from "zod";
 
@@ -41,6 +46,7 @@ const userApi = userRepository($api);
 const { message } = useApiError();
 const validators = useValidators();
 
+const open = ref(false);
 const busy = ref(false);
 const formError = ref<string | null>(null);
 
@@ -58,6 +64,12 @@ const form = useForm({
       )
     )
   ),
+});
+
+watch(open, (value) => {
+  if (!value) return;
+  formError.value = null;
+  form.resetForm();
 });
 
 const onSubmit = form.handleSubmit(async ({ oldPassword, newPassword, otp }) => {

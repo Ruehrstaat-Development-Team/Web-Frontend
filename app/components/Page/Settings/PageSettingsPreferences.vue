@@ -1,48 +1,48 @@
 <template>
-  <HudPanel :title="$ts('preferences.title')" :icon="LucideSlidersHorizontal">
-    <div class="grid gap-6">
-      <fieldset class="grid gap-2">
-        <legend class="mb-2 text-xs font-medium text-muted-foreground">{{ $t("preferences.language") }}</legend>
-        <div class="grid grid-cols-2 gap-2" role="radiogroup" :aria-label="$ts('preferences.language')">
-          <button
-            v-for="locale in $getLocales()"
-            :key="locale.code"
-            type="button"
-            role="radio"
-            :aria-checked="locale.code === $getLocale()"
-            :class="optionClass(locale.code === $getLocale())"
-            @click="$switchLocale(locale.code)"
-          >
-            <span>{{ locale.displayName }}</span>
-            <span class="hud-readout text-[0.625rem] uppercase opacity-70">{{ locale.code }}</span>
-          </button>
-        </div>
-        <p class="text-xs text-muted-foreground">{{ $t("preferences.language-hint") }}</p>
-      </fieldset>
+  <PageSettingsRow :label="$ts('preferences.language')">
+    {{ $t("preferences.language-hint") }}
+    <template #action>
+      <div class="flex" role="radiogroup" :aria-label="$ts('preferences.language')">
+        <button
+          v-for="locale in $getLocales()"
+          :key="locale.code"
+          type="button"
+          role="radio"
+          :aria-checked="locale.code === $getLocale()"
+          :class="optionClass(locale.code === $getLocale())"
+          @click="$switchLocale(locale.code)"
+        >
+          {{ locale.displayName }}
+        </button>
+      </div>
+    </template>
+  </PageSettingsRow>
 
-      <fieldset class="grid gap-2">
-        <legend class="mb-2 text-xs font-medium text-muted-foreground">{{ $t("preferences.appearance") }}</legend>
-        <div class="grid grid-cols-3 gap-2" role="radiogroup" :aria-label="$ts('preferences.appearance')">
-          <button
-            v-for="option in modes"
-            :key="option.value"
-            type="button"
-            role="radio"
-            :aria-checked="colorMode.preference === option.value"
-            :class="optionClass(colorMode.preference === option.value)"
-            @click="colorMode.preference = option.value"
-          >
-            <component :is="option.icon" class="size-4" aria-hidden="true" />
-            <span>{{ $t(option.label) }}</span>
-          </button>
-        </div>
-      </fieldset>
-    </div>
-  </HudPanel>
+  <PageSettingsRow :label="$ts('preferences.appearance')">
+    {{ $t(`preferences.theme-hint.${colorMode.preference}`) }}
+    <template #action>
+      <div class="flex" role="radiogroup" :aria-label="$ts('preferences.appearance')">
+        <button
+          v-for="option in modes"
+          :key="option.value"
+          type="button"
+          role="radio"
+          :aria-checked="colorMode.preference === option.value"
+          :class="optionClass(colorMode.preference === option.value)"
+          @click="colorMode.preference = option.value"
+        >
+          <component :is="option.icon" class="size-3.5" aria-hidden="true" />
+          {{ $t(option.label) }}
+        </button>
+      </div>
+    </template>
+  </PageSettingsRow>
 </template>
 
 <script lang="ts" setup>
-import { LucideMonitorCog, LucideMoon, LucideSlidersHorizontal, LucideSun } from "@lucide/vue";
+// Several rows, no single root: the page's `user` prop isn't needed here.
+defineOptions({ inheritAttrs: false });
+import { LucideMonitorCog, LucideMoon, LucideSun } from "@lucide/vue";
 import { cn } from "@/lib/utils";
 
 const colorMode = useColorMode();
@@ -54,7 +54,8 @@ const modes = [
 
 const optionClass = (selected: boolean) =>
   cn(
-    "flex h-11 cursor-pointer items-center justify-center gap-2 border font-headline text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-    selected ? "border-primary bg-primary/14 font-semibold text-highlight" : "border-border text-muted-foreground hover:border-highlight/50 hover:text-foreground"
+    // Joined segments: neighbours share a border, the chosen one sits on top of both.
+    "relative -ms-px flex h-8 cursor-pointer items-center justify-center gap-1.5 border px-3 font-headline text-xs font-medium transition-colors first:ms-0 focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    selected ? "z-10 border-primary bg-primary/14 font-semibold text-highlight" : "border-border text-muted-foreground hover:text-foreground"
   );
 </script>

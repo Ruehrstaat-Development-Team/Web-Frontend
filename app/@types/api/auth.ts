@@ -18,7 +18,6 @@ declare global {
   type RegisterBody = {
     email: string;
     password: string;
-    nickname: string;
     cmdrName: string;
   };
 

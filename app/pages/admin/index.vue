@@ -111,7 +111,7 @@ const filtered = computed(() => {
   const query = search.value.trim().toLowerCase();
   const byName = (a: User, b: User) => a.cmdrName.localeCompare(b.cmdrName);
   return [...(users.value ?? [])]
-    .filter((entry) => !query || [entry.cmdrName, entry.nickname, entry.email].some((value) => value.toLowerCase().includes(query)))
+    .filter((entry) => !query || [entry.cmdrName, entry.email, ...(entry.altCmdrNames ?? [])].some((value) => value.toLowerCase().includes(query)))
     .sort(sortBy.value === "rank" ? (a, b) => compareSquadronRank(a.squadronRank, b.squadronRank) || byName(a, b) : byName);
 });
 const stats = computed(() => ({

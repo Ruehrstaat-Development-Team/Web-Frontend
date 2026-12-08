@@ -29,7 +29,6 @@
   },
   "form-register": {
     "cmdr-name": "CMDR name",
-    "nickname": "Nickname",
     "email": "Email",
     "password": "Password",
     "password-repeat": "Repeat password",

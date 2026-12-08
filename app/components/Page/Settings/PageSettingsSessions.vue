@@ -1,67 +1,74 @@
 <template>
-  <HudPanel :title="$ts('sessions.title')" :icon="LucideMonitorSmartphone">
-    <div class="grid gap-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <p class="min-w-0 flex-1 basis-56 text-sm text-muted-foreground">{{ $t("sessions.desktop-description") }}</p>
-        <i18n-link :to="{ name: 'link-device' }" :class="buttonVariants({ variant: 'outline' })">
-          <LucideMonitorUp />
-          {{ $t("sessions.link-device") }}
-        </i18n-link>
-      </div>
-      <HudDivider />
-      <section class="grid gap-3" aria-labelledby="settings-desktop-apps">
-        <h3 id="settings-desktop-apps" class="text-sm font-medium">{{ $t("sessions.desktop-apps") }}</h3>
-        <p v-if="devices === null && !devicesError" class="text-sm text-muted-foreground">{{ $t("sessions.desktop-apps-loading") }}</p>
-        <HudAlert v-else-if="devicesError" variant="error">{{ devicesError }}</HudAlert>
-        <p v-else-if="devices?.length === 0" class="text-sm text-muted-foreground">{{ $t("sessions.desktop-apps-empty") }}</p>
-        <ul v-else class="grid gap-2">
-          <li v-for="device in devices" :key="device.id" class="flex flex-wrap items-center justify-between gap-3 border border-border px-4 py-3">
-            <div class="min-w-0 flex-1 basis-48">
-              <p class="truncate text-sm font-medium">{{ device.deviceName || $t("sessions.desktop-app-unnamed") }}</p>
-              <p class="text-xs text-muted-foreground">
-                {{ $t("sessions.desktop-app-meta", { linked: date(device.createdAt), used: device.lastUsedAt ? date(device.lastUsedAt) : "–" }) }}
-              </p>
-            </div>
-            <div class="flex gap-2">
-              <template v-if="revoking === device.id">
-                <Button type="button" variant="ghost" size="sm" :disabled="busy" @click="revoking = null">{{ $t("common.cancel") }}</Button>
-                <Button type="button" variant="destructive" size="sm" :disabled="busy" @click="revoke(device.id)">
-                  <LucideLoaderCircle v-if="busy" class="animate-spin" />
-                  {{ $t("sessions.desktop-app-revoke-confirm") }}
-                </Button>
-              </template>
-              <Button v-else type="button" variant="outline" size="sm" @click="revoking = device.id">
-                <LucideUnlink />
-                {{ $t("sessions.desktop-app-revoke") }}
+  <PageSettingsRow :label="$ts('sessions.approve-title')">
+    {{ $t("sessions.desktop-description") }}
+    <template #action>
+      <i18n-link :to="{ name: 'link-device' }" :class="buttonVariants({ variant: 'outline', size: 'sm' })">
+        <LucideMonitorUp />
+        {{ $t("sessions.link-device") }}
+      </i18n-link>
+    </template>
+  </PageSettingsRow>
+
+  <PageSettingsRow v-model:open="managing" :label="$ts('sessions.desktop-apps')">
+    <span v-if="devicesError" class="text-destructive">{{ devicesError }}</span>
+    <span v-else-if="devices === null">{{ $t("sessions.desktop-apps-loading") }}</span>
+    <span v-else-if="devices.length" class="text-foreground">{{ list.format(devices.map(deviceName)) }}</span>
+    <span v-else>{{ $t("sessions.desktop-apps-none") }}</span>
+    <template v-if="!managing && devices?.length" #action>
+      <Button type="button" variant="outline" size="sm" :aria-expanded="managing" @click="managing = true">{{ $t("sessions.manage") }}</Button>
+    </template>
+    <template #editor>
+      <ul class="grid max-w-xl gap-2">
+        <li v-for="device in devices" :key="device.id" class="flex flex-wrap items-center justify-between gap-3 border border-border bg-card px-4 py-3">
+          <div class="min-w-0 flex-1 basis-48">
+            <p class="truncate text-sm font-medium">{{ deviceName(device) }}</p>
+            <p class="text-xs text-muted-foreground">
+              {{ $t("sessions.desktop-app-meta", { linked: date(device.createdAt), used: device.lastUsedAt ? date(device.lastUsedAt) : "–" }) }}
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <template v-if="revoking === device.id">
+              <Button type="button" variant="ghost" size="sm" :disabled="busy" @click="revoking = null">{{ $t("common.cancel") }}</Button>
+              <Button type="button" variant="destructive" size="sm" :disabled="busy" @click="revoke(device.id)">
+                <LucideLoaderCircle v-if="busy" class="animate-spin" />
+                {{ $t("sessions.desktop-app-revoke-confirm") }}
               </Button>
-            </div>
-          </li>
-        </ul>
-      </section>
-      <HudDivider />
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <p class="min-w-0 flex-1 basis-56 text-sm text-muted-foreground">{{ $t("sessions.description") }}</p>
-        <div class="flex gap-2">
-          <template v-if="confirming">
-            <Button type="button" variant="ghost" @click="confirming = false">{{ $t("common.cancel") }}</Button>
-            <Button type="button" variant="destructive" :disabled="busy" @click="logoutEverywhere">
-              <LucideLoaderCircle v-if="busy" class="animate-spin" />
-              {{ $t("sessions.logout-all-confirm") }}
+            </template>
+            <Button v-else type="button" variant="outline" size="sm" @click="revoking = device.id">
+              <LucideUnlink />
+              {{ $t("sessions.desktop-app-revoke") }}
             </Button>
-          </template>
-          <Button v-else type="button" variant="outline" class="border-destructive/50 text-destructive hover:bg-destructive/10 hover:text-destructive" @click="confirming = true">
-            <LucideLogOut />
-            {{ $t("sessions.logout-all") }}
-          </Button>
-        </div>
+          </div>
+        </li>
+      </ul>
+      <div class="flex max-w-xl justify-end">
+        <Button type="button" variant="outline" @click="managing = false">{{ $t("common.close") }}</Button>
       </div>
-      <HudAlert v-if="error" variant="error">{{ error }}</HudAlert>
-    </div>
-  </HudPanel>
+    </template>
+  </PageSettingsRow>
+
+  <PageSettingsRow :label="$ts('sessions.logout-all')">
+    {{ $t("sessions.description") }}
+    <template #action>
+      <template v-if="confirming">
+        <Button type="button" variant="ghost" size="sm" @click="confirming = false">{{ $t("common.cancel") }}</Button>
+        <Button type="button" variant="destructive" size="sm" :disabled="busy" @click="logoutEverywhere">
+          <LucideLoaderCircle v-if="busy" class="animate-spin" />
+          {{ $t("sessions.logout-all-confirm") }}
+        </Button>
+      </template>
+      <Button v-else type="button" variant="outline" size="sm" class="border-destructive/50 text-destructive hover:bg-destructive/10 hover:text-destructive" @click="confirming = true">
+        <LucideLogOut />
+        {{ $t("sessions.logout-all-short") }}
+      </Button>
+    </template>
+  </PageSettingsRow>
+  <p v-if="error" class="px-6 pb-3 text-sm text-destructive" role="alert">{{ error }}</p>
 </template>
 
 <script lang="ts" setup>
-import { LucideMonitorSmartphone } from "@lucide/vue";
+// Several rows, no single root: the page's `user` prop isn't needed here.
+defineOptions({ inheritAttrs: false });
 import { toast } from "vue-sonner";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -79,6 +86,14 @@ const error = ref<string | null>(null);
 const devices = ref<DesktopDevice[] | null>(null);
 const devicesError = ref<string | null>(null);
 const revoking = ref<string | null>(null);
+const managing = ref(false);
+
+const list = computed(() => new Intl.ListFormat($getLocale(), { style: "short", type: "unit" }));
+const deviceName = (device: DesktopDevice) => device.deviceName || $ts("sessions.desktop-app-unnamed");
+
+watch(managing, (value) => {
+  if (!value) revoking.value = null;
+});
 
 const dateFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { dateStyle: "medium" }));
 const date = (value: string) => dateFormat.value.format(new Date(value));
@@ -101,6 +116,7 @@ async function revoke(id: string) {
     await authApi.revokeDesktopDevice(id);
     devices.value = devices.value?.filter((device) => device.id !== id) ?? null;
     revoking.value = null;
+    if (!devices.value?.length) managing.value = false;
     toast.success($ts("sessions.desktop-app-revoked"));
   } catch (err) {
     error.value = message(err);

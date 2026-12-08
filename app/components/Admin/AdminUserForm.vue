@@ -4,13 +4,10 @@
       <DefaultLabeledInput :label="$ts('form.cmdr-name')" name="cmdrName" v-slot="field">
         <Input autocomplete="off" spellcheck="false" v-bind="field" />
       </DefaultLabeledInput>
-      <DefaultLabeledInput :label="$ts('form.nickname')" name="nickname" v-slot="field">
-        <Input autocomplete="off" v-bind="field" />
+      <DefaultLabeledInput :label="$ts('form.email')" name="email" v-slot="field">
+        <Input type="email" autocomplete="off" inputmode="email" v-bind="field" />
       </DefaultLabeledInput>
     </div>
-    <DefaultLabeledInput :label="$ts('form.email')" name="email" v-slot="field">
-      <Input type="email" autocomplete="off" inputmode="email" v-bind="field" />
-    </DefaultLabeledInput>
     <FormField v-if="target" v-slot="{ componentField }" name="squadronRank">
       <FormItem>
         <FormLabel>{{ $t("form.rank") }}</FormLabel>
@@ -82,7 +79,6 @@ const form = useForm({
     toTypedSchema(
       z.object({
         cmdrName: validators.required(),
-        nickname: validators.required(),
         email: validators.email(),
         password: props.target ? z.string().optional() : validators.newPassword(),
         isAdmin: z.boolean().optional(),
@@ -90,15 +86,14 @@ const form = useForm({
       })
     )
   ),
-  initialValues: props.target ? { cmdrName: props.target.cmdrName, nickname: props.target.nickname, email: props.target.email, squadronRank: props.target.squadronRank } : { isAdmin: false },
+  initialValues: props.target ? { cmdrName: props.target.cmdrName, email: props.target.email, squadronRank: props.target.squadronRank } : { isAdmin: false },
 });
 
 /** Only the fields that changed: the API treats every field it gets as an edit. */
-function changes(values: { cmdrName: string; nickname: string; email: string; squadronRank?: SquadronRank }, target: User): EditUserBody {
+function changes(values: { cmdrName: string; email: string; squadronRank?: SquadronRank }, target: User): EditUserBody {
   const body: EditUserBody = {};
   if (values.squadronRank && values.squadronRank !== target.squadronRank) body.squadronRank = values.squadronRank;
   if (values.cmdrName !== target.cmdrName) body.cmdrName = values.cmdrName;
-  if (values.nickname !== target.nickname) body.nickname = values.nickname;
   if (values.email.toLowerCase() !== target.email.toLowerCase()) body.email = values.email;
   return body;
 }
@@ -114,7 +109,7 @@ const onSubmit = form.handleSubmit(async (values) => {
       if ((await run(() => userApi.editUser(target.id, body))) === undefined) return;
       emit("saved", { id: target.id, cmdrName: values.cmdrName }, false);
     } else {
-      const created = await run(() => userApi.createUser({ cmdrName: values.cmdrName, nickname: values.nickname, email: values.email, password: values.password ?? "", isAdmin: !!values.isAdmin }));
+      const created = await run(() => userApi.createUser({ cmdrName: values.cmdrName, email: values.email, password: values.password ?? "", isAdmin: !!values.isAdmin }));
       if (created === undefined) return;
       emit("saved", { id: created.id, cmdrName: created.cmdrName }, true);
     }

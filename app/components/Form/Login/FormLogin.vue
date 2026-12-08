@@ -98,7 +98,7 @@ const form = useForm({
 const redirectTarget = () => safeRedirectTarget(route.query.redirect);
 
 async function finish(user: User) {
-  toast.success($ts("form-login.welcome", { name: user.cmdrName || user.nickname }));
+  toast.success($ts("form-login.welcome", { name: user.cmdrName }));
   await navigateTo(redirectTarget() ?? $localeRoute({ name: "index" }), { replace: true });
 }
 

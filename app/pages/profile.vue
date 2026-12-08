@@ -15,7 +15,6 @@
           <div class="min-w-0 space-y-1">
             <p class="text-xs font-medium text-muted-foreground">{{ $t("commander") }}</p>
             <p class="truncate font-headline text-2xl font-bold tracking-[-0.02em] sm:text-3xl">{{ user.cmdrName }}</p>
-            <p class="truncate text-sm text-muted-foreground">{{ user.nickname }}</p>
           </div>
         </div>
         <div class="mt-6 flex flex-wrap gap-2">

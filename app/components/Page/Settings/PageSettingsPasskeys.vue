@@ -1,32 +1,34 @@
 <template>
-  <HudPanel :title="$ts('passkeys.title')" :icon="LucideKeyRound">
-    <template #actions>
-      <Badge variant="secondary">{{ passkeys.length }}</Badge>
+  <PageSettingsRow v-model:open="open" :label="$ts('passkeys.title')">
+    <span v-if="passkeys.length" class="text-foreground">{{ list.format(passkeys) }}</span>
+    <span v-else-if="loaded">{{ $t("passkeys.summary-none") }}</span>
+    <template v-if="!open" #action>
+      <Button type="button" variant="outline" size="sm" :aria-expanded="open" @click="open = true">
+        {{ $t(passkeys.length ? "passkeys.manage" : "passkeys.add") }}
+      </Button>
     </template>
-
-    <div class="grid gap-4">
-      <p class="text-sm text-muted-foreground">{{ $t("passkeys.description") }}</p>
+    <template #editor>
+      <p class="max-w-prose text-sm text-muted-foreground">{{ $t("passkeys.description") }}</p>
       <HudAlert v-if="!supported" variant="warning">{{ $t("passkeys.unsupported") }}</HudAlert>
 
-      <ul v-if="passkeys.length" class="divide-y divide-border border-y border-border">
+      <ul v-if="passkeys.length" class="max-w-md divide-y divide-border border-y border-border">
         <li v-for="name in passkeys" :key="name" class="flex min-h-12 items-center gap-3 py-2">
           <LucideFingerprint class="size-4 shrink-0 text-highlight" aria-hidden="true" />
           <span class="min-w-0 flex-1 truncate">{{ name }}</span>
           <template v-if="confirming === name">
+            <Button type="button" size="sm" variant="ghost" @click="confirming = null">{{ $t("common.cancel") }}</Button>
             <Button type="button" size="sm" variant="destructive" :disabled="!!busy" @click="remove(name)">
               <LucideLoaderCircle v-if="busy === name" class="animate-spin" />
               {{ $t("passkeys.remove-confirm") }}
             </Button>
-            <Button type="button" size="sm" variant="ghost" @click="confirming = null">{{ $t("common.cancel") }}</Button>
           </template>
           <Button v-else type="button" size="sm" variant="ghost" :aria-label="$ts('passkeys.remove', { name })" @click="confirming = name">
             <LucideTrash2 />
           </Button>
         </li>
       </ul>
-      <p v-else-if="loaded" class="text-sm text-muted-foreground">{{ $t("passkeys.none") }}</p>
 
-      <form v-if="supported" class="grid gap-2" novalidate @submit.prevent="add">
+      <form v-if="supported" class="grid max-w-md gap-2" novalidate @submit.prevent="add">
         <Label for="passkey-name">{{ $t("passkeys.name") }}</Label>
         <div class="flex gap-2">
           <Input id="passkey-name" v-model="newName" :placeholder="$ts('passkeys.name-placeholder')" maxlength="64" autocomplete="off" />
@@ -38,17 +40,22 @@
         </div>
       </form>
       <HudAlert v-if="error" variant="error">{{ error }}</HudAlert>
-    </div>
-  </HudPanel>
+      <div class="flex max-w-md justify-end">
+        <Button type="button" variant="outline" @click="open = false">{{ $t("common.close") }}</Button>
+      </div>
+    </template>
+  </PageSettingsRow>
+  <p v-if="error && !open" class="px-6 pb-3 text-sm text-destructive" role="alert">{{ error }}</p>
 </template>
 
 <script lang="ts" setup>
-import { LucideKeyRound } from "@lucide/vue";
+// Several rows, no single root: the page's `user` prop isn't needed here.
+defineOptions({ inheritAttrs: false });
 import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
 import { toast } from "vue-sonner";
 
 const { $api } = useNuxtApp();
-const { $ts } = useI18n();
+const { $ts, $getLocale } = useI18n();
 const { run } = useFreshAction();
 const userApi = userRepository($api);
 const { message } = useApiError();
@@ -58,6 +65,14 @@ const busy = ref<false | "add" | string>(false);
 const error = ref<string | null>(null);
 const newName = ref("");
 const confirming = ref<string | null>(null);
+const open = ref(false);
+const list = computed(() => new Intl.ListFormat($getLocale(), { style: "short", type: "unit" }));
+
+watch(open, (value) => {
+  if (value) return;
+  confirming.value = null;
+  newName.value = "";
+});
 
 const { data, status, refresh } = useAsyncData("settings-passkeys", () => userApi.getPasskeys(), { default: () => [] as string[] });
 const passkeys = computed(() => data.value ?? []);

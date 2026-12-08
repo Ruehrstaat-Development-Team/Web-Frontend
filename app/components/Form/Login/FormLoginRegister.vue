@@ -10,14 +10,9 @@
   </div>
 
   <form v-else class="grid gap-4" novalidate @submit="onSubmit">
-    <div class="grid gap-4 sm:grid-cols-2">
-      <DefaultLabeledInput :label="$ts('form-register.cmdr-name')" name="cmdrName" v-slot="field">
-        <Input autocomplete="off" spellcheck="false" v-bind="field" />
-      </DefaultLabeledInput>
-      <DefaultLabeledInput :label="$ts('form-register.nickname')" name="nickname" v-slot="field">
-        <Input autocomplete="nickname" v-bind="field" />
-      </DefaultLabeledInput>
-    </div>
+    <DefaultLabeledInput :label="$ts('form-register.cmdr-name')" name="cmdrName" v-slot="field">
+      <Input autocomplete="off" spellcheck="false" v-bind="field" />
+    </DefaultLabeledInput>
     <DefaultLabeledInput :label="$ts('form-register.email')" name="email" v-slot="field">
       <Input type="email" autocomplete="email" inputmode="email" v-bind="field" />
     </DefaultLabeledInput>
@@ -56,7 +51,6 @@ const form = useForm({
     toTypedSchema(
       validators.matchingPasswords({
         cmdrName: validators.required(),
-        nickname: validators.required(),
         email: validators.email(),
         password: validators.newPassword(),
         passwordRepeat: validators.required(),

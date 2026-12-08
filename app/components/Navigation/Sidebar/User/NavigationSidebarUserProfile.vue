@@ -6,10 +6,10 @@
     </div>
     <span v-if="expanded" class="flex min-w-0 grow flex-col items-start text-left">
       <span class="w-full truncate font-headline text-sm font-semibold text-foreground">
-        {{ user ? user.cmdrName || user.nickname : $t("layout-default.menu.guest") }}
+        {{ user ? user.cmdrName : $t("layout-default.menu.guest") }}
       </span>
       <span class="w-full truncate text-xs text-sidebar-muted-foreground">
-        <template v-if="user">{{ user.squadronRank ? $t("ranks." + user.squadronRank) : user.nickname }}</template>
+        <template v-if="user">{{ $t("ranks." + (user.squadronRank || "none")) }}</template>
         <template v-else>{{ $t("layout-default.menu.not-signed-in") }}</template>
       </span>
     </span>

@@ -1,39 +1,24 @@
 <template>
-  <HudPanel title="Discord" :icon="DiscordIcon">
-    <template #actions>
-      <Badge :variant="user.linkedDiscord ? 'success' : 'outline'">{{ $t(user.linkedDiscord ? "discord.status-on" : "discord.status-off") }}</Badge>
+  <PageSettingsRow label="Discord">
+    <span v-if="user.linkedDiscord" class="hud-readout text-foreground">@{{ user.linkedDiscord }}</span>
+    <span v-else>{{ $t("discord.off-description") }}</span>
+    <template #action>
+      <template v-if="user.linkedDiscord && confirmingUnlink">
+        <Button type="button" variant="ghost" size="sm" @click="confirmingUnlink = false">{{ $t("common.cancel") }}</Button>
+        <Button type="button" variant="destructive" size="sm" :disabled="busy" @click="unlink">
+          <LucideLoaderCircle v-if="busy" class="animate-spin" />
+          {{ $t("discord.unlink-confirm") }}
+        </Button>
+      </template>
+      <Button v-else-if="user.linkedDiscord" type="button" variant="outline" size="sm" @click="confirmingUnlink = true">{{ $t("discord.unlink") }}</Button>
+      <Button v-else type="button" variant="outline" size="sm" :disabled="busy" @click="link">
+        <LucideLoaderCircle v-if="busy" class="animate-spin" />
+        <Icon v-else name="rst:discord" class="text-[#5865f2]" />
+        {{ $t("discord.link") }}
+      </Button>
     </template>
-
-    <div class="grid gap-4">
-      <template v-if="user.linkedDiscord">
-        <DefaultLabeledText :label="$ts('discord.account')">
-          <span class="hud-readout">@{{ user.linkedDiscord }}</span>
-        </DefaultLabeledText>
-        <p class="text-sm text-muted-foreground">{{ $t("discord.on-description") }}</p>
-        <div class="flex justify-end gap-2">
-          <template v-if="confirmingUnlink">
-            <Button type="button" variant="ghost" @click="confirmingUnlink = false">{{ $t("common.cancel") }}</Button>
-            <Button type="button" variant="destructive" :disabled="busy" @click="unlink">
-              <LucideLoaderCircle v-if="busy" class="animate-spin" />
-              {{ $t("discord.unlink-confirm") }}
-            </Button>
-          </template>
-          <Button v-else type="button" variant="outline" @click="confirmingUnlink = true">{{ $t("discord.unlink") }}</Button>
-        </div>
-      </template>
-      <template v-else>
-        <p class="text-sm text-muted-foreground">{{ $t("discord.off-description") }}</p>
-        <div class="flex justify-end">
-          <Button type="button" variant="secondary" :disabled="busy" @click="link">
-            <LucideLoaderCircle v-if="busy" class="animate-spin" />
-            <Icon v-else name="rst:discord" class="text-[#5865f2]" />
-            {{ $t("discord.link") }}
-          </Button>
-        </div>
-      </template>
-      <HudAlert v-if="error" variant="error">{{ error }}</HudAlert>
-    </div>
-  </HudPanel>
+  </PageSettingsRow>
+  <p v-if="error" class="px-6 pb-3 text-sm text-destructive" role="alert">{{ error }}</p>
 </template>
 
 <script lang="ts" setup>
@@ -49,9 +34,6 @@ const { reloadUser } = useAuth();
 const { run } = useFreshAction();
 const userApi = userRepository($api);
 const { message } = useApiError();
-
-const IconComponent = resolveComponent("Icon");
-const DiscordIcon = (props: Record<string, unknown>) => h(IconComponent, { ...props, name: "rst:discord" });
 
 const busy = ref(false);
 const error = ref<string | null>(null);

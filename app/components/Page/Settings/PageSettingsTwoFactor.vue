@@ -1,16 +1,25 @@
 <template>
-  <HudPanel :title="$ts('totp.title')" :icon="LucideSmartphone" :rail="!user.hasTotp">
-    <template #actions>
-      <Badge :variant="user.hasTotp ? 'success' : user.isTotpJustActive ? 'warning' : 'outline'">
-        {{ $t(user.hasTotp ? "totp.status-on" : user.isTotpJustActive ? "totp.status-pending" : "totp.status-off") }}
-      </Badge>
+  <PageSettingsRow v-model:open="open" :label="$ts('totp.title')">
+    <span class="flex items-baseline gap-2">
+      <span :class="['size-1.5 shrink-0 translate-y-[-0.1em]', user.hasTotp ? 'bg-success' : user.isTotpJustActive ? 'bg-warning' : 'bg-muted-foreground/60']" aria-hidden="true" />
+      <span>{{ $t(user.hasTotp ? "totp.summary-on" : user.isTotpJustActive ? "totp.summary-pending" : "totp.summary-off") }}</span>
+    </span>
+    <template v-if="!open" #action>
+      <Button v-if="user.hasTotp" type="button" variant="outline" size="sm" :aria-expanded="open" @click="disabling = true">{{ $t("totp.disable") }}</Button>
+      <Button v-else-if="user.isTotpJustActive" type="button" variant="primary" size="sm" :disabled="!!busy" @click="resumeSetup">
+        <LucideLoaderCircle v-if="busy === 'setup'" class="animate-spin" />
+        {{ $t("totp.resume") }}
+      </Button>
+      <Button v-else type="button" variant="primary" size="sm" :disabled="!!busy" @click="startSetup">
+        <LucideLoaderCircle v-if="busy === 'setup'" class="animate-spin" />
+        {{ $t("totp.setup") }}
+      </Button>
     </template>
-
-    <div class="grid gap-4">
+    <template #editor>
       <!-- Backup codes: shown exactly once, right after setup is confirmed -->
       <template v-if="backupCodes">
         <HudAlert variant="warning" :title="$ts('totp.codes-title')">{{ $t("totp.codes-description") }}</HudAlert>
-        <ol class="hud-readout grid grid-cols-2 gap-x-6 gap-y-1.5 bg-muted px-5 py-4 text-sm tracking-wider" :aria-label="$ts('totp.codes-title')">
+        <ol class="hud-readout grid max-w-md grid-cols-2 gap-x-6 gap-y-1.5 bg-muted px-5 py-4 text-sm tracking-wider" :aria-label="$ts('totp.codes-title')">
           <li v-for="code in backupCodes" :key="code" class="select-all">{{ code }}</li>
         </ol>
         <div class="flex flex-wrap justify-end gap-2">
@@ -22,7 +31,7 @@
 
       <!-- Setup: scan the QR code, then confirm with a first code -->
       <template v-else-if="setupUrl">
-        <p class="text-sm text-muted-foreground">{{ $t("totp.setup-description") }}</p>
+        <p class="max-w-prose text-sm text-muted-foreground">{{ $t("totp.setup-description") }}</p>
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
           <img v-if="qrDataUrl" :src="qrDataUrl" :alt="$ts('totp.qr-alt')" width="176" height="176" class="size-44 shrink-0 bg-white p-2" />
           <div class="min-w-0 space-y-1.5">
@@ -30,7 +39,7 @@
             <p class="hud-readout break-all text-sm select-all">{{ formattedSecret }}</p>
           </div>
         </div>
-        <form class="grid gap-2" novalidate @submit.prevent="verify">
+        <form class="grid max-w-md gap-2" novalidate @submit.prevent="verify">
           <Label for="totp-verify">{{ $t("totp.verify-label") }}</Label>
           <div class="flex gap-2">
             <Input id="totp-verify" v-model="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="hud-readout tracking-[0.3em]" />
@@ -40,56 +49,32 @@
             </Button>
           </div>
         </form>
+        <div class="flex justify-end">
+          <Button type="button" variant="ghost" @click="closeSetup">{{ $t("totp.later") }}</Button>
+        </div>
       </template>
 
-      <!-- Active -->
-      <template v-else-if="user.hasTotp">
+      <!-- Turning it off needs a code -->
+      <form v-else-if="disabling" class="grid max-w-md gap-2" novalidate @submit.prevent="disable">
         <p class="text-sm text-muted-foreground">{{ $t("totp.on-description") }}</p>
-        <form v-if="disabling" class="grid gap-2" novalidate @submit.prevent="disable">
-          <Label for="totp-disable">{{ $t("totp.disable-label") }}</Label>
-          <div class="flex gap-2">
-            <Input id="totp-disable" v-model="code" autocomplete="one-time-code" spellcheck="false" autocapitalize="off" class="hud-readout tracking-[0.3em]" />
-            <Button type="submit" variant="destructive" :disabled="!!busy || !code.trim()">
-              <LucideLoaderCircle v-if="busy === 'disable'" class="animate-spin" />
-              {{ $t("totp.disable") }}
-            </Button>
-          </div>
-          <Button type="button" variant="tertiary" size="sm" class="justify-self-start" @click="cancelDisable">{{ $t("common.cancel") }}</Button>
-        </form>
-        <div v-else class="flex justify-end">
-          <Button type="button" variant="outline" @click="disabling = true">{{ $t("totp.disable") }}</Button>
-        </div>
-      </template>
-
-      <!-- Setup was started earlier but never confirmed -->
-      <template v-else-if="user.isTotpJustActive">
-        <HudAlert variant="warning">{{ $t("totp.pending-description") }}</HudAlert>
-        <div class="flex justify-end">
-          <Button type="button" variant="primary" :disabled="!!busy" @click="resumeSetup">
-            <LucideLoaderCircle v-if="busy === 'setup'" class="animate-spin" />
-            {{ $t("totp.resume") }}
+        <Label for="totp-disable">{{ $t("totp.disable-label") }}</Label>
+        <Input id="totp-disable" v-model="code" autocomplete="one-time-code" spellcheck="false" autocapitalize="off" class="hud-readout tracking-[0.3em]" />
+        <div class="mt-2 flex justify-end gap-2">
+          <Button type="button" variant="ghost" @click="cancelDisable">{{ $t("common.cancel") }}</Button>
+          <Button type="submit" variant="destructive" :disabled="!!busy || !code.trim()">
+            <LucideLoaderCircle v-if="busy === 'disable'" class="animate-spin" />
+            {{ $t("totp.disable") }}
           </Button>
         </div>
-      </template>
-
-      <!-- Off -->
-      <template v-else>
-        <p class="text-sm text-muted-foreground">{{ $t("totp.off-description") }}</p>
-        <div class="flex justify-end">
-          <Button type="button" variant="primary" :disabled="!!busy" @click="startSetup">
-            <LucideLoaderCircle v-if="busy === 'setup'" class="animate-spin" />
-            {{ $t("totp.setup") }}
-          </Button>
-        </div>
-      </template>
+      </form>
 
       <HudAlert v-if="error" variant="error">{{ error }}</HudAlert>
-    </div>
-  </HudPanel>
+    </template>
+  </PageSettingsRow>
+  <p v-if="error && !open" class="px-6 pb-3 text-sm text-destructive" role="alert">{{ error }}</p>
 </template>
 
 <script lang="ts" setup>
-import { LucideSmartphone } from "@lucide/vue";
 import QRCode from "qrcode";
 import { toast } from "vue-sonner";
 
@@ -110,6 +95,24 @@ const setupUrl = ref<string | null>(null);
 const qrDataUrl = ref<string | null>(null);
 const backupCodes = ref<string[] | null>(null);
 const disabling = ref(false);
+
+// The editor is open while a flow runs: setup, the backup codes after it, or turning it off.
+const open = computed({
+  get: () => !!(backupCodes.value || setupUrl.value || disabling.value),
+  set: (value: boolean) => {
+    if (value) return;
+    if (backupCodes.value) backupCodes.value = null;
+    else if (setupUrl.value) closeSetup();
+    else cancelDisable();
+  },
+});
+
+/** Setup stays pending on the account: the row offers to continue it. */
+function closeSetup() {
+  setupUrl.value = null;
+  code.value = "";
+  error.value = null;
+}
 
 const formattedSecret = computed(() => {
   if (!setupUrl.value) return "";
