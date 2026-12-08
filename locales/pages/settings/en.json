@@ -14,6 +14,13 @@
     "title": "Profile",
     "description": "This name appears on the squadron roster and next to your carriers.",
     "cmdr-name": "CMDR name",
+    "alt-title": "Other Elite accounts",
+    "alt-description": "Playing more than one Elite account, for example for more carriers? Add their commander names. The desktop app then sends their journals with this account too; it holds back the journals of commanders you haven't listed.",
+    "alt-name": "Other commander {number}",
+    "alt-remove": "Remove {name}",
+    "alt-add": "Add account",
+    "alt-limit": "That's the limit: {max} other accounts.",
+    "alt-too-long": "At most 64 characters.",
     "nickname": "Nickname",
     "saved": "Profile saved."
   },

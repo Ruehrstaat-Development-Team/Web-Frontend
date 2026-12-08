@@ -14,6 +14,13 @@
     "title": "Profil",
     "description": "Unter diesem Namen erscheinst du in der Mitgliederliste und bei deinen Carriern.",
     "cmdr-name": "CMDR-Name",
+    "alt-title": "Weitere Elite-Accounts",
+    "alt-description": "Du spielst mehr als einen Elite-Account, etwa für mehr Carrier? Trag ihre Commander-Namen ein. Die Desktop-App sendet ihre Journale dann auch mit diesem Konto; Journale von Commandern, die hier fehlen, hält sie zurück.",
+    "alt-name": "Weiterer Commander {number}",
+    "alt-remove": "{name} entfernen",
+    "alt-add": "Account hinzufügen",
+    "alt-limit": "Mehr geht nicht: höchstens {max} weitere Accounts.",
+    "alt-too-long": "Höchstens 64 Zeichen.",
     "nickname": "Spitzname",
     "saved": "Profil gespeichert."
   },

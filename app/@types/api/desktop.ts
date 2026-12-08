@@ -46,7 +46,8 @@ declare global {
     apiUrl: string;
     deviceName: string;
     linked: boolean;
-    user: { id: string; nickname: string; cmdrName: string; deviceName: string | null } | null;
+    /** `altCmdrNames` is missing in app versions that upload every commander's journal. */
+    user: { id: string; nickname: string; cmdrName: string; altCmdrNames?: string[] | null; deviceName: string | null } | null;
     userError?: string;
     /** A link waiting for approval on this website. */
     link: { token: string; expiresAt: string; deviceName: string } | null;

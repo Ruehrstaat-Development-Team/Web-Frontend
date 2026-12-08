@@ -8,6 +8,8 @@ declare global {
     email: string;
     nickname: string;
     cmdrName: string;
+    /** The user's other Elite accounts. The desktop app sends their journals with this account too. */
+    altCmdrNames?: string[];
     isActivated: boolean;
     /** TOTP set up but not yet verified with a first code. */
     isTotpJustActive: boolean;
@@ -37,6 +39,8 @@ declare global {
     email?: string;
     nickname?: string;
     cmdrName?: string;
+    /** Replaces the list; the API trims it and drops empty names, repeats and the main commander. */
+    altCmdrNames?: string[];
     isBanned?: boolean;
     isAdmin?: boolean;
     isEditor?: boolean;

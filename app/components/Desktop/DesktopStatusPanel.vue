@@ -29,9 +29,18 @@
         <HudSectionLabel as="h3">{{ $t("desktop.status.journal") }}</HudSectionLabel>
         <dl v-if="status.journal.commander" class="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 text-sm">
           <dt class="text-muted-foreground">{{ $t("desktop.status.commander") }}</dt>
-          <dd class="truncate font-medium">CMDR {{ status.journal.commander }}</dd>
+          <dd class="truncate">
+            <span class="font-medium">CMDR {{ status.journal.commander }}</span>
+            <span v-if="commander === 'alt'" class="text-muted-foreground"> · {{ $t("desktop.status.commander-alt") }}</span>
+          </dd>
         </dl>
-        <p v-if="commanderMismatch" class="text-xs text-warning">{{ $t("desktop.status.commander-mismatch", { name: status.journal.commander }) }}</p>
+        <HudAlert v-if="commander === 'other' && holdsBack" variant="warning">
+          {{ $t("desktop.status.commander-held-back", { name: status.journal.commander }) }}
+          <i18n-link :to="{ name: 'settings', hash: '#other-commanders' }" :class="cn(buttonVariants({ variant: 'link' }), 'block h-auto p-0')">
+            {{ $t("desktop.status.commander-add") }}
+          </i18n-link>
+        </HudAlert>
+        <p v-else-if="commander === 'other'" class="text-xs text-warning">{{ $t("desktop.status.commander-mismatch", { name: status.journal.commander }) }}</p>
         <HudAlert v-if="status.journal.error" variant="error">
           {{ $t(journalProblem) }}
           <i18n-link v-if="folderInSettings" :to="{ name: 'settings' }" :class="cn(buttonVariants({ variant: 'link' }), 'block h-auto p-0')">
@@ -114,11 +123,25 @@ const confirming = ref(false);
 const debugOpen = ref(false);
 const error = ref<string | null>(null);
 
-const commanderMismatch = computed(() => {
-  const linked = props.status.user?.cmdrName;
-  const playing = props.status.journal.commander;
-  return !!linked && !!playing && linked.toLowerCase() !== playing.toLowerCase();
+// The linked account's commanders. The website's own copy is fresher when it is the same account: the app
+// asks the API only every few minutes, but the API checks every upload against the newest list.
+const account = computed(() => {
+  const linked = props.status.user;
+  if (!linked) return null;
+  return user.value?.id === linked.id ? { cmdrName: user.value.cmdrName, altCmdrNames: user.value.altCmdrNames } : linked;
 });
+
+/** Who plays: the account's main commander, one of its others, or someone else. */
+const commander = computed<"main" | "alt" | "other" | null>(() => {
+  const playing = props.status.journal.commander;
+  if (!playing || !account.value) return null;
+  if (commanderKey(playing) === commanderKey(account.value.cmdrName)) return "main";
+  return isOwnCommander(playing, account.value) ? "alt" : "other";
+});
+
+// Apps that know about other commanders send who plays, and the API refuses the others' lines. Older apps
+// send everything with the account.
+const holdsBack = computed(() => props.status.user?.altCmdrNames !== undefined);
 
 // The folder is chosen in the settings, unless the app was started with RST_JOURNAL_DIR or is too old to choose one.
 const folderInSettings = computed(() => !!props.status.journalFolder && props.status.journalFolder.source !== "env");
