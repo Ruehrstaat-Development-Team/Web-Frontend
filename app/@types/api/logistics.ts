@@ -41,6 +41,8 @@ declare global {
     room: number | null;
     /** A carrier's space for the operation is unknown, so the room is larger than shown. */
     roomUnknown: boolean;
+    /** Credits the participants' sales at the destination earned. */
+    credits: number;
   };
 
   type OperationRef = { id: string; name: string };
@@ -66,6 +68,9 @@ declare global {
     /** Journal time of their latest ship cargo; null when their app never sent one. */
     cargoSeenAt: string | null;
     otherOperations: OperationRef[];
+    /** What their desktop app reported selling at the destination. */
+    sold: number;
+    credits: number;
   };
 
   /** A scheduled carrier jump that hasn't departed yet. */
@@ -98,9 +103,17 @@ declare global {
     marketSeenAt: string | null;
     /** Operation cargo on board (t). */
     cargo: number;
-    /** The hold the owner gives the operation, and what is left of it; null while unknown. */
+    /**
+     * The space the operation has on the carrier and what is left of it, following the game:
+     * the free space at the owner's last carrier management visit, moved by trades and
+     * transfers since, plus what its buy orders for the operation reserve. null while unknown.
+     */
     space: number | null;
     room: number | null;
+    /** The owner's limit on that space, if any. */
+    spaceCap: number | null;
+    /** When carrier management last showed the space. */
+    spaceSeenAt: string | null;
   };
 
   type OperationPhaseChange = { phase: OperationPhase; at: string; by: OperationUser | null };
@@ -134,6 +147,8 @@ declare global {
     joined: boolean;
     canEdit: boolean;
     canMovePhase: boolean;
+    /** A sale has shown the destination's market; before that sales match by name. */
+    destinationSeen: boolean;
   };
 
   type LogisticsOperationSummary = {

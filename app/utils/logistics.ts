@@ -24,17 +24,19 @@ type OperationTypeInfo = {
   fill: boolean;
   /** Its selling phase hands cargo in rather than selling it. */
   delivers: boolean;
+  /** Participants' sales at the destination count as delivered. */
+  sells: boolean;
 };
 
 export const OPERATION_TYPES: OperationType[] = ["colonisation", "event", "community-goal", "trade", "mining", "supply"];
 
 export const OPERATION_TYPE_INFO: Record<OperationType, OperationTypeInfo> = {
-  colonisation: { icon: LucideConstruction, site: true, destination: false, source: false, window: null, fill: false, delivers: true },
-  event: { icon: LucidePartyPopper, site: false, destination: true, source: true, window: "range", fill: true, delivers: false },
-  "community-goal": { icon: LucideTrophy, site: false, destination: true, source: true, window: "end", fill: true, delivers: true },
-  trade: { icon: LucideRepeat2, site: false, destination: true, source: true, window: null, fill: true, delivers: false },
-  mining: { icon: LucidePickaxe, site: false, destination: true, source: true, window: null, fill: true, delivers: false },
-  supply: { icon: LucideFuel, site: false, destination: false, source: true, window: null, fill: true, delivers: false },
+  colonisation: { icon: LucideConstruction, site: true, destination: false, source: false, window: null, fill: false, delivers: true, sells: false },
+  event: { icon: LucidePartyPopper, site: false, destination: true, source: true, window: "range", fill: true, delivers: false, sells: true },
+  "community-goal": { icon: LucideTrophy, site: false, destination: true, source: true, window: "end", fill: true, delivers: true, sells: true },
+  trade: { icon: LucideRepeat2, site: false, destination: true, source: true, window: null, fill: true, delivers: false, sells: true },
+  mining: { icon: LucidePickaxe, site: false, destination: true, source: true, window: null, fill: true, delivers: false, sells: true },
+  supply: { icon: LucideFuel, site: false, destination: false, source: true, window: null, fill: true, delivers: false, sells: false },
 };
 
 /** The translation key of a phase as this type calls it: colonisation and goals deliver, the others sell. */

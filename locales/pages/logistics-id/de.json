@@ -32,7 +32,6 @@
   "failed": "Das Spiel meldet diesen Bau als gescheitert.",
   "site-seen": "{name}: {progress} gebaut, zuletzt im Spiel gesehen am {time}. Abgelieferte Mengen folgen dem Spiel.",
   "no-site": "Keine Baustelle verknüpft: abgelieferte Mengen sind wie eingegeben. Verknüpfe die Baustelle, sobald dort jemand mit der Desktop-App angedockt hat.",
-  "sales-later": "Verkäufe am Ziel werden noch nicht gezählt; der Balken zeigt, was noch auf Trägern und in Schiffen ist.",
   "room": "{room} t Platz frei auf den Trägern für „so viel wie möglich“.",
   "room-unknown": "Mindestens {room} t Platz frei auf den Trägern: der Platz eines Trägers ist unbekannt.",
   "commodities": "Waren",
@@ -57,5 +56,10 @@
   "cargo-seen": "Schiffsfracht von {time}",
   "no-cargo": "Noch keine Schiffsfracht von der Desktop-App",
   "no-participants": "Noch niemand ist dabei.",
-  "participants-hint": "Commander, die mitmachen, zählen mit der Fracht ihres Schiffs, wie ihre Desktop-App sie zuletzt gemeldet hat."
+  "participants-hint": "Commander, die mitmachen, zählen mit der Fracht ihres Schiffs, wie ihre Desktop-App sie zuletzt gemeldet hat.",
+  "earned": "Verkäufe am Ziel brachten {credits} cr ein.",
+  "sales-hint": "Verkäufe bei {destination} zählen, sobald die Desktop-App eines Commanders sie meldet; Verkäufe ohne App nicht.",
+  "destination-unseen": "Bis zum ersten Verkauf dort wird die Station an ihrem Namen erkannt.",
+  "destination-missing": "Lege eine Zielstation fest, damit Verkäufe dort zählen.",
+  "participant-sold": "{count} t verkauft · {credits} cr"
 }

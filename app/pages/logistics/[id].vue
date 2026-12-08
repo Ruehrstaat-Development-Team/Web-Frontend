@@ -107,7 +107,15 @@
                 </template>
                 <template v-else>{{ $t("no-site") }}</template>
               </p>
-              <p v-else-if="operation.type !== 'supply'" class="text-xs text-muted-foreground">{{ $t("sales-later") }}</p>
+              <template v-else-if="sells">
+                <p v-if="operation.totals.credits > 0" class="text-sm">
+                  {{ $t("earned", { credits: $tn(operation.totals.credits) }) }}
+                </p>
+                <p class="text-xs text-muted-foreground">
+                  {{ $t("sales-hint", { destination: destination || "–" }) }}
+                  <template v-if="!operation.destinationSeen">{{ $t(operation.station ? "destination-unseen" : "destination-missing") }}</template>
+                </p>
+              </template>
             </div>
           </HudPanel>
 
@@ -202,6 +210,9 @@
                   <span class="truncate font-medium">CMDR {{ participant.cmdrName }}</span>
                   <span class="hud-readout shrink-0 text-xs text-muted-foreground">{{ $tn(shipTonnage(participant.id)) }} t</span>
                 </div>
+                <p v-if="sells && participant.sold" class="hud-readout text-xs">
+                  {{ $t("participant-sold", { count: $tn(participant.sold), credits: $tn(participant.credits) }) }}
+                </p>
                 <p class="text-xs text-muted-foreground">{{ participant.cargoSeenAt ? $t("cargo-seen", { time: relativeTime(participant.cargoSeenAt) }) : $t("no-cargo") }}</p>
                 <p v-if="participant.otherOperations.length" class="text-xs text-muted-foreground">
                   {{ $t("logistics.also-in", { operations: participant.otherOperations.map((op) => op.name).join(", ") }) }}
@@ -284,6 +295,8 @@ const destination = computed(() => {
 });
 const source = computed(() => (operation.value ? placeName(operation.value.sourceStation, operation.value.sourceSystem) : ""));
 
+/** Sales at the destination count as delivered. */
+const sells = computed(() => !!operation.value && OPERATION_TYPE_INFO[operation.value.type].sells);
 /** Planning or loading: the operation still takes cargo on. */
 const loading = computed(() => operation.value?.phase === "planning" || operation.value?.phase === "loading");
 const lead = computed(() => (operation.value ? headline(operation.value) : { key: "logistics.headline.to-buy", value: null, tone: "default" as const }));

@@ -38,12 +38,14 @@ export const logisticsRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => (
     return fetch<LogisticsOperation>(`logistics/operations/${id}/participants/me`, { method: "DELETE" });
   },
 
-  /**
-   * The carrier's owner or an admin. Adds the carrier, or sets the space it gives the operation;
-   * without `space` a new carrier offers its free space from carrier management.
-   */
-  addCarrier(id: string, carrierId: string, space?: number) {
-    return fetch<LogisticsOperation>(`logistics/operations/${id}/carriers/${carrierId}`, { method: "PUT", body: space === undefined ? {} : { space } });
+  /** The carrier's owner or an admin. Its space for the operation follows the game. */
+  addCarrier(id: string, carrierId: string) {
+    return fetch<LogisticsOperation>(`logistics/operations/${id}/carriers/${carrierId}`, { method: "PUT", body: {} });
+  },
+
+  /** The carrier's owner or an admin: limits the space it gives the operation, or with null lets it follow the game. */
+  limitCarrierSpace(id: string, carrierId: string, space: number | null) {
+    return fetch<LogisticsOperation>(`logistics/operations/${id}/carriers/${carrierId}`, { method: "PUT", body: space === null ? { followGame: true } : { space } });
   },
 
   /** The carrier's owner, an admin or the operation's creator. */

@@ -118,8 +118,13 @@
       </div>
       <p class="text-xs" :class="carrier.space === null ? 'text-amber' : 'text-muted-foreground'">
         <template v-if="carrier.space === null">{{ $t(canManage ? "logistics-carrier.space-unknown-owner" : "logistics-carrier.space-unknown") }}</template>
-        <template v-else-if="carrier.room">{{ $t("logistics-carrier.room", { room: $tn(carrier.room) }) }}</template>
-        <template v-else>{{ $t("logistics-carrier.full") }}</template>
+        <template v-else>
+          <span class="text-foreground">{{ carrier.room ? $t("logistics-carrier.room", { room: $tn(carrier.room) }) : $t("logistics-carrier.full") }}</span>
+          <template v-if="carrier.spaceSeenAt">
+            · <span :title="fullTime(carrier.spaceSeenAt)">{{ $t("logistics-carrier.space-follows", { time: relativeTime(carrier.spaceSeenAt) }) }}</span></template
+          >
+          <template v-if="carrier.spaceCap !== null"> · {{ $t("logistics-carrier.space-capped", { cap: $tn(carrier.spaceCap) }) }}</template>
+        </template>
       </p>
       <p class="text-xs" :class="carrier.countedAt ? 'text-muted-foreground' : 'text-amber'">
         {{

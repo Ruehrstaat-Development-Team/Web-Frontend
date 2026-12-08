@@ -32,7 +32,6 @@
   "failed": "The game reports this construction as failed.",
   "site-seen": "{name}: {progress} built, as last seen in the game on {time}. Handed-in amounts follow the game.",
   "no-site": "No construction site linked: handed-in amounts are as entered. Link the site once someone has docked there with the desktop app.",
-  "sales-later": "Sales at the destination aren't counted yet, so the bar shows what's still on carriers and in ships.",
   "room": "{room} t room left on the carriers for \"as much as possible\".",
   "room-unknown": "At least {room} t room left on the carriers: a carrier's space is unknown.",
   "commodities": "Commodities",
@@ -57,5 +56,10 @@
   "cargo-seen": "Ship cargo from {time}",
   "no-cargo": "No ship cargo from the desktop app yet",
   "no-participants": "Nobody has joined yet.",
-  "participants-hint": "Commanders who joined count with their ship's cargo, as their desktop app last reported it."
+  "participants-hint": "Commanders who joined count with their ship's cargo, as their desktop app last reported it.",
+  "earned": "Sales at the destination earned {credits} cr.",
+  "sales-hint": "Sales at {destination} count once a commander's desktop app reports them; sales without the app don't.",
+  "destination-unseen": "Until the first sale there, the station is recognised by its name.",
+  "destination-missing": "Set a destination station so sales there count.",
+  "participant-sold": "Sold {count} t · {credits} cr"
 }

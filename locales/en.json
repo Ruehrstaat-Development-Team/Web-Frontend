@@ -517,7 +517,9 @@
         "fuel": "{count} t tritium donated, depot at {fuel} t",
         "depot": "Construction site {target}: {progress}",
         "depot-unnamed": "Construction site: {progress}",
-        "cargo": "Ship cargo: {count} t"
+        "cargo": "Ship cargo: {count} t",
+        "sale": "Sold {count} t {target} at {place} for {credits} cr",
+        "sale-unnamed": "Sold {count} t {target} at a station for {credits} cr"
       },
       "access": {
         "all": "everyone",
@@ -729,8 +731,8 @@
     "market-unknown": "Market not seen yet.",
     "hold": "For this operation",
     "hold-label": "{cargo} of {space} t for this operation",
-    "space-unknown": "Space unknown: the owner sets how much of the hold this operation gets.",
-    "space-unknown-owner": "Space unknown: set how much of the hold this operation gets.",
+    "space-unknown": "Space unknown until the owner opens carrier management in the game with the desktop app running.",
+    "space-unknown-owner": "Space unknown: open carrier management in the game with the desktop app running, or set a limit.",
     "room": "{room} t room left",
     "full": "Full",
     "counted": "Hold counted on {time}; trades and transfers since are included.",
@@ -739,10 +741,17 @@
     "space": {
       "label": "Carrier space",
       "title": "Space on {name}",
-      "description": "How much of the hold this operation gets, for example everything but the tritium for the trip. \"As much as possible\" fills up to it.",
-      "input": "Space for this operation",
+      "description": "How much of the hold this operation gets. \"As much as possible\" fills up to it.",
+      "follow": "Follow the game",
+      "follow-hint": "The free space from carrier management ({time}), changed by every trade and transfer since, plus what the operation's buy orders reserve.",
+      "follow-unknown": "Known once you open carrier management in the game with the desktop app running.",
+      "limit": "Limit the space",
+      "limit-hint": "For example to keep room for the tritium of the trip. The free space in the game still applies.",
+      "input": "At most",
       "hint": "{cargo} t of the operation's commodities are on board now."
-    }
+    },
+    "space-follows": "from carrier management {time}, with trades since",
+    "space-capped": "limited to {cap} t"
   },
   "logistics-briefing": {
     "title": "Now",

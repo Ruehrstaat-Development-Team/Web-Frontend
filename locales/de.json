@@ -517,7 +517,9 @@
         "fuel": "{count} t Tritium gespendet, Depot bei {fuel} t",
         "depot": "Baustelle {target}: {progress}",
         "depot-unnamed": "Baustelle: {progress}",
-        "cargo": "Schiffsfracht: {count} t"
+        "cargo": "Schiffsfracht: {count} t",
+        "sale": "{count} t {target} bei {place} für {credits} cr verkauft",
+        "sale-unnamed": "{count} t {target} an einer Station für {credits} cr verkauft"
       },
       "access": {
         "all": "alle",
@@ -729,8 +731,8 @@
     "market-unknown": "Markt noch nicht gesehen.",
     "hold": "Für diesen Einsatz",
     "hold-label": "{cargo} von {space} t für diesen Einsatz",
-    "space-unknown": "Platz unbekannt: der Besitzer legt fest, wie viel vom Frachtraum dieser Einsatz bekommt.",
-    "space-unknown-owner": "Platz unbekannt: lege fest, wie viel vom Frachtraum dieser Einsatz bekommt.",
+    "space-unknown": "Platz unbekannt, bis der Besitzer im Spiel die Trägerverwaltung öffnet, während die Desktop-App läuft.",
+    "space-unknown-owner": "Platz unbekannt: öffne im Spiel die Trägerverwaltung, während die Desktop-App läuft, oder lege eine Grenze fest.",
     "room": "{room} t Platz frei",
     "full": "Voll",
     "counted": "Frachtraum gezählt am {time}; Handel und Umladungen seitdem sind eingerechnet.",
@@ -739,10 +741,17 @@
     "space": {
       "label": "Trägerplatz",
       "title": "Platz auf {name}",
-      "description": "Wie viel vom Frachtraum dieser Einsatz bekommt, zum Beispiel alles außer dem Tritium für die Reise. „So viel wie möglich“ füllt bis dahin auf.",
-      "input": "Platz für diesen Einsatz",
+      "description": "Wie viel vom Frachtraum dieser Einsatz bekommt. „So viel wie möglich“ füllt bis dahin auf.",
+      "follow": "Dem Spiel folgen",
+      "follow-hint": "Der freie Platz aus der Trägerverwaltung ({time}), verändert durch jeden Handel und jede Umladung seitdem, plus was die Kaufaufträge des Einsatzes reservieren.",
+      "follow-unknown": "Bekannt, sobald du im Spiel die Trägerverwaltung öffnest, während die Desktop-App läuft.",
+      "limit": "Platz begrenzen",
+      "limit-hint": "Zum Beispiel, um Platz für das Tritium der Reise zu lassen. Der freie Platz im Spiel gilt trotzdem.",
+      "input": "Höchstens",
       "hint": "{cargo} t der Waren des Einsatzes sind gerade an Bord."
-    }
+    },
+    "space-follows": "aus der Trägerverwaltung {time}, mit Handel seitdem",
+    "space-capped": "begrenzt auf {cap} t"
   },
   "logistics-briefing": {
     "title": "Jetzt",
