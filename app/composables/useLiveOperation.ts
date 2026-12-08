@@ -19,6 +19,8 @@ export function useLiveOperation(operationId: Ref<string | null>, refresh: () =>
   const state = ref<LiveState>("connecting");
 
   let abort: AbortController | null = null;
+  /** Counts starts and stops: a loop runs only while its number is the latest. */
+  let runs = 0;
   let stopped = false;
   let failures = 0;
   let pollTimer: ReturnType<typeof setInterval> | null = null;
@@ -68,17 +70,20 @@ export function useLiveOperation(operationId: Ref<string | null>, refresh: () =>
     return "ended";
   }
 
-  async function run(id: string) {
+  async function run(id: string, ticket: number) {
+    // A later start or stop ends this loop; its connection is aborted, not read again.
+    const current = () => ticket === runs && !stopped && operationId.value === id && !document.hidden;
     let delay = 1000;
-    while (!stopped && operationId.value === id && !document.hidden) {
-      abort = new AbortController();
+    while (current()) {
+      const controller = new AbortController();
+      abort = controller;
       let result: Awaited<ReturnType<typeof connect>> = "failed";
       try {
-        result = await connect(id, abort.signal);
+        result = await connect(id, controller.signal);
       } catch {
-        if (abort.signal.aborted) return;
+        if (controller.signal.aborted) return;
       }
-      if (stopped || operationId.value !== id || document.hidden) return;
+      if (!current()) return;
       if (result === "ended") {
         // The server ends streams now and then (and on restarts): reconnect shortly.
         delay = 1000;
@@ -98,11 +103,12 @@ export function useLiveOperation(operationId: Ref<string | null>, refresh: () =>
     stop(false);
     stopped = false;
     const id = operationId.value;
-    if (id && !document.hidden) void run(id);
+    if (id && !document.hidden) void run(id, runs);
   }
 
   function stop(final = true) {
     stopped = final;
+    runs++;
     abort?.abort();
     abort = null;
     stopPolling();
