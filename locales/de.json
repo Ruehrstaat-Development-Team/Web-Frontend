@@ -519,7 +519,8 @@
         "depot-unnamed": "Baustelle: {progress}",
         "cargo": "Schiffsfracht: {count} t",
         "sale": "{count} t {target} bei {place} für {credits} cr verkauft",
-        "sale-unnamed": "{count} t {target} an einer Station für {credits} cr verkauft"
+        "sale-unnamed": "{count} t {target} an einer Station für {credits} cr verkauft",
+        "goals": "Community Goals: {target}"
       },
       "access": {
         "all": "alle",
@@ -657,6 +658,12 @@
         "notes-placeholder": "Wo man kauft, bis wann…"
       }
     },
+    "goal": {
+      "complete": "Abgeschlossen",
+      "ends": "endet {time}",
+      "ended": "endete {time}",
+      "mine": "du: {count}"
+    },
     "operation": {
       "label": "Logistik-Einsatz",
       "create": "Neuer Einsatz",
@@ -676,6 +683,10 @@
       "station": "Station",
       "destination": "Ziel",
       "goal-station": "Station des Community Goals",
+      "goal": "Community Goal",
+      "goal-hint": "Ziele erscheinen hier, sobald ein Mitglied sie im Spiel mit laufender Desktop-App öffnet. Die Auswahl übernimmt Station, System und Ende.",
+      "no-goals": "Keine App eines Mitglieds hat in den letzten 30 Tagen ein Community Goal gemeldet. Öffne das Ziel im Spiel mit laufender Desktop-App oder gib die Station unten ein.",
+      "no-goal": "Nicht dabei: Station eintippen. Das Ziel wird verknüpft, sobald es jemandes App meldet.",
       "destination-hint": "Gib die Namen so ein, wie das Spiel sie zeigt. Träger in diesem System gelten als am Ziel.",
       "source": "Ladeort (optional)",
       "mining-spot": "Abbauort (optional)",
@@ -776,6 +787,18 @@
     "no-carriers": "Noch keine Träger. Besitzer fügen ihre unter Träger hinzu.",
     "no-buy-orders": "Noch kein Träger hat einen Kaufauftrag für {commodities}. Besitzer legen ihn in der Trägerverwaltung an; er erscheint hier, sobald eine Desktop-App den Markt des Trägers sieht.",
     "no-sell-orders": "Noch kein Träger verkauft {commodities}. Besitzer legen einen Verkaufsauftrag in der Trägerverwaltung an."
+  },
+  "logistics-goal": {
+    "title": "Community Goal",
+    "tier": "Stufe",
+    "tier-of": "{reached} von {top}",
+    "total": "Beitrag gesamt",
+    "contributors": "Commander",
+    "squadron": "Unser Beitrag",
+    "complete": "Das Ziel ist abgeschlossen. Belohnungen gibt es an der Station.",
+    "seen": "So hat es die App eines Mitglieds {time} gemeldet. Es aktualisiert sich, wenn sich jemand mit der App einloggt oder das Ziel öffnet.",
+    "unlinked": "Noch mit keinem Ziel verknüpft: Das passiert von selbst, sobald die App eines Mitglieds ein Community Goal bei {station} meldet.",
+    "unlinked-no-station": "Noch mit keinem Ziel verknüpft. Bearbeite den Einsatz, um eins auszuwählen, oder gib die Station des Ziels ein."
   },
   "cargo": {
     "title": "Fracht",

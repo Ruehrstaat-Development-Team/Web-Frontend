@@ -181,6 +181,8 @@ function describe(action: DeepReadonly<DesktopAction>): string {
       return $ts("desktop.journal.actions.fuel", { count: $tn(action.count ?? 0), fuel: $tn(action.fuel ?? 0) });
     case "cargo":
       return $ts("desktop.journal.actions.cargo", { count: $tn(action.count ?? 0) });
+    case "goals":
+      return $ts("desktop.journal.actions.goals", { target: action.target ?? "" });
     case "sale": {
       const values = { count: $tn(action.count ?? 0), target: action.target ?? "", credits: $tn(action.credits ?? 0) };
       return action.place ? $ts("desktop.journal.actions.sale", { ...values, place: action.place }) : $ts("desktop.journal.actions.sale-unnamed", values);

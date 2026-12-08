@@ -61,5 +61,7 @@
   "sales-hint": "Verkäufe bei {destination} zählen, sobald die Desktop-App eines Commanders sie meldet; Verkäufe ohne App nicht.",
   "destination-unseen": "Bis zum ersten Verkauf dort wird die Station an ihrem Namen erkannt.",
   "destination-missing": "Lege eine Zielstation fest, damit Verkäufe dort zählen.",
-  "participant-sold": "{count} t verkauft · {credits} cr"
+  "participant-sold": "{count} t verkauft · {credits} cr",
+  "participant-goal": "Ziel: {count} beigetragen · Top {band} %",
+  "participant-goal-top": "Ziel: {count} beigetragen · unter den Top {size}"
 }

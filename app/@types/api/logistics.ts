@@ -63,6 +63,39 @@ declare global {
 
   type ConstructionSiteSummary = ConstructionSite & { commodities: number; required: number; provided: number; operations: OperationRef[] };
 
+  /** A community goal as the newest report from a member's desktop app had it. */
+  type CommunityGoal = {
+    /** The game's CGID. */
+    id: number;
+    title: string;
+    system: string;
+    /** The station that takes the deliveries. */
+    station: string;
+    expiry: string | null;
+    complete: boolean;
+    /** All commanders' contributions so far. */
+    total: number;
+    contributors: number;
+    /** "Tier 5", and the tier reached so far, "Tier 3". */
+    topTier: string;
+    tierReached: string;
+    seenAt: string;
+  };
+
+  /** A commander's part in a community goal, from their own app. */
+  type CommunityGoalPlayer = {
+    contribution: number;
+    /** The band they are in: 75 is the top 75 %. */
+    percentile: number;
+    topRankSize: number;
+    inTopRank: boolean;
+    /** Their reward at the tier reached. */
+    bonus: number;
+    seenAt: string;
+  };
+
+  type CommunityGoalSummary = CommunityGoal & { operations: OperationRef[]; mine: CommunityGoalPlayer | null };
+
   type OperationParticipant = OperationUser & {
     joinedAt: string;
     /** Journal time of their latest ship cargo; null when their app never sent one. */
@@ -71,6 +104,8 @@ declare global {
     /** What their desktop app reported selling at the destination. */
     sold: number;
     credits: number;
+    /** Their part in the operation's community goal; null when their app hasn't reported it. */
+    goal: CommunityGoalPlayer | null;
   };
 
   /** A scheduled carrier jump that hasn't departed yet. */
@@ -137,6 +172,9 @@ declare global {
     status: OperationStatus;
     site: ConstructionSite | null;
     siteMarketId: string | null;
+    /** A community goal operation's goal; null until one is linked and reported. */
+    goal: CommunityGoal | null;
+    goalId: number | null;
     createdBy: OperationUser | null;
     createdAt: string;
     updatedAt: string;
@@ -187,6 +225,8 @@ declare global {
     window?: OperationWindowInput;
     notes?: string;
     siteMarketId?: string;
+    /** A community goal a member's app reported; its station, system and end are used. */
+    goalId?: number;
     targets?: OperationTargetInput[];
   };
 
@@ -201,6 +241,8 @@ declare global {
     status?: OperationStatus;
     /** "" unlinks the site. */
     siteMarketId?: string;
+    /** 0 unlinks the community goal. */
+    goalId?: number;
     targets?: OperationTargetInput[];
   };
 

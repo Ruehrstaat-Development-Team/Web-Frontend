@@ -119,6 +119,8 @@
             </div>
           </HudPanel>
 
+          <LogisticsGoalPanel v-if="operation.type === 'community-goal'" :operation="operation" />
+
           <!-- Commodities -->
           <HudPanel :title="$ts('commodities')" :icon="LucideBoxes">
             <template #actions>
@@ -212,6 +214,13 @@
                 </div>
                 <p v-if="sells && participant.sold" class="hud-readout text-xs">
                   {{ $t("participant-sold", { count: $tn(participant.sold), credits: $tn(participant.credits) }) }}
+                </p>
+                <p v-if="participant.goal" class="hud-readout text-xs">
+                  {{
+                    participant.goal.inTopRank
+                      ? $t("participant-goal-top", { count: $tn(participant.goal.contribution), size: participant.goal.topRankSize })
+                      : $t("participant-goal", { count: $tn(participant.goal.contribution), band: participant.goal.percentile })
+                  }}
                 </p>
                 <p class="text-xs text-muted-foreground">{{ participant.cargoSeenAt ? $t("cargo-seen", { time: relativeTime(participant.cargoSeenAt) }) : $t("no-cargo") }}</p>
                 <p v-if="participant.otherOperations.length" class="text-xs text-muted-foreground">

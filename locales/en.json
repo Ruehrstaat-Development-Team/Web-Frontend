@@ -519,7 +519,8 @@
         "depot-unnamed": "Construction site: {progress}",
         "cargo": "Ship cargo: {count} t",
         "sale": "Sold {count} t {target} at {place} for {credits} cr",
-        "sale-unnamed": "Sold {count} t {target} at a station for {credits} cr"
+        "sale-unnamed": "Sold {count} t {target} at a station for {credits} cr",
+        "goals": "Community goals: {target}"
       },
       "access": {
         "all": "everyone",
@@ -657,6 +658,12 @@
         "notes-placeholder": "Where to buy, by when…"
       }
     },
+    "goal": {
+      "complete": "Complete",
+      "ends": "ends {time}",
+      "ended": "ended {time}",
+      "mine": "you: {count}"
+    },
     "operation": {
       "label": "Logistics operation",
       "create": "New operation",
@@ -676,6 +683,10 @@
       "station": "Station",
       "destination": "Destination",
       "goal-station": "Community goal station",
+      "goal": "Community goal",
+      "goal-hint": "Goals appear here once a member opens them in game with the desktop app running. Picking one fills in its station, system and end.",
+      "no-goals": "No member's app has reported a community goal in the last 30 days. Open the goal in game with the desktop app running, or type its station in below.",
+      "no-goal": "Not listed: type the station in. The goal links itself once someone's app reports it.",
       "destination-hint": "Type the names as the game shows them. Carriers in that system are marked as at the destination.",
       "source": "Loading point (optional)",
       "mining-spot": "Mining spot (optional)",
@@ -776,6 +787,18 @@
     "no-carriers": "No carriers yet. Owners add theirs under Carriers.",
     "no-buy-orders": "No carrier has a buy order for {commodities} yet. Owners set one in carrier management; it shows here once someone's desktop app sees the carrier's market.",
     "no-sell-orders": "No carrier sells {commodities} yet. Owners set a sell order in carrier management."
+  },
+  "logistics-goal": {
+    "title": "Community goal",
+    "tier": "Tier",
+    "tier-of": "{reached} of {top}",
+    "total": "Total contributed",
+    "contributors": "Commanders",
+    "squadron": "Our contribution",
+    "complete": "The goal is complete. Rewards can be collected at the station.",
+    "seen": "As a member's app reported it {time}. It updates when someone with the app logs in or opens the goal.",
+    "unlinked": "Not linked to a goal yet: it links itself once a member's app reports a community goal at {station}.",
+    "unlinked-no-station": "Not linked to a goal yet. Edit the operation to pick one, or enter the goal's station."
   },
   "cargo": {
     "title": "Cargo",

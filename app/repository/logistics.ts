@@ -57,4 +57,9 @@ export const logisticsRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => (
   listSites() {
     return fetch<ConstructionSiteSummary[]>("logistics/sites", { method: "GET" });
   },
+
+  /** Community goals members' desktop apps reported in the last 30 days, running ones first. */
+  listGoals() {
+    return fetch<CommunityGoalSummary[]>("logistics/goals", { method: "GET" });
+  },
 });

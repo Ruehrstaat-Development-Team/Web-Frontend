@@ -5,7 +5,7 @@ declare global {
 
   /** What a journal line sends to the API. */
   type DesktopAction = {
-    kind: "jump" | "cancel" | "access" | "service" | "seen" | "market" | "trade" | "transfer" | "stats" | "finance" | "bank" | "fuel" | "depot" | "cargo" | "sale";
+    kind: "jump" | "cancel" | "access" | "service" | "seen" | "market" | "trade" | "transfer" | "stats" | "finance" | "bank" | "fuel" | "depot" | "cargo" | "sale" | "goals";
     /** Body or system, docking access, service, commodity names or construction site. */
     target?: string;
     /** service: activate…; trade: buy or sell; transfer: tocarrier, toship or mixed; bank: deposit or withdraw. */

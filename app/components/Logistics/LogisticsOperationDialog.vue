@@ -70,6 +70,50 @@
           </TabsContent>
         </Tabs>
 
+        <!-- Community goal: one a member's app reported, or typed in below -->
+        <fieldset v-if="type === 'community-goal'" class="grid gap-3">
+          <legend class="hud-label mb-1 text-muted-foreground">{{ $t("logistics.operation.goal") }}</legend>
+          <p class="text-xs text-muted-foreground">{{ $t("logistics.operation.goal-hint") }}</p>
+          <div v-if="goalsLoading" class="grid gap-2" aria-hidden="true">
+            <Skeleton v-for="n in 2" :key="n" class="h-16 rounded-none" />
+          </div>
+          <p v-else-if="!goals.length" class="border border-dashed border-border p-4 text-sm text-muted-foreground">{{ $t("logistics.operation.no-goals") }}</p>
+          <div v-else role="radiogroup" :aria-label="$ts('logistics.operation.goal')" class="grid max-h-72 gap-2 overflow-y-auto">
+            <button
+              v-for="goal in goals"
+              :key="goal.id"
+              type="button"
+              role="radio"
+              :aria-checked="goalId === goal.id"
+              class="grid gap-1 border p-3 text-left transition-colors hover:bg-muted"
+              :class="goalId === goal.id ? 'border-primary bg-primary/10' : 'border-border'"
+              @click="pickGoal(goal)"
+            >
+              <span class="flex items-baseline justify-between gap-3">
+                <span class="truncate font-medium">{{ goal.title }}</span>
+                <span v-if="goal.tierReached" class="hud-readout shrink-0 text-xs text-highlight">{{ goal.tierReached }}</span>
+              </span>
+              <span class="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
+                <span>{{ [goal.station, goal.system].filter(Boolean).join(" · ") || "–" }}</span>
+                <span v-if="goal.complete">{{ $t("logistics.goal.complete") }}</span>
+                <span v-else-if="goal.expiry">{{ $t(isPast(goal.expiry) ? "logistics.goal.ended" : "logistics.goal.ends", { time: relativeTime(goal.expiry) }) }}</span>
+                <span v-if="goal.mine">{{ $t("logistics.goal.mine", { count: $tn(goal.mine.contribution) }) }}</span>
+                <span v-if="goal.operations.length">{{ $t("logistics.also-in", { operations: goal.operations.map((op) => op.name).join(", ") }) }}</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              role="radio"
+              :aria-checked="goalId === null"
+              class="border p-3 text-left text-sm transition-colors hover:bg-muted"
+              :class="goalId === null ? 'border-primary bg-primary/10' : 'border-border'"
+              @click="goalId = null"
+            >
+              {{ $t("logistics.operation.no-goal") }}
+            </button>
+          </div>
+        </fieldset>
+
         <div class="grid gap-4 sm:grid-cols-2">
           <div class="grid gap-2" :class="!info.site && 'sm:col-span-2'">
             <Label for="operation-name">{{ $t("logistics.operation.name") }}</Label>
@@ -174,6 +218,7 @@ const { $api } = useNuxtApp();
 const { $ts } = useI18n();
 const logisticsApi = logisticsRepository($api);
 const { message } = useApiError();
+const { relativeTime, isPast } = useTimeFormat();
 
 const PERCENT: Intl.NumberFormatOptions = { style: "percent", maximumFractionDigits: 1 };
 
@@ -183,6 +228,9 @@ const source = ref<"site" | "manual">("site");
 const sites = ref<ConstructionSiteSummary[]>([]);
 const sitesLoading = ref(false);
 const siteMarketId = ref<string | null>(null);
+const goals = ref<CommunityGoalSummary[]>([]);
+const goalsLoading = ref(false);
+const goalId = ref<number | null>(null);
 const targets = ref<CommodityAmount[]>([]);
 const name = ref("");
 const system = ref("");
@@ -199,9 +247,12 @@ const formError = ref<string | null>(null);
 
 const info = computed(() => OPERATION_TYPE_INFO[type.value]);
 const selectedSite = computed(() => sites.value.find((site) => site.marketId === siteMarketId.value) ?? null);
-const namePlaceholder = computed(() =>
-  info.value.site && source.value === "site" && selectedSite.value ? siteShortName(selectedSite.value.name) : $ts(`logistics.type.${type.value}.name-placeholder`)
-);
+const selectedGoal = computed(() => (type.value === "community-goal" ? (goals.value.find((goal) => goal.id === goalId.value) ?? null) : null));
+const namePlaceholder = computed(() => {
+  if (info.value.site && source.value === "site" && selectedSite.value) return siteShortName(selectedSite.value.name);
+  if (selectedGoal.value) return selectedGoal.value.title;
+  return $ts(`logistics.type.${type.value}.name-placeholder`);
+});
 const title = computed(() => {
   if (props.operation) return $ts("logistics.operation.edit");
   if (step.value === "type") return $ts("logistics.operation.choose-type");
@@ -222,10 +273,12 @@ watch(open, (isOpen) => {
   windowEnd.value = toLocalInput(op?.windowEnd ?? null);
   notes.value = op?.notes ?? "";
   siteMarketId.value = op?.siteMarketId ?? null;
+  goalId.value = op?.goalId ?? null;
   source.value = op && op.type === "colonisation" && !op.siteMarketId ? "manual" : "site";
   targets.value = op && !op.siteMarketId ? op.targets.map((target) => ({ commodity: target.commodity, amount: target.fill ? 0 : target.required, fill: target.fill })) : [];
   nameError.value = windowError.value = formError.value = null;
   if (op?.type === "colonisation") void loadSites();
+  if (op?.type === "community-goal") void loadGoals();
 });
 
 function pickType(option: OperationType) {
@@ -233,6 +286,31 @@ function pickType(option: OperationType) {
   step.value = "details";
   formError.value = null;
   if (OPERATION_TYPE_INFO[option].site) void loadSites();
+  if (option === "community-goal") void loadGoals();
+}
+
+/** Takes the goal's station, system and end; they can still be changed. */
+function pickGoal(goal: CommunityGoalSummary) {
+  goalId.value = goal.id;
+  station.value = goal.station;
+  system.value = goal.system;
+  if (goal.expiry) windowEnd.value = toLocalInput(goal.expiry);
+}
+
+async function loadGoals() {
+  goalsLoading.value = true;
+  try {
+    goals.value = await logisticsApi.listGoals();
+    // A new operation starts from the first running goal no operation delivers to yet.
+    if (!props.operation && goalId.value === null) {
+      const open = goals.value.find((goal) => !goal.complete && !goal.operations.length && !(goal.expiry && isPast(goal.expiry)));
+      if (open) pickGoal(open);
+    }
+  } catch (error) {
+    formError.value = message(error);
+  } finally {
+    goalsLoading.value = false;
+  }
 }
 
 async function loadSites() {
@@ -280,7 +358,7 @@ function body(): CreateOperationBody | null {
   }
   const inputs = targetInputs();
   if (!inputs) return null;
-  if (!values.name) {
+  if (!values.name && !selectedGoal.value) {
     nameError.value = $ts("logistics.operation.name-needed");
     return null;
   }
@@ -293,6 +371,7 @@ function body(): CreateOperationBody | null {
     sourceStation: info.value.source ? sourceStation.value.trim() : "",
     window,
     targets: inputs,
+    ...(type.value === "community-goal" && goalId.value !== null ? { goalId: goalId.value } : {}),
   };
 }
 
@@ -309,6 +388,7 @@ async function save() {
       // An empty name keeps the current one; a site operation left nameless takes the site's.
       if (newName) update.name = newName;
       if (info.value.site) update.siteMarketId = site ?? "";
+      if (type.value === "community-goal") update.goalId = goalId.value ?? 0;
       saved = await logisticsApi.updateOperation(props.operation.id, update);
     } else {
       saved = await logisticsApi.createOperation(values);

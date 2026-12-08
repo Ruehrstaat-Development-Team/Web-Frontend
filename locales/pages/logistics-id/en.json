@@ -61,5 +61,7 @@
   "sales-hint": "Sales at {destination} count once a commander's desktop app reports them; sales without the app don't.",
   "destination-unseen": "Until the first sale there, the station is recognised by its name.",
   "destination-missing": "Set a destination station so sales there count.",
-  "participant-sold": "Sold {count} t · {credits} cr"
+  "participant-sold": "Sold {count} t · {credits} cr",
+  "participant-goal": "Goal: {count} contributed · top {band} %",
+  "participant-goal-top": "Goal: {count} contributed · in the top {size}"
 }
