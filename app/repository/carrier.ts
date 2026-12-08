@@ -49,4 +49,14 @@ export const carrierRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
   getDockingAccessOptions() {
     return fetch<DockingAccess[]>("carrier/docking", { method: "GET" });
   },
+
+  // --- Cargo ledger (squadron members) ------------------------------------------
+  getCarrierCargo(id: string) {
+    return fetch<CarrierCargo>(`carrier/${id}/cargo`, { method: "GET" });
+  },
+
+  /** The carrier's owner or an admin. */
+  countCarrierCargo(id: string, body: CountCarrierCargoBody) {
+    return fetch<CarrierCargo>(`carrier/${id}/cargo`, { method: "PUT", body });
+  },
 });

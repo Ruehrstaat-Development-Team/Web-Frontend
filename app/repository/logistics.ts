@@ -1,0 +1,58 @@
+import type { NitroFetchRequest, $Fetch } from "nitropack";
+
+/** Logistics operations; squadron members only. */
+export const logisticsRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
+  listOperations(status: OperationFilter = "active") {
+    return fetch<LogisticsOperationSummary[]>("logistics/operations", { method: "GET", query: { status } });
+  },
+
+  getOperation(id: string) {
+    return fetch<LogisticsOperation>(`logistics/operations/${id}`, { method: "GET" });
+  },
+
+  /** The creator takes part right away. */
+  createOperation(body: CreateOperationBody) {
+    return fetch<LogisticsOperation>("logistics/operations", { method: "POST", body });
+  },
+
+  /** The creator or staff. The type stays as created. */
+  updateOperation(id: string, body: UpdateOperationBody) {
+    return fetch<LogisticsOperation>(`logistics/operations/${id}`, { method: "PATCH", body });
+  },
+
+  /** The creator or staff. */
+  deleteOperation(id: string) {
+    return fetch(`logistics/operations/${id}`, { method: "DELETE" });
+  },
+
+  /** The creator, staff and owners of the operation's carriers. */
+  movePhase(id: string, phase: OperationPhase) {
+    return fetch<LogisticsOperation>(`logistics/operations/${id}/phase`, { method: "PUT", body: { phase } });
+  },
+
+  join(id: string) {
+    return fetch<LogisticsOperation>(`logistics/operations/${id}/participants/me`, { method: "PUT" });
+  },
+
+  leave(id: string) {
+    return fetch<LogisticsOperation>(`logistics/operations/${id}/participants/me`, { method: "DELETE" });
+  },
+
+  /**
+   * The carrier's owner or an admin. Adds the carrier, or sets the space it gives the operation;
+   * without `space` a new carrier offers its free space from carrier management.
+   */
+  addCarrier(id: string, carrierId: string, space?: number) {
+    return fetch<LogisticsOperation>(`logistics/operations/${id}/carriers/${carrierId}`, { method: "PUT", body: space === undefined ? {} : { space } });
+  },
+
+  /** The carrier's owner, an admin or the operation's creator. */
+  removeCarrier(id: string, carrierId: string) {
+    return fetch<LogisticsOperation>(`logistics/operations/${id}/carriers/${carrierId}`, { method: "DELETE" });
+  },
+
+  /** Construction sites seen with the desktop app in the last 90 days. */
+  listSites() {
+    return fetch<ConstructionSiteSummary[]>("logistics/sites", { method: "GET" });
+  },
+});

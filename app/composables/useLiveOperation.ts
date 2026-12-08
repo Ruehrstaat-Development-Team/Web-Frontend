@@ -7,12 +7,12 @@ const POLL_MS = 15_000;
 const TOKEN_MARGIN_MS = 60_000;
 
 /**
- * Keeps a colonisation project page current: the API says "changed" over server-sent events
- * whenever the project's numbers may have moved (an upload from someone's desktop app, a join,
- * a count), and `refresh` loads the project again. Paused while the tab is hidden; polls when
+ * Keeps a logistics operation page current: the API says "changed" over server-sent events
+ * whenever the operation's numbers may have moved (an upload from someone's desktop app, a join,
+ * a count, a carrier jumping), and `refresh` loads the operation again. Paused while the tab is hidden; polls when
  * the stream can't be opened.
  */
-export function useLiveProject(projectId: Ref<string | null>, refresh: () => Promise<unknown>) {
+export function useLiveOperation(operationId: Ref<string | null>, refresh: () => Promise<unknown>) {
   const { $session } = useNuxtApp();
   const config = useRuntimeConfig();
   const auth = useAuthStore();
@@ -46,7 +46,7 @@ export function useLiveProject(projectId: Ref<string | null>, refresh: () => Pro
   async function connect(id: string, signal: AbortSignal): Promise<"ended" | "unauthorized" | "failed"> {
     if (!auth.token || (auth.expiresAt ?? 0) - Date.now() < TOKEN_MARGIN_MS) await $session.refresh();
     if (!auth.token) return "unauthorized";
-    const response = await fetch(`${config.public.API_BASE_URL}colonisation/projects/${id}/live`, {
+    const response = await fetch(`${config.public.API_BASE_URL}logistics/operations/${id}/live`, {
       headers: { Authorization: `Bearer ${auth.token}`, Accept: "text/event-stream" },
       credentials: "include",
       cache: "no-store",
@@ -70,7 +70,7 @@ export function useLiveProject(projectId: Ref<string | null>, refresh: () => Pro
 
   async function run(id: string) {
     let delay = 1000;
-    while (!stopped && projectId.value === id && !document.hidden) {
+    while (!stopped && operationId.value === id && !document.hidden) {
       abort = new AbortController();
       let result: Awaited<ReturnType<typeof connect>> = "failed";
       try {
@@ -78,7 +78,7 @@ export function useLiveProject(projectId: Ref<string | null>, refresh: () => Pro
       } catch {
         if (abort.signal.aborted) return;
       }
-      if (stopped || projectId.value !== id || document.hidden) return;
+      if (stopped || operationId.value !== id || document.hidden) return;
       if (result === "ended") {
         // The server ends streams now and then (and on restarts): reconnect shortly.
         delay = 1000;
@@ -97,7 +97,7 @@ export function useLiveProject(projectId: Ref<string | null>, refresh: () => Pro
   function start() {
     stop(false);
     stopped = false;
-    const id = projectId.value;
+    const id = operationId.value;
     if (id && !document.hidden) void run(id);
   }
 
@@ -117,7 +117,7 @@ export function useLiveProject(projectId: Ref<string | null>, refresh: () => Pro
     document.addEventListener("visibilitychange", onVisibility);
     start();
   });
-  watch(projectId, start);
+  watch(operationId, start);
   onBeforeUnmount(() => {
     document.removeEventListener("visibilitychange", onVisibility);
     if (refreshTimer) clearTimeout(refreshTimer);

@@ -1,17 +1,17 @@
 <template>
   <div class="hud-bar" role="img" :aria-label="label">
     <!-- Widest first: each layer counts everything before it, so they read as one bar. -->
-    <div class="colonisation-layer chart-2-hatch" :style="{ width: `${widths.ships}%` }" />
-    <div class="colonisation-layer bg-chart-2" :style="{ width: `${widths.carriers}%` }" />
-    <div class="colonisation-layer bg-chart-1" :style="{ width: `${widths.provided}%` }" />
+    <div class="logistics-layer chart-2-hatch" :style="{ width: `${widths.ships}%` }" />
+    <div class="logistics-layer bg-chart-2" :style="{ width: `${widths.carriers}%` }" />
+    <div class="logistics-layer bg-chart-1" :style="{ width: `${widths.delivered}%` }" />
   </div>
 </template>
 
 <script lang="ts" setup>
-// One bar, three layers against what is required: handed in, plus on carriers, plus in ships.
+// One bar, three layers against what is required: delivered, plus on carriers, plus in ships.
 const props = defineProps<{
   required: number;
-  provided: number;
+  delivered: number;
   onCarriers: number;
   inShips: number;
   /** For the screen-reader label. */
@@ -26,15 +26,15 @@ function percent(value: number) {
 }
 
 const widths = computed(() => ({
-  provided: percent(props.provided),
-  carriers: percent(props.provided + props.onCarriers),
-  ships: percent(props.provided + props.onCarriers + props.inShips),
+  delivered: percent(props.delivered),
+  carriers: percent(props.delivered + props.onCarriers),
+  ships: percent(props.delivered + props.onCarriers + props.inShips),
 }));
 
 const label = computed(() =>
-  $ts("colonisation.bar-label", {
+  $ts("logistics.bar-label", {
     name: props.name ?? "",
-    provided: $tn(props.provided),
+    delivered: $tn(props.delivered),
     required: $tn(props.required),
     carriers: $tn(props.onCarriers),
     ships: $tn(props.inShips),
@@ -43,7 +43,7 @@ const label = computed(() =>
 </script>
 
 <style scoped>
-.colonisation-layer {
+.logistics-layer {
   position: absolute;
   inset-block: 0;
   left: 0;
@@ -51,7 +51,7 @@ const label = computed(() =>
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .colonisation-layer {
+  .logistics-layer {
     transition: none;
   }
 }

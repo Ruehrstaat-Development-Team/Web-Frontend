@@ -2,31 +2,31 @@
   <Dialog :open="open" @update:open="(value) => !busy && (open = value)">
     <DialogContent class="max-w-xl">
       <DialogHeader>
-        <HudSectionLabel>{{ $t("colonisation.count.label") }}</HudSectionLabel>
-        <DialogTitle>{{ $t("colonisation.count.title") }}</DialogTitle>
-        <DialogDescription>{{ $t("colonisation.count.description", { name: carrier?.name ?? "" }) }}</DialogDescription>
+        <HudSectionLabel>{{ $t("logistics.count.label") }}</HudSectionLabel>
+        <DialogTitle>{{ $t("logistics.count.title") }}</DialogTitle>
+        <DialogDescription>{{ $t("logistics.count.description", { name: carrier?.name ?? "" }) }}</DialogDescription>
       </DialogHeader>
 
       <div v-if="loading" class="grid gap-2" aria-hidden="true">
         <Skeleton v-for="n in 4" :key="n" class="h-9 rounded-none" />
       </div>
       <form v-else class="grid gap-5" novalidate @submit.prevent="save">
-        <p v-if="prefilled" class="text-xs text-muted-foreground">{{ $t("colonisation.count.prefilled") }}</p>
-        <ColonisationAmounts v-model="rows" id-prefix="cargo-count" />
+        <p v-if="prefilled" class="text-xs text-muted-foreground">{{ $t("logistics.count.prefilled") }}</p>
+        <LogisticsAmounts v-model="rows" id-prefix="cargo-count" />
 
         <label class="flex items-start gap-3 text-sm">
           <input v-model="tritiumReserve" type="checkbox" class="mt-0.5 size-4 shrink-0 accent-primary" />
           <span class="grid gap-0.5">
-            <span>{{ $t("colonisation.count.reserve") }}</span>
-            <span class="text-xs text-muted-foreground">{{ $t("colonisation.count.reserve-hint") }}</span>
+            <span>{{ $t("logistics.count.reserve") }}</span>
+            <span class="text-xs text-muted-foreground">{{ $t("logistics.count.reserve-hint") }}</span>
           </span>
         </label>
 
         <label class="flex items-start gap-3 text-sm">
           <input v-model="wholeHold" type="checkbox" class="mt-0.5 size-4 shrink-0 accent-primary" />
           <span class="grid gap-0.5">
-            <span>{{ $t("colonisation.count.whole-hold") }}</span>
-            <span class="text-xs text-muted-foreground">{{ $t("colonisation.count.whole-hold-hint") }}</span>
+            <span>{{ $t("logistics.count.whole-hold") }}</span>
+            <span class="text-xs text-muted-foreground">{{ $t("logistics.count.whole-hold-hint") }}</span>
           </span>
         </label>
 
@@ -35,7 +35,7 @@
           <Button type="button" variant="ghost" :disabled="busy" @click="open = false">{{ $t("common.cancel") }}</Button>
           <Button type="submit" variant="primary" :disabled="busy">
             <LucideLoaderCircle v-if="busy" class="animate-spin" />
-            {{ $t("colonisation.count.save") }}
+            {{ $t("logistics.count.save") }}
           </Button>
         </DialogFooter>
       </form>
@@ -54,7 +54,6 @@ const open = defineModel<boolean>("open", { required: true });
 
 const { $api } = useNuxtApp();
 const { $ts } = useI18n();
-const colonisationApi = colonisationRepository($api);
 const carrierApi = carrierRepository($api);
 const { message } = useApiError();
 
@@ -68,7 +67,7 @@ const formError = ref<string | null>(null);
 
 /** The last count with what changed since; without one, what the market lists for sale. */
 async function prefill(id: string): Promise<CommodityAmount[]> {
-  const cargo = await colonisationApi.getCarrierCargo(id);
+  const cargo = await carrierApi.getCarrierCargo(id);
   tritiumReserve.value = cargo.tritiumReserve;
   const held = cargo.items.filter((item) => item.count > 0).map((item) => ({ commodity: item.commodity, amount: item.count }));
   if (held.length || cargo.countedAt) return held;
@@ -97,16 +96,16 @@ async function save() {
   const carrier = props.carrier;
   if (!carrier) return;
   if (!rows.value.every((row) => validAmount(row.amount))) {
-    formError.value = $ts("colonisation.whole-tonnes");
+    formError.value = $ts("logistics.whole-tonnes");
     return;
   }
   busy.value = true;
   formError.value = null;
   try {
     const items = rows.value.map((row) => ({ commodity: row.commodity, count: row.amount }));
-    const cargo = await colonisationApi.countCarrierCargo(carrier.id, { items, wholeHold: wholeHold.value, tritiumReserve: tritiumReserve.value });
+    const cargo = await carrierApi.countCarrierCargo(carrier.id, { items, wholeHold: wholeHold.value, tritiumReserve: tritiumReserve.value });
     open.value = false;
-    toast.success($ts("colonisation.count.saved", { name: carrier.name }));
+    toast.success($ts("logistics.count.saved", { name: carrier.name }));
     emit("saved", cargo);
   } catch (error) {
     formError.value = message(error);

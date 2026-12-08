@@ -59,7 +59,7 @@
     </div>
   </HudPanel>
 
-  <ColonisationCargoCountDialog v-model:open="countOpen" :carrier="{ id: carrierId, name: carrierName }" @saved="onCounted" />
+  <LogisticsCargoCountDialog v-model:open="countOpen" :carrier="{ id: carrierId, name: carrierName }" @saved="onCounted" />
 </template>
 
 <script lang="ts" setup>
@@ -72,7 +72,7 @@ const emit = defineEmits<{ counted: [] }>();
 
 const { $api } = useNuxtApp();
 const { $ts, $getLocale } = useI18n();
-const colonisationApi = colonisationRepository($api);
+const carrierApi = carrierRepository($api);
 const { message } = useApiError();
 const { trade, lookup } = useCommodities();
 
@@ -84,7 +84,7 @@ const countOpen = ref(false);
 async function load() {
   error.value = null;
   try {
-    cargo.value = await colonisationApi.getCarrierCargo(props.carrierId);
+    cargo.value = await carrierApi.getCarrierCargo(props.carrierId);
   } catch (err) {
     error.value = err;
   }
