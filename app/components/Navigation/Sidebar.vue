@@ -15,10 +15,11 @@
         </SidebarGroupContent>
       </SidebarGroup>
     </SidebarContent>
-    <SidebarFooter class="border-t border-sidebar-border">
+    <!-- No side padding: each row places its own icon on the rail's centre line (24px), the same as the menu icons. -->
+    <SidebarFooter class="border-t border-sidebar-border px-0">
       <NavigationSidebarUser :expanded="expanded" />
-      <ThemeModeSelector :show-label="expanded" />
-      <ThemeLanguageSelector :show-label="expanded" />
+      <ThemeModeSelector row :show-label="expanded" />
+      <ThemeLanguageSelector row :show-label="expanded" />
     </SidebarFooter>
   </Sidebar>
 </template>

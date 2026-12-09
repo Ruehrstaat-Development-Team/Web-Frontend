@@ -1,19 +1,32 @@
 <template>
   <DropdownMenu>
-    <DropdownMenuTrigger as-child>
-      <Button
-        variant="ghost"
-        :size="showLabel ? 'sm' : 'icon'"
-        :class="cn('font-sans font-medium text-sidebar-foreground hover:bg-sidebar-muted hover:text-foreground', showLabel && 'h-9 w-full justify-start px-3 text-sm')"
-        :aria-label="$t('layout-default.menu.toggle-theme')"
-      >
-        <component :is="current.icon" />
-        <template v-if="showLabel">
+    <NavigationSidebarTooltip>
+      <DropdownMenuTrigger as-child>
+        <Button
+          variant="ghost"
+          :size="showLabel || row ? 'sm' : 'icon'"
+          :class="
+            cn(
+              'font-sans font-medium text-sidebar-foreground hover:bg-sidebar-muted hover:text-foreground',
+              row ? 'h-9 w-full justify-start gap-3 px-4 text-sm focus-visible:ring-inset focus-visible:ring-offset-0' : showLabel && 'h-9 w-full justify-start px-3 text-sm'
+            )
+          "
+          :aria-label="$t('layout-default.menu.toggle-theme')"
+        >
+          <component :is="current.icon" />
+          <template v-if="showLabel">
+            <span>{{ $t("layout-default.menu.toggle-theme") }}</span>
+            <span class="hud-readout ml-auto text-xs text-sidebar-muted-foreground">{{ $t(current.label) }}</span>
+          </template>
+        </Button>
+      </DropdownMenuTrigger>
+      <template #content>
+        <span class="flex items-baseline gap-3">
           <span>{{ $t("layout-default.menu.toggle-theme") }}</span>
-          <span class="hud-readout ml-auto text-xs text-sidebar-muted-foreground">{{ $t(current.label) }}</span>
-        </template>
-      </Button>
-    </DropdownMenuTrigger>
+          <span class="hud-readout text-xs text-muted-foreground">{{ $t(current.label) }}</span>
+        </span>
+      </template>
+    </NavigationSidebarTooltip>
     <DropdownMenuContent class="w-56" :side="side" align="end">
       <DropdownMenuRadioGroup :model-value="$colorMode.preference" @update:model-value="(value) => ($colorMode.preference = value as string)">
         <DropdownMenuRadioItem v-for="option in options" :key="option.value" :value="option.value">
@@ -29,7 +42,8 @@
 import { LucideMonitorCog, LucideMoon, LucideSun } from "@lucide/vue";
 import { cn } from "@/lib/utils";
 
-withDefaults(defineProps<{ showLabel?: boolean; side?: "top" | "right" | "bottom" | "left" }>(), { showLabel: true, side: "right" });
+// `row`: a full-width sidebar row whose icon keeps its place on the rail's centre line, label or not.
+withDefaults(defineProps<{ showLabel?: boolean; row?: boolean; side?: "top" | "right" | "bottom" | "left" }>(), { showLabel: true, row: false, side: "right" });
 
 const colorMode = useColorMode();
 const options = [

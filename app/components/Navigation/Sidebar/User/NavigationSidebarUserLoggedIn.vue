@@ -1,12 +1,21 @@
 <template>
   <DropdownMenu>
-    <DropdownMenuTrigger
-      class="flex w-full cursor-pointer items-center px-3 py-1.5 outline-none transition-colors hover:bg-sidebar-muted focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-muted group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
-    >
-      <NavigationSidebarUserProfile :user="user" :expanded="expanded">
-        <LucideChevronsUpDown :size="14" class="shrink-0 text-sidebar-muted-foreground" aria-hidden="true" />
-      </NavigationSidebarUserProfile>
-    </DropdownMenuTrigger>
+    <NavigationSidebarTooltip>
+      <!-- aria-expanded, not data-state: the tooltip sets data-state on the same element. -->
+      <DropdownMenuTrigger
+        class="flex w-full cursor-pointer items-center px-2 py-1.5 outline-none transition-colors hover:bg-sidebar-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sidebar-ring aria-expanded:bg-sidebar-muted"
+      >
+        <NavigationSidebarUserProfile :user="user" :expanded="expanded">
+          <LucideChevronsUpDown :size="14" class="shrink-0 text-sidebar-muted-foreground" aria-hidden="true" />
+        </NavigationSidebarUserProfile>
+      </DropdownMenuTrigger>
+      <template #content>
+        <span class="flex items-baseline gap-3">
+          <span class="font-semibold">{{ user.cmdrName }}</span>
+          <span class="text-xs text-muted-foreground">{{ $t("ranks." + (user.squadronRank || "none")) }}</span>
+        </span>
+      </template>
+    </NavigationSidebarTooltip>
     <DropdownMenuContent class="w-60" side="right" align="end">
       <DropdownMenuItem as-child>
         <i18n-link :to="{ name: 'profile' }" class="flex w-full items-center gap-2">
