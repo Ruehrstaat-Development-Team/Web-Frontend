@@ -2,7 +2,7 @@
   <PageHeader :page-title="$ts('title')" :label="$ts('label')" :description="$ts('description')">
     <template #readout>
       <span class="flex items-center gap-2 text-sm font-medium" :class="connectionTone" role="status">
-        <span class="size-2 rounded-full bg-current" :class="connection === 'live' && 'animate-pulse'" aria-hidden="true" />
+        <span class="size-2 bg-current" :class="connection === 'live' && 'motion-safe:animate-pulse'" aria-hidden="true" />
         {{ $t(`connection.${connection}`) }}
       </span>
     </template>

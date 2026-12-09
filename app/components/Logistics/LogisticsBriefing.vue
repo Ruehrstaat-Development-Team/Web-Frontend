@@ -42,7 +42,13 @@ const destination = computed(() => placeName(props.operation.station, props.oper
 const source = computed(() => placeName(props.operation.sourceStation, props.operation.sourceSystem));
 const commodities = computed(() => props.operation.targets.map((target) => target.name).join(", "));
 
+/** The phase's instruction. It introduces the carrier orders with a colon; without any, it ends there. */
 const lead = computed(() => {
+  const text = phaseLead();
+  return lines.value.length ? text : text.replace(/:$/, ".");
+});
+
+function phaseLead() {
   const op = props.operation;
   const params = { destination: destination.value, source: source.value, commodities: commodities.value };
   switch (op.phase) {
@@ -59,7 +65,7 @@ const lead = computed(() => {
     default:
       return $ts("logistics-briefing.done");
   }
-});
+}
 
 /** One line per carrier order that helps now: buy orders while loading, sell orders at the destination, jumps underway. */
 const lines = computed<Line[]>(() => {
@@ -114,12 +120,6 @@ const lines = computed<Line[]>(() => {
   return out;
 });
 
-/** Said when no carrier order fits the phase yet. */
-const empty = computed(() => {
-  const op = props.operation;
-  if (!op.carriers.length) return op.phase === "done" ? "" : $ts("logistics-briefing.no-carriers");
-  if (op.phase === "planning" || op.phase === "loading") return $ts("logistics-briefing.no-buy-orders", { commodities: commodities.value });
-  if (op.phase === "selling") return $ts("logistics-briefing.no-sell-orders", { commodities: commodities.value });
-  return "";
-});
+/** Said when there are no carriers yet. Missing orders aren't listed: the carrier cards show each market. */
+const empty = computed(() => (!props.operation.carriers.length && props.operation.phase !== "done" ? $ts("logistics-briefing.no-carriers") : ""));
 </script>

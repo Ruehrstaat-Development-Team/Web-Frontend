@@ -603,7 +603,8 @@
       "state-done": "(erledigt)",
       "state-current": "(aktuell)",
       "state-next": "(folgt)",
-      "start": "Weiter zu {phase}"
+      "start": "Weiter zu {phase}",
+      "position": "Phase {at} von {count}"
     },
     "window": {
       "starts": "Beginnt {time} ({at})",
@@ -730,9 +731,11 @@
     }
   },
   "logistics-carrier": {
-    "set-space": "Platz festlegen, den {name} gibt",
-    "count-hold": "Frachtraum von {name} zählen",
+    "manage": "{name} verwalten",
+    "set-space": "Platz festlegen",
+    "count-hold": "Frachtraum zählen",
     "remove": "{name} entfernen",
+    "remove-from-operation": "Aus dem Einsatz entfernen",
     "location-unknown": "Ort unbekannt",
     "since": "angekommen {time}",
     "jumping": "Springt von {from} nach {to} um {at} ({time})",
@@ -744,7 +747,7 @@
     "buys": "Kauft",
     "sells": "Verkauft",
     "market-seen": "Markt gesehen {time}",
-    "no-orders": "Kein Auftrag für diese Waren (Markt gesehen {time}).",
+    "no-orders": "Kein Auftrag für diese Waren.",
     "market-unknown": "Markt noch nicht gesehen.",
     "hold": "Für diesen Einsatz",
     "hold-label": "{cargo} von {space} t für diesen Einsatz",
@@ -767,8 +770,10 @@
       "input": "Höchstens",
       "hint": "{cargo} t der Waren des Einsatzes sind gerade an Bord."
     },
-    "space-follows": "aus der Trägerverwaltung {time}, mit Handel seitdem",
-    "space-capped": "begrenzt auf {cap} t"
+    "space-follows": "Aus der Trägerverwaltung vom {time}, mit Handel seitdem",
+    "space-capped": "begrenzt auf {cap} t",
+    "space-seen": "Platz gesehen {time}",
+    "counted-short": "Frachtraum gezählt {time}"
   },
   "logistics-briefing": {
     "title": "Jetzt",
@@ -790,9 +795,7 @@
     "waiting": "{carrier} ist in {location}, noch kein Sprung geplant.",
     "buy-from": "Kaufe {commodity} von {carrier} ({callsign}, {location}): {amount} t für {price} cr/t, dann verkaufe bei {destination}.",
     "buy-from-deliver": "Kaufe {commodity} von {carrier} ({callsign}, {location}): {amount} t für {price} cr/t, dann liefere bei {destination} ab.",
-    "no-carriers": "Noch keine Träger. Besitzer fügen ihre unter Träger hinzu.",
-    "no-buy-orders": "Noch kein Träger hat einen Kaufauftrag für {commodities}. Besitzer legen ihn in der Trägerverwaltung an; er erscheint hier, sobald eine Desktop-App den Markt des Trägers sieht.",
-    "no-sell-orders": "Noch kein Träger verkauft {commodities}. Besitzer legen einen Verkaufsauftrag in der Trägerverwaltung an."
+    "no-carriers": "Noch keine Träger. Besitzer fügen ihre unter Träger hinzu."
   },
   "logistics-goal": {
     "title": "Community Goal",

@@ -61,14 +61,11 @@
       <HudPanel :title="$ts('phases')" :icon="typeIcon">
         <template #actions>
           <Badge v-if="operation.status === 'archived'" variant="outline">{{ $t("archived") }}</Badge>
-          <span class="flex items-center gap-2 text-xs text-muted-foreground" :title="$ts(`live.${live.state.value}-hint`)">
-            <span
-              class="size-2 rounded-full"
-              :class="live.state.value === 'live' ? 'animate-pulse bg-success' : live.state.value === 'polling' ? 'bg-amber' : 'bg-muted-foreground'"
-              aria-hidden="true"
-            />
+          <!-- A square signal lamp in a chip, like the badges beside it -->
+          <Badge :variant="live.state.value === 'live' ? 'success' : live.state.value === 'polling' ? 'warning' : 'outline'" :title="$ts(`live.${live.state.value}-hint`)">
+            <span class="size-1.5 bg-current" :class="live.state.value === 'live' && 'motion-safe:animate-pulse'" aria-hidden="true" />
             {{ $t(`live.${live.state.value}`) }}
-          </span>
+          </Badge>
         </template>
         <LogisticsPhaseTrack :operation="operation" :busy="busy" @move="movePhase" />
       </HudPanel>
@@ -137,6 +134,32 @@
         </div>
 
         <div class="grid gap-6">
+          <!-- Facts -->
+          <HudPanel :title="$ts('details')" :icon="LucideInfo">
+            <dl class="grid gap-3 text-sm">
+              <div v-if="destination">
+                <dt class="hud-label text-muted-foreground">{{ $t(operation.type === "colonisation" ? "site" : "destination") }}</dt>
+                <dd>{{ destination }}</dd>
+              </div>
+              <div v-if="source">
+                <dt class="hud-label text-muted-foreground">{{ $t(operation.type === "mining" ? "mining-spot" : "source") }}</dt>
+                <dd>{{ source }}</dd>
+              </div>
+              <div v-if="operation.windowStart || operation.windowEnd">
+                <dt class="hud-label text-muted-foreground">{{ $t(operation.type === "community-goal" ? "deadline" : "window") }}</dt>
+                <dd>
+                  <template v-if="operation.windowStart">{{ fullTime(operation.windowStart) }}</template>
+                  <template v-if="operation.windowStart && operation.windowEnd"> – </template>
+                  <template v-if="operation.windowEnd">{{ fullTime(operation.windowEnd) }}</template>
+                </dd>
+              </div>
+              <div v-if="operation.createdBy">
+                <dt class="hud-label text-muted-foreground">{{ $t("organiser") }}</dt>
+                <dd>CMDR {{ operation.createdBy.cmdrName }}</dd>
+              </div>
+            </dl>
+          </HudPanel>
+
           <!-- Carriers: where they are and what they trade -->
           <HudPanel :title="$ts('carriers')" :icon="LucideRocket">
             <template #actions>
@@ -173,32 +196,6 @@
                 </Button>
               </div>
             </div>
-          </HudPanel>
-
-          <!-- Facts -->
-          <HudPanel :title="$ts('details')" :icon="LucideInfo">
-            <dl class="grid gap-3 text-sm">
-              <div v-if="destination">
-                <dt class="hud-label text-muted-foreground">{{ $t(operation.type === "colonisation" ? "site" : "destination") }}</dt>
-                <dd>{{ destination }}</dd>
-              </div>
-              <div v-if="source">
-                <dt class="hud-label text-muted-foreground">{{ $t(operation.type === "mining" ? "mining-spot" : "source") }}</dt>
-                <dd>{{ source }}</dd>
-              </div>
-              <div v-if="operation.windowStart || operation.windowEnd">
-                <dt class="hud-label text-muted-foreground">{{ $t(operation.type === "community-goal" ? "deadline" : "window") }}</dt>
-                <dd>
-                  <template v-if="operation.windowStart">{{ fullTime(operation.windowStart) }}</template>
-                  <template v-if="operation.windowStart && operation.windowEnd"> – </template>
-                  <template v-if="operation.windowEnd">{{ fullTime(operation.windowEnd) }}</template>
-                </dd>
-              </div>
-              <div v-if="operation.createdBy">
-                <dt class="hud-label text-muted-foreground">{{ $t("organiser") }}</dt>
-                <dd>CMDR {{ operation.createdBy.cmdrName }}</dd>
-              </div>
-            </dl>
           </HudPanel>
 
           <!-- Commanders -->

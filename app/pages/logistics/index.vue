@@ -74,21 +74,16 @@
               </div>
             </div>
 
-            <!-- Phases as a row of segments, the current one lit -->
-            <div class="grid gap-1.5">
-              <div class="flex gap-1" aria-hidden="true">
-                <span
-                  v-for="(phase, index) in operation.phases"
-                  :key="phase"
-                  class="h-1 flex-1"
-                  :class="index < operation.phases.indexOf(operation.phase) ? 'bg-primary' : phase === operation.phase ? (phase === 'done' ? 'bg-success' : 'bg-highlight') : 'bg-muted'"
-                />
-              </div>
-              <p class="flex flex-wrap justify-between gap-x-4 text-xs">
-                <span class="font-medium">{{ $t(phaseKey(operation.type, operation.phase)) }}</span>
-                <span v-if="windowNote(operation)" class="text-muted-foreground">{{ windowNote(operation) }}</span>
-              </p>
-            </div>
+            <!-- The phase it is in, and how far along the phases that is -->
+            <p class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <span class="flex items-center gap-2">
+                <LogisticsPhaseMark :type="operation.type" :phase="operation.phase" size="sm" />
+                <span class="text-sm font-medium">{{ $t(phaseKey(operation.type, operation.phase)) }}</span>
+                <span class="hud-readout text-xs text-muted-foreground" aria-hidden="true">{{ operation.phases.indexOf(operation.phase) + 1 }}/{{ operation.phases.length }}</span>
+                <span class="sr-only">{{ $t("logistics.phase.position", { at: operation.phases.indexOf(operation.phase) + 1, count: operation.phases.length }) }}</span>
+              </span>
+              <span v-if="windowNote(operation)" class="text-xs text-muted-foreground">{{ windowNote(operation) }}</span>
+            </p>
 
             <div class="grid gap-2">
               <LogisticsBar

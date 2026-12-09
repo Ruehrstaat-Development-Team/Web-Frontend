@@ -1,4 +1,17 @@
-import { LucideConstruction, LucideFuel, LucidePartyPopper, LucidePickaxe, LucideRepeat2, LucideTrophy } from "@lucide/vue";
+import {
+  LucideConstruction,
+  LucideFlag,
+  LucideForklift,
+  LucideFuel,
+  LucideHandCoins,
+  LucideNotebookPen,
+  LucidePackageCheck,
+  LucidePartyPopper,
+  LucidePickaxe,
+  LucideRepeat2,
+  LucideRoute,
+  LucideTrophy,
+} from "@lucide/vue";
 import type { Component } from "vue";
 
 /** One row of a commodity list being edited: a hold count or a target. `fill` is "as much as possible". */
@@ -43,6 +56,20 @@ export const OPERATION_TYPE_INFO: Record<OperationType, OperationTypeInfo> = {
 export function phaseKey(type: OperationType, phase: OperationPhase): string {
   if (phase === "selling" && OPERATION_TYPE_INFO[type].delivers) return "logistics.phase.delivering";
   return `logistics.phase.${phase}`;
+}
+
+const PHASE_ICON: Record<OperationPhase, Component> = {
+  planning: LucideNotebookPen,
+  loading: LucideForklift,
+  underway: LucideRoute,
+  selling: LucideHandCoins,
+  done: LucideFlag,
+};
+
+/** The icon of a phase, matching phaseKey: delivering hands cargo in rather than selling it. */
+export function phaseIcon(type: OperationType, phase: OperationPhase): Component {
+  if (phase === "selling" && OPERATION_TYPE_INFO[type].delivers) return LucidePackageCheck;
+  return PHASE_ICON[phase];
 }
 
 /** What the first bar layer means for this type: handed in at a site, sold, or delivered. */
