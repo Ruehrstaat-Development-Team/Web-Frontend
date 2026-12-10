@@ -191,7 +191,7 @@ const count = (max?: number, min: number | null = 0) =>
   z.preprocess(
     (value) => (value === "" || value === null || value === undefined ? undefined : Number(value)),
     z
-      .number({ invalid_type_error: $ts("validation.number") })
+      .number({ error: $ts("validation.number") })
       .int($ts("validation.number"))
       .min(min ?? Number.MIN_SAFE_INTEGER, $ts("validation.min", { min: min ?? Number.MIN_SAFE_INTEGER }))
       .max(max ?? Number.MAX_SAFE_INTEGER, $ts("validation.max", { max: max ?? Number.MAX_SAFE_INTEGER }))
@@ -206,8 +206,8 @@ const form = useForm({
           name: validators.required(),
           callsign: validators.required().regex(CARRIER_CALLSIGN_PATTERN, $ts("validation.callsign")),
           marketId: validators.required().regex(/^\d+$/, $ts("validation.digits")),
-          category: z.string({ required_error: $ts("validation.required") }).min(1, $ts("validation.required")),
-          dockingAccess: z.string({ required_error: $ts("validation.required") }).min(1, $ts("validation.required")),
+          category: z.string({ error: $ts("validation.required") }).min(1, $ts("validation.required")),
+          dockingAccess: z.string({ error: $ts("validation.required") }).min(1, $ts("validation.required")),
           currentLocation: validators.required(),
           ownerId: z.string().optional(),
           allowNotorious: z.boolean().optional(),

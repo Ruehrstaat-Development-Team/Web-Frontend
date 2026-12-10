@@ -88,7 +88,8 @@ const form = useForm({
   validationSchema: toTypedSchema(
     z.object({
       title: z
-        .string({ required_error: $ts("information.form.title-required") })
+        // A schema-level `error` also covers message-less checks like `.max(120)`, so limit it to a missing value.
+        .string({ error: (issue) => (issue.code === "invalid_type" ? $ts("information.form.title-required") : undefined) })
         .trim()
         .min(1, $ts("information.form.title-required"))
         .max(120),

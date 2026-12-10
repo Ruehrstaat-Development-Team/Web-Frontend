@@ -51,6 +51,8 @@ export default defineNuxtConfig({
     classSuffix: "",
     classPrefix: "",
   },
+  // zod 4 goes through the local `toTypedSchema` util; `@vee-validate/zod` only supports zod 3.
+  veeValidate: { typedSchemaPackage: "none" },
   sentry: {
     org: "ruehrstaat",
     project: "web-frontend",
@@ -85,7 +87,7 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
-      include: ["vue-sonner", "zod", "@vee-validate/zod", "class-variance-authority", "@vueuse/core", "@lucide/vue", "clsx", "tailwind-merge"],
+      include: ["vue-sonner", "zod", "class-variance-authority", "@vueuse/core", "@lucide/vue", "clsx", "tailwind-merge"],
     },
   },
   //#endregion Module Configuration
