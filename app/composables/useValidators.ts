@@ -6,7 +6,7 @@ export function useValidators() {
 
   const required = () =>
     z
-      .string({ required_error: $ts("validation.required") })
+      .string({ error: $ts("validation.required") })
       .trim()
       .min(1, $ts("validation.required"));
 
@@ -14,7 +14,7 @@ export function useValidators() {
     required,
     email: () => required().email($ts("validation.email")),
     /** New passwords must satisfy the API policy; existing ones are only required. */
-    newPassword: () => z.string({ required_error: $ts("validation.required") }).refine(isStrongPassword, $ts("validation.password-policy")),
+    newPassword: () => z.string({ error: $ts("validation.required") }).refine(isStrongPassword, $ts("validation.password-policy")),
     /** Adds a "repeat password" check to an object schema with `password` + `passwordRepeat`. */
     matchingPasswords: <T extends z.ZodRawShape>(shape: T, passwordKey = "password", repeatKey = "passwordRepeat") =>
       z.object(shape).refine((values) => (values as Record<string, unknown>)[passwordKey] === (values as Record<string, unknown>)[repeatKey], {

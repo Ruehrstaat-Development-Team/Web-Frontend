@@ -23,6 +23,12 @@ declare global {
     isBanned?: boolean;
   };
 
+  /** One of the user's passkeys. A passkey that looked cloned is disabled: it can't sign in, only be removed. */
+  type Passkey = {
+    displayName: string;
+    disabled: boolean;
+  };
+
   /** Limited user, as listed publicly. */
   type CommanderSummary = {
     cmdrName: string;

@@ -80,7 +80,9 @@
     "removed": "Passkey \"{name}\" removed.",
     "load-failed": "Couldn't load your passkeys.",
     "summary-none": "None. Sign in with a fingerprint, face scan or device PIN.",
-    "manage": "Manage"
+    "manage": "Manage",
+    "disabled": "Disabled",
+    "already-registered": "Couldn't add this passkey. It may already be registered on your account."
   },
   "discord": {
     "off-description": "Link your Discord account for one-click sign-in.",

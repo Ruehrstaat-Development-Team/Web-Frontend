@@ -1,6 +1,6 @@
 <template>
   <PageSettingsRow v-model:open="open" :label="$ts('passkeys.title')">
-    <span v-if="passkeys.length" class="text-foreground">{{ list.format(passkeys) }}</span>
+    <span v-if="passkeys.length" class="text-foreground">{{ list.format(passkeys.map((passkey) => passkey.displayName)) }}</span>
     <span v-else-if="loaded">{{ $t("passkeys.summary-none") }}</span>
     <template v-if="!open" #action>
       <Button type="button" variant="outline" size="sm" :aria-expanded="open" @click="open = true">
@@ -12,9 +12,10 @@
       <HudAlert v-if="!supported" variant="warning">{{ $t("passkeys.unsupported") }}</HudAlert>
 
       <ul v-if="passkeys.length" class="max-w-md divide-y divide-border border-y border-border">
-        <li v-for="name in passkeys" :key="name" class="flex min-h-12 items-center gap-3 py-2">
+        <li v-for="{ displayName: name, disabled } in passkeys" :key="name" class="flex min-h-12 items-center gap-3 py-2">
           <LucideFingerprint class="size-4 shrink-0 text-highlight" aria-hidden="true" />
           <span class="min-w-0 flex-1 truncate">{{ name }}</span>
+          <Badge v-if="disabled" variant="destructive">{{ $t("passkeys.disabled") }}</Badge>
           <template v-if="confirming === name">
             <Button type="button" size="sm" variant="ghost" @click="confirming = null">{{ $t("common.cancel") }}</Button>
             <Button type="button" size="sm" variant="destructive" :disabled="!!busy" @click="remove(name)">
@@ -74,7 +75,7 @@ watch(open, (value) => {
   newName.value = "";
 });
 
-const { data, status, refresh } = useAsyncData("settings-passkeys", () => userApi.getPasskeys(), { default: () => [] as string[] });
+const { data, status, refresh } = useAsyncData("settings-passkeys", () => userApi.getPasskeys(), { default: () => [] as Passkey[] });
 const passkeys = computed(() => data.value ?? []);
 const loaded = computed(() => status.value === "success");
 
@@ -100,8 +101,10 @@ async function add() {
     await refresh();
     toast.success($ts("passkeys.added", { name }));
   } catch (err) {
-    // NotAllowedError: the browser prompt was dismissed or timed out.
-    if (!(err instanceof Error && err.name === "NotAllowedError")) error.value = message(err);
+    // NotAllowedError: the browser prompt was dismissed or timed out. InvalidStateError: the
+    // authenticator already holds one of this account's passkeys; A1019 also covers a failed check.
+    if (err instanceof Error && err.name === "NotAllowedError") return;
+    error.value = (err instanceof Error && err.name === "InvalidStateError") || isApiError(err, ApiErrorCode.InvalidFido2Ceremony) ? $ts("passkeys.already-registered") : message(err);
   } finally {
     busy.value = false;
   }

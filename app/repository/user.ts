@@ -25,7 +25,7 @@ export const userRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
   },
 
   getPasskeys() {
-    return fetch<string[]>("users/link/fido2/all", { method: "GET" });
+    return fetch<Passkey[]>("users/link/fido2/all", { method: "GET" });
   },
 
   // --- Fresh session (428 A2014 otherwise) ------------------------------------

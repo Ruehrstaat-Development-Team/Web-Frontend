@@ -1,11 +1,11 @@
 {
   "label": "Desktop-App",
   "title": "Desktop-App freigeben",
-  "code-description": "Gib den 6-stelligen Code aus der Ruehrstaat-Desktop-App ein, um sie anzumelden.",
-  "code": "6-stelliger Code",
+  "code-description": "Gib den Code aus der Ruehrstaat-Desktop-App ein, um sie anzumelden.",
+  "code": "Code",
   "approve": "Freigeben",
   "approved-title": "Desktop-App angemeldet",
   "approved-description": "Wechsle zurück zur Desktop-App. Die Anmeldung wird dort automatisch abgeschlossen.",
   "to-home": "Zur Startseite",
-  "code-invalid": "Der Code ist ungültig oder abgelaufen. Codes gelten 5 Minuten."
+  "code-invalid": "Der Code ist ungültig, abgelaufen oder wurde schon verwendet. Codes gelten 5 Minuten."
 }

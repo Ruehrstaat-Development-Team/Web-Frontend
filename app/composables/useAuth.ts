@@ -57,14 +57,22 @@ export function useAuth() {
       window.location.assign(url);
     },
 
-    /** Called on the Discord callback page; on success the API has set the refresh cookie. */
-    async completeDiscordLogin(success: boolean): Promise<{ user: User | null; returnTo: string | null }> {
+    /** Where loginWithDiscord was asked to return to; read once on the Discord callback page. */
+    takeDiscordReturnTo(): string | null {
       const returnTo = sessionStorage.getItem(DISCORD_RETURN_KEY) || null;
       sessionStorage.removeItem(DISCORD_RETURN_KEY);
-      if (!success) return { user: null, returnTo };
-      const result = await $session.refresh();
-      if (result !== "ok") return { user: null, returnTo };
-      return { user: await reloadUser(), returnTo };
+      return returnTo;
+    },
+
+    /** Called on the Discord callback page after `?success=true`: the API has set the refresh cookie. */
+    async completeDiscordLogin(): Promise<User | null> {
+      if ((await $session.refresh()) !== "ok") return null;
+      return reloadUser();
+    },
+
+    /** TOTP step of a Discord login (`?success=mfa`); the API keeps the pending login in an HttpOnly cookie. */
+    async loginDiscordTotp(code: string) {
+      return completeLogin(await authApi.loginDiscordTotp(code));
     },
 
     async logout() {

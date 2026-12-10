@@ -79,7 +79,7 @@
   "errors": {
     "A1005": "This link or ID is invalid.",
     "A1008": "Session is no longer valid. Sign in again.",
-    "A1009": "This passkey isn't linked to an account here.",
+    "A1009": "This passkey isn't linked to an account here or has been disabled.",
     "A1010": "This activation link is incomplete. Open it directly from the email.",
     "A9002": "Session expired. Sign in again.",
     "A9007": "This email address belongs to more than one account. Contact an admin.",
@@ -119,6 +119,7 @@
     "A3004": "Two-factor authentication is already set up.",
     "A3005": "Two-factor authentication is already confirmed.",
     "A3006": "A passkey with this name already exists.",
+    "A3007": "This passkey looks cloned and was disabled. Sign in another way, then remove it in your settings.",
     "A4000": "You don't have permission for this action.",
     "A4001": "Sign in to continue.",
     "A4002": "This account is banned.",
@@ -215,6 +216,14 @@
     "passkey": "Use a passkey",
     "discord": "Continue with Discord",
     "discord-hint": "Discord redirects away from this page. Repeat the action once you're back."
+  },
+  "login-otp": {
+    "label": "Two-factor check",
+    "description": "Enter the 6-digit code from your authenticator app.",
+    "code": "Code",
+    "backup-hint": "If you don't have your authenticator app, enter a backup code instead.",
+    "verify": "Verify",
+    "back": "Back"
   },
   "password-policy": {
     "title": "Password requirements",
