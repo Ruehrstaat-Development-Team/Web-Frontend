@@ -8,7 +8,8 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - tar@8.1.7
 overrides:
-  # @mapbox/node-pre-gyp (via nitropack > @vercel/nft) pins tar ^7; it only uses tar.create/extract.
+  # @mapbox/node-pre-gyp (via nitropack > @vercel/nft) pins tar ^7. The build only reads its metadata
+  # through nft; its install/package commands (which use tar 7 APIs gone in tar 8) never run here.
   '@mapbox/node-pre-gyp>tar': ^8.1.7
   # readdir-glob 3 (via nitropack > archiver) pins minimatch ^10; readdir-glob 4 has the same code on minimatch ^11.
   'readdir-glob>minimatch': ^11.0.12
