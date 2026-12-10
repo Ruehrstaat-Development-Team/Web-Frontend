@@ -36,23 +36,7 @@
     </template>
 
     <!-- Step 2: second factor -->
-    <form v-else-if="step === 'otp'" class="grid gap-4" novalidate @submit.prevent="submitOtp">
-      <div class="space-y-2">
-        <HudSectionLabel>{{ $t("form-login.otp-label") }}</HudSectionLabel>
-        <p class="text-sm text-muted-foreground">{{ $t("form-login.otp-description") }}</p>
-      </div>
-      <div class="grid gap-2">
-        <Label for="login-otp">{{ $t("form-login.otp") }}</Label>
-        <Input id="login-otp" ref="otpInput" v-model="otp" autocomplete="one-time-code" spellcheck="false" autocapitalize="off" class="hud-readout tracking-[0.3em]" />
-        <p class="text-xs text-muted-foreground">{{ $t("form-login.otp-backup-hint") }}</p>
-      </div>
-      <HudAlert v-if="formError" variant="error">{{ formError }}</HudAlert>
-      <Button type="submit" variant="primary" :disabled="!!busy || !otp.trim()">
-        <LucideLoaderCircle v-if="busy" class="animate-spin" />
-        {{ $t("form-login.verify") }}
-      </Button>
-      <Button type="button" variant="tertiary" @click="restart()">{{ $t("form-login.back") }}</Button>
-    </form>
+    <FormLoginOtp v-else-if="step === 'otp'" v-model="otp" :busy="!!busy" :error="formError" @submit="submitOtp" @back="restart()" />
 
     <!-- Account exists but is not activated yet -->
     <div v-else class="grid gap-4">
@@ -86,7 +70,6 @@ const busy = ref<false | "password" | "otp" | "passkey" | "discord" | "resend">(
 const formError = ref<string | null>(null);
 const otp = ref("");
 const otpState = ref<string | null>(null);
-const otpInput = ref<{ $el?: HTMLInputElement } | null>(null);
 const activationState = ref<string | null>(null);
 const resent = ref(false);
 const passkeySupported = browserSupportsWebAuthn();
@@ -121,8 +104,6 @@ const onSubmit = form.handleSubmit(async (values) => {
     if (isApiError(error, ApiErrorCode.OtpRequired) && apiError?.state) {
       otpState.value = apiError.state;
       step.value = "otp";
-      await nextTick();
-      otpInput.value?.$el?.focus();
     } else if (isApiError(error, ApiErrorCode.NotActivated) && apiError?.state) {
       activationState.value = apiError.state;
       step.value = "inactive";
@@ -143,7 +124,7 @@ async function submitOtp() {
   } catch (error) {
     const apiError = getApiError(error);
     if (apiError?.state) {
-      // Wrong code: the API hands out a new state for the next attempt.
+      // Wrong code: retry with the state the API sent back.
       otpState.value = apiError.state;
       otp.value = "";
       formError.value = message(error);

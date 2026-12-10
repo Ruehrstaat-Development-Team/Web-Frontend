@@ -79,7 +79,7 @@
   "errors": {
     "A1005": "Dieser Link oder diese ID ist ungültig.",
     "A1008": "Deine Sitzung ist nicht mehr gültig. Melde dich neu an.",
-    "A1009": "Dieser Passkey gehört zu keinem Konto hier.",
+    "A1009": "Dieser Passkey gehört zu keinem Konto hier oder wurde deaktiviert.",
     "A1010": "Dieser Aktivierungslink ist unvollständig. Öffne ihn direkt aus der E-Mail.",
     "A9002": "Deine Sitzung ist abgelaufen. Melde dich neu an.",
     "A9007": "Diese E-Mail-Adresse gehört zu mehr als einem Konto. Melde dich bei einem Admin.",
@@ -119,6 +119,7 @@
     "A3004": "Zwei-Faktor-Schutz ist schon eingerichtet.",
     "A3005": "Zwei-Faktor-Schutz ist schon bestätigt.",
     "A3006": "Ein Passkey mit diesem Namen existiert bereits.",
+    "A3007": "Dieser Passkey wirkt geklont und wurde deaktiviert. Melde dich anders an und entferne ihn in deinen Einstellungen.",
     "A4000": "Dazu fehlt dir die Berechtigung.",
     "A4001": "Melde dich an, um weiterzumachen.",
     "A4002": "Dieses Konto ist gesperrt.",
@@ -215,6 +216,14 @@
     "passkey": "Mit Passkey bestätigen",
     "discord": "Weiter mit Discord",
     "discord-hint": "Discord leitet dich von dieser Seite weg. Starte die Aktion danach erneut."
+  },
+  "login-otp": {
+    "label": "Zwei-Faktor-Prüfung",
+    "description": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
+    "code": "Code",
+    "backup-hint": "Ohne Zugriff auf die App kannst du stattdessen einen Backup-Code eingeben.",
+    "verify": "Bestätigen",
+    "back": "Zurück"
   },
   "password-policy": {
     "title": "Passwort-Anforderungen",

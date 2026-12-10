@@ -80,7 +80,9 @@
     "removed": "Passkey „{name}“ entfernt.",
     "load-failed": "Passkeys konnten nicht geladen werden.",
     "summary-none": "Keine. Melde dich per Fingerabdruck, Gesichtsscan oder Geräte-PIN an.",
-    "manage": "Verwalten"
+    "manage": "Verwalten",
+    "disabled": "Deaktiviert",
+    "already-registered": "Der Passkey konnte nicht hinzugefügt werden. Möglicherweise ist er schon für dein Konto registriert."
   },
   "discord": {
     "off-description": "Verknüpfe dein Discord-Konto, um dich mit einem Klick anzumelden.",

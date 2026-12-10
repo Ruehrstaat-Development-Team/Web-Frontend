@@ -12,9 +12,13 @@ const AUTH_CHANNEL = "ruehrstaat-auth";
 /** Refresh this long before the access token expires. */
 const EXPIRY_MARGIN_MS = 30_000;
 
-/** Endpoints under auth/ handle the cookie themselves and must never trigger a refresh. */
+/**
+ * Sign-in and session-lifecycle endpoints (register, login and its TOTP, passkey and Discord steps,
+ * refresh, logout) work without an access token and must never trigger a refresh. Other auth/
+ * routes (devices, quick and passive login approval) are normal Bearer calls.
+ */
 function isAuthEndpoint(request: unknown): boolean {
-  return typeof request === "string" && /^\/?auth\//.test(request);
+  return typeof request === "string" && /^\/?auth\/(register|login(\/.*)?|refresh|logout(\/all)?)$/.test(request);
 }
 
 /**
