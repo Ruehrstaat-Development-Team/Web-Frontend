@@ -52,7 +52,7 @@ export const authRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => ({
 
   /**
    * Approves a sign-in on another device that shows an `XXXX-XXXX` code (letters and digits; the API
-   * ignores case, dashes and spaces). Needs a recent sign-in (A2014); 401 A1001 for an invalid,
+   * ignores case, dashes and spaces). Needs a recent sign-in (A2014); 400 A1001 for an invalid,
    * expired or used code, 429 A9008 after too many wrong ones.
    */
   approveQuickLogin(token: string) {
