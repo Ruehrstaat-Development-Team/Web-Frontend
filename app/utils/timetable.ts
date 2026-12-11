@@ -4,6 +4,15 @@ import type { Component } from "vue";
 /** Delays as railway timetables colour them: on time green, from 20 minutes orange, from an hour red. */
 export const DELAY_TEXT: Record<DelayBand, string> = { "": "text-muted-foreground", ok: "text-success", late: "text-amber", "very-late": "text-destructive" };
 export const DELAY_FILL: Record<DelayBand, string> = { "": "bg-primary", ok: "bg-primary", late: "bg-amber", "very-late": "bg-destructive" };
+/** A stop on the journey's line the carrier has reached, in the line's colour. */
+export const DELAY_NODE: Record<DelayBand, string> = {
+  "": "border-primary bg-primary",
+  ok: "border-primary bg-primary",
+  late: "border-amber bg-amber",
+  "very-late": "border-destructive bg-destructive",
+};
+/** The journey's columns: times, the line, the systems. */
+export const JOURNEY_GRID = "grid grid-cols-[5rem_1.25rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[7rem_2rem_minmax(0,1fr)] sm:gap-x-3";
 
 export const OWNER_NOTICES: TimetableOwnerNotice[] = ["waiting-cargo", "loading-tritium", "commander-away", "server-maintenance", "route-change", "other"];
 /** As the API caps a notice's text. */
@@ -67,6 +76,33 @@ export function shownDeparture(stop: TimetableStop) {
   return stop.actual.departure ?? stop.forecast.departure;
 }
 
+/** An arrival or departure at a stop, as `TimetableTime` takes it; `day` is the day of its row. */
+export function stopTime(timetable: Pick<Timetable, "stops">, stop: TimetableStop, kind: "arrival" | "departure", day: string | null) {
+  const arrival = kind === "arrival";
+  const happened = arrival ? stop.actual.arrival : stop.actual.departure;
+  const anchor = stop.planned.anchor;
+  return {
+    planned: arrival ? stop.planned.arrival : stop.planned.departure,
+    shown: arrival ? shownArrival(stop) : shownDeparture(stop),
+    actual: !!happened,
+    delay: arrival ? stop.arrivalDelay : stop.departureDelay,
+    band: arrival ? stop.arrivalBand : stop.departureBand,
+    unknown: stop.unknown && !happened,
+    offset: (arrival ? stop.planned.arrivalOffset : stop.planned.departureOffset) ?? null,
+    anchorName: anchor !== undefined ? (timetable.stops[anchor]?.name ?? "") : "",
+    day,
+  };
+}
+
+/** Seconds a layover lasts, as forecast (else planned); null while its departure is open. */
+export function layoverStay(stop: TimetableStop): number | null {
+  const arrives = shownArrival(stop) ?? stop.planned.arrival;
+  const departs = shownDeparture(stop) ?? stop.planned.departure;
+  if (arrives && departs) return Math.max(0, (new Date(departs).getTime() - new Date(arrives).getTime()) / 1000);
+  const { arrivalOffset, departureOffset } = stop.planned;
+  return arrivalOffset !== undefined && departureOffset !== undefined ? departureOffset - arrivalOffset : null;
+}
+
 /**
  * How the journey shows: the start, the end, layovers and spansh waypoints are stops; the jumps
  * between two of them fold into a section that opens to show its systems.
@@ -82,14 +118,9 @@ export type JourneySection = {
   between: TimetableStop[];
   hops: TimetableStop[];
   distance: number;
-  /** 0 to 1: how many of its jumps the carrier has made. */
-  progress: number;
-  /** The carrier is in this stretch: at one of the systems between, or jumping within it. */
-  carrierHere: boolean;
 };
 
-export function journeyParts(timetable: Pick<Timetable, "stops" | "position">): JourneyPart[] {
-  const { stops, position } = timetable;
+export function journeyParts(stops: TimetableStop[]): JourneyPart[] {
   const last = stops.length - 1;
   const parts: JourneyPart[] = [];
   let previous = 0;
@@ -98,8 +129,6 @@ export function journeyParts(timetable: Pick<Timetable, "stops" | "position">): 
     if (!role) return;
     if (index > 0) {
       const hops = stops.slice(previous + 1, index + 1);
-      const reached = Math.min(Math.max(position.stop - previous, 0), hops.length);
-      const pending = position.pending;
       parts.push({
         kind: "section",
         from: previous,
@@ -107,29 +136,12 @@ export function journeyParts(timetable: Pick<Timetable, "stops" | "position">): 
         between: hops.slice(0, -1),
         hops,
         distance: hops.reduce((sum, hop) => sum + hop.distance, 0),
-        progress: hops.length ? reached / hops.length : 1,
-        carrierHere: (position.stop > previous && position.stop < index) || (pending !== null && position.stop >= previous && pending > previous && pending <= index),
       });
     }
     parts.push({ kind: "stop", stop, role });
     previous = index;
   });
   return parts;
-}
-
-/** Seconds from a section's first departure to its last arrival, by the forecast, else the plan. */
-export function sectionDuration(section: JourneySection, stops: TimetableStop[]): number | null {
-  const start = stops[section.from];
-  const end = stops[section.to];
-  if (!start || !end) return null;
-  const departs = shownDeparture(start) ?? start.planned.departure;
-  const arrives = shownArrival(end) ?? end.planned.arrival;
-  if (departs && arrives) return (new Date(arrives).getTime() - new Date(departs).getTime()) / 1000;
-  const from = start.planned.departureOffset;
-  const to = end.planned.arrivalOffset;
-  if (from !== undefined && to !== undefined && start.planned.anchor === end.planned.anchor) return to - from;
-  if (to !== undefined && end.planned.anchor === section.from) return to;
-  return null;
 }
 
 /** A spansh export as the import dialog previews it; null when it isn't one. */

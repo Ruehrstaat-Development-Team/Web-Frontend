@@ -799,10 +799,14 @@
     "tank": "Tank {amount} t",
     "sighted": "Hier gesichtet",
     "section": {
-      "jumps": "Keine Sprünge | 1 Sprung | {count} Sprünge",
-      "show": "Systeme zeigen | 1 System zeigen | {count} Systeme zeigen",
-      "hide": "Systeme ausblenden",
-      "at": "In {system}"
+      "jumps": "Keine Sprünge | 1 Sprung | {count} Sprünge"
+    },
+    "details": {
+      "start": "Start",
+      "end": "Ziel",
+      "hop": "Sprung {jump} von {count}",
+      "jump": "Sprung",
+      "to-go": "Noch"
     },
     "status": {
       "arrived": "Angekommen {time}",

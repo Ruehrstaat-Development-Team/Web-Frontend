@@ -18,14 +18,12 @@
   "archived": "This timetable is archived and no longer follows the carrier.",
   "journey": "Journey",
   "to": "to",
-  "jumps-made": "{made} of {count} jumps",
   "expand-all": "Show all systems",
   "collapse-all": "Hide the systems",
   "route": "Route",
   "distance": "Distance",
   "jumps": "Jumps",
   "tritium": "Tritium",
-  "layovers": "Layovers",
   "jump-times": "Jump times",
   "countdown-now": "Countdown of a jump plotted now",
   "high-load": "High load",
@@ -42,8 +40,9 @@
   "departure": "Departure",
   "departure-hint": "In your time zone. Without one, the times count from when the carrier leaves.",
   "departure-locked": "The carrier has left; the planned departure stays as it was.",
-  "layover-hint": "Layovers are set on their stop in the journey: open a section and choose \"Make layover\".",
+  "layover-hint": "Layovers are set on their system in the journey: open the jumps, click the system's name and choose “Make layover”.",
   "arrival-at": "Arrival in {system}",
   "arrival-planned": "Planned {time}, {delay}",
-  "arrival-on-time": "On time"
+  "arrival-on-time": "On time",
+  "arrival-unknown": "As planned; no forecast while the departure is unknown"
 }

@@ -56,28 +56,17 @@
               <TimetableLive :state="live.state.value" />
             </template>
 
-            <!-- Start, end and how far along -->
-            <div class="grid gap-3 pb-4">
-              <p class="flex flex-wrap items-center gap-x-2 font-headline text-xl font-semibold">
-                {{ start?.name }}
-                <LucideArrowRight class="size-5 text-muted-foreground" aria-hidden="true" />
-                <span class="sr-only">{{ $t("to") }}</span>
-                {{ end?.name }}
+            <!-- Where the carrier stands; how far it got shows on the line -->
+            <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 pb-3">
+              <p v-if="status" class="flex min-w-0 items-center gap-2 text-sm" :class="status.tone">
+                <span v-if="status.pulse" class="size-1.5 shrink-0 bg-current motion-safe:animate-pulse" aria-hidden="true" />
+                {{ status.text }}
               </p>
-              <TimetableProgress
-                :progress="timetable.progress"
-                :band="timetable.done ? (end?.arrivalBand ?? '') : timetable.positionBand"
-                :label="$ts('timetable.progress', { from: start?.name ?? '', to: end?.name ?? '' })"
-              />
-              <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <p class="hud-readout text-xs text-muted-foreground">
-                  {{ $t("jumps-made", { made: jumpsMade, count: timetable.jumps }) }} · {{ $tn(Math.round(distanceMade)) }} / {{ $tn(Math.round(timetable.distance)) }} ly
-                </p>
-                <Button variant="tertiary" size="sm" class="h-7 px-0" :aria-pressed="expanded" @click="expanded = !expanded">
-                  <LucideChevronsUpDown />
-                  {{ $t(expanded ? "collapse-all" : "expand-all") }}
-                </Button>
-              </div>
+              <span v-else />
+              <Button variant="tertiary" size="sm" class="h-6 px-0" :aria-pressed="expanded" @click="expanded = !expanded">
+                <LucideChevronsUpDown />
+                {{ $t(expanded ? "collapse-all" : "expand-all") }}
+              </Button>
             </div>
 
             <TimetableJourney :timetable="timetable" :expanded="expanded" @edit="editStop" />
@@ -88,21 +77,17 @@
           <!-- The route and how long jumps take right now -->
           <HudPanel :title="$ts('route')" :icon="LucideRoute">
             <dl class="grid grid-cols-2 gap-x-6 gap-y-4">
-              <div>
+              <div class="col-span-2">
                 <dt class="hud-label text-muted-foreground">{{ $t("distance") }}</dt>
-                <dd class="hud-readout mt-1">{{ $tn(Math.round(timetable.distance)) }} ly</dd>
+                <dd class="hud-readout mt-1">{{ $tn(Math.round(distanceMade)) }} / {{ $tn(Math.round(timetable.distance)) }} ly</dd>
               </div>
               <div>
                 <dt class="hud-label text-muted-foreground">{{ $t("jumps") }}</dt>
-                <dd class="hud-readout mt-1">{{ $tn(timetable.jumps) }}</dd>
+                <dd class="hud-readout mt-1">{{ $tn(jumpsMade) }} / {{ $tn(timetable.jumps) }}</dd>
               </div>
               <div>
                 <dt class="hud-label text-muted-foreground">{{ $t("tritium") }}</dt>
                 <dd class="hud-readout mt-1">{{ $tn(timetable.tritiumUsed) }} t</dd>
-              </div>
-              <div>
-                <dt class="hud-label text-muted-foreground">{{ $t("layovers") }}</dt>
-                <dd class="hud-readout mt-1">{{ $tn(layoverCount) }}</dd>
               </div>
             </dl>
             <HudDivider class="my-5">{{ $t("jump-times") }}</HudDivider>
@@ -193,6 +178,7 @@ const timetableApi = timetableRepository($api);
 const { isLoggedIn, ready } = useAuth();
 const { message } = useApiError();
 const { dayClockTime } = useTimeFormat();
+const { carrierStatus } = useTimetableText();
 
 const timetableId = computed(() => String(route.params.id));
 const busy = ref(false);
@@ -235,29 +221,31 @@ const pageTitle = computed(() => timetable.value?.name ?? (notFound.value ? $ts(
 const carrierLabel = computed(() => timetable.value?.carrier.name ?? $ts("label"));
 useHead({ title: () => `${timetable.value?.name ?? $ts("label")} | Ruehrstaat Squadron` });
 
-const start = computed(() => timetable.value?.stops[0]);
 const end = computed(() => timetable.value?.stops[timetable.value.stops.length - 1]);
-const layoverCount = computed(() => timetable.value?.stops.filter((stop) => stop.layover).length ?? 0);
 const restockStops = computed(() => timetable.value?.stops.filter((stop) => stop.mustRestock) ?? []);
 const jumpsMade = computed(() => Math.min(timetable.value?.position.stop ?? 0, timetable.value?.jumps ?? 0));
 const distanceMade = computed(() => (timetable.value ? timetable.value.progress * timetable.value.distance : 0));
+const status = computed(() => (timetable.value ? carrierStatus(timetable.value) : null));
 
 /** The arrival at the end: what happened, else the forecast, else the plan. */
+const arrivalUnknown = computed(() => !!end.value?.unknown && !end.value.actual.arrival);
 const arrivalValue = computed(() => {
   const stop = end.value;
   if (!stop) return "–";
-  if (stop.unknown && !stop.actual.arrival) return $ts("timetable.time.unknown");
-  const at = shownArrival(stop) ?? stop.planned.arrival;
+  const at = arrivalUnknown.value ? stop.planned.arrival : (shownArrival(stop) ?? stop.planned.arrival);
   if (at) return dayClockTime(at);
+  if (arrivalUnknown.value) return $ts("timetable.time.unknown");
   return stop.planned.arrivalOffset !== undefined ? `+${formatDuration(stop.planned.arrivalOffset)}` : $ts("timetable.time.open");
 });
 const arrivalTone = computed(() => {
+  if (arrivalUnknown.value) return "default";
   const band = end.value?.arrivalBand;
   return band === "very-late" ? "destructive" : band === "late" ? "warning" : band === "ok" ? "success" : "default";
 });
 const arrivalHint = computed(() => {
   const stop = end.value;
   if (!stop) return undefined;
+  if (arrivalUnknown.value) return stop.planned.arrival ? $ts("arrival-unknown") : undefined;
   const delay = formatDelay(stop.arrivalDelay);
   if (stop.planned.arrival && delay) return $ts("arrival-planned", { time: dayClockTime(stop.planned.arrival), delay });
   if (stop.planned.arrival) return $ts("arrival-on-time");

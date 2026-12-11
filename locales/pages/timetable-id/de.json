@@ -18,14 +18,12 @@
   "archived": "Dieser Fahrplan ist archiviert und folgt dem Carrier nicht mehr.",
   "journey": "Reiseverlauf",
   "to": "nach",
-  "jumps-made": "{made} von {count} Sprüngen",
   "expand-all": "Alle Systeme zeigen",
   "collapse-all": "Systeme ausblenden",
   "route": "Route",
   "distance": "Entfernung",
   "jumps": "Sprünge",
   "tritium": "Tritium",
-  "layovers": "Aufenthalte",
   "jump-times": "Sprungzeiten",
   "countdown-now": "Countdown eines jetzt geplanten Sprungs",
   "high-load": "Hohe Last",
@@ -42,8 +40,9 @@
   "departure": "Abfahrt",
   "departure-hint": "In deiner Zeitzone. Ohne Abfahrt zählen die Zeiten ab dem Start des Carriers.",
   "departure-locked": "Der Carrier ist abgefahren; die geplante Abfahrt bleibt, wie sie war.",
-  "layover-hint": "Aufenthalte legst du an ihrem Halt im Reiseverlauf fest: Abschnitt öffnen und „Als Aufenthalt“ wählen.",
+  "layover-hint": "Aufenthalte legst du an ihrem System im Reiseverlauf fest: Sprünge aufklappen, auf den Namen des Systems klicken und „Als Aufenthalt“ wählen.",
   "arrival-at": "Ankunft in {system}",
   "arrival-planned": "Planmäßig {time}, {delay}",
-  "arrival-on-time": "Pünktlich"
+  "arrival-on-time": "Pünktlich",
+  "arrival-unknown": "Planmäßig; keine Prognose, solange die Abfahrt unbestimmt ist"
 }

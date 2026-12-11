@@ -1,42 +1,57 @@
 <template>
-  <ol class="grid" :aria-label="$ts('timetable.journey')">
-    <template v-for="row in rows" :key="row.key">
-      <li v-if="row.kind === 'day'" class="grid grid-cols-[5rem_1.25rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[7rem_2rem_minmax(0,1fr)] sm:gap-x-3">
-        <span class="hud-label pt-3 pb-1 text-right text-[0.6875rem] text-muted-foreground">{{ row.label }}</span>
-        <TimetableRail v-if="row.line" :top="row.passed ? 'done' : 'todo'" :bottom="row.passed ? 'done' : 'todo'" node="none" :band="timetable.positionBand" />
-        <span v-else />
-        <span class="mt-[1.125rem] h-px self-start bg-border" aria-hidden="true" />
-      </li>
-      <TimetableSection
-        v-else-if="row.kind === 'section'"
-        :timetable="timetable"
-        :section="row.section"
-        :open="openSections.has(row.section.from)"
-        :status="statusAt === row.key ? status : null"
-        @toggle="toggle(row.section.from)"
+  <div ref="root" class="relative">
+    <!-- One line from the start to the end, filled as far as the carrier got -->
+    <template v-if="line">
+      <span class="pointer-events-none absolute w-0.5 -translate-x-1/2 bg-border" :style="{ left: `${line.x}px`, top: `${line.top}px`, height: `${line.bottom - line.top}px` }" aria-hidden="true" />
+      <span
+        class="pointer-events-none absolute w-0.5 -translate-x-1/2"
+        :class="DELAY_FILL[timetable.positionBand]"
+        :style="{ left: `${line.x}px`, top: `${line.top}px`, height: `${line.fill - line.top}px` }"
+        aria-hidden="true"
       />
-      <TimetableStopRow v-else :timetable="timetable" :stop="row.stop" :role="row.role" :day="row.day" :status="statusAt === row.key ? status : null" @edit="$emit('edit', $event)" />
+      <!-- A plotted jump: the stretch it covers pulses -->
+      <span
+        v-if="line.jump > line.fill"
+        class="pointer-events-none absolute w-0.5 -translate-x-1/2 opacity-50 motion-safe:animate-pulse"
+        :class="DELAY_FILL[timetable.positionBand]"
+        :style="{ left: `${line.x}px`, top: `${line.fill}px`, height: `${line.jump - line.fill}px` }"
+        aria-hidden="true"
+      />
     </template>
-  </ol>
+
+    <ol class="grid" :aria-label="$ts('timetable.journey')">
+      <template v-for="row in rows" :key="row.key">
+        <li v-if="row.kind === 'day'" :class="JOURNEY_GRID">
+          <span class="hud-label pt-3 pb-1 text-right text-[0.6875rem] text-muted-foreground">{{ row.label }}</span>
+          <span />
+          <span class="mt-[1.125rem] h-px self-start bg-border" aria-hidden="true" />
+        </li>
+        <TimetableSection v-else-if="row.kind === 'section'" :section="row.section" :open="openSections.has(row.section.from)" @toggle="toggle(row.section.from)" />
+        <TimetableStopRow v-else :timetable="timetable" :stop="row.stop" :role="row.role" :day="row.day" @edit="$emit('edit', $event)" />
+      </template>
+    </ol>
+  </div>
 </template>
 
 <script lang="ts" setup>
+import { useResizeObserver } from "@vueuse/core";
+
 // The journey as a railway timetable shows it: a line from the start to the end with the
 // layovers and waypoints on it; the jumps between fold into sections that open to list their
-// systems. Each new day starts with a date line.
+// systems. Each new day starts with a date line. The line is drawn once over the rows, from
+// where their stops sit, so it runs unbroken and fills by jumps: two of ten jumps made fill a
+// fifth of the stretch.
 const props = defineProps<{ timetable: Timetable; expanded: boolean }>();
 defineEmits<{ edit: [stop: TimetableStop] }>();
 
 type Row =
-  | { kind: "day"; key: string; label: string; passed: boolean; line: boolean }
+  | { kind: "day"; key: string; label: string }
   | { kind: "section"; key: string; section: JourneySection }
   | { kind: "stop"; key: string; stop: TimetableStop; role: "start" | "end" | "layover" | "waypoint" | "hop"; day: string | null };
 
-const { $ts } = useI18n();
 const { dayName, sameDay } = useTimeFormat();
-const { carrierStatus } = useTimetableText();
 
-const parts = computed(() => journeyParts(props.timetable));
+const parts = computed(() => journeyParts(props.timetable.stops));
 const openSections = ref(new Set<number>());
 
 watch(
@@ -54,20 +69,20 @@ function toggle(from: number) {
   openSections.value = next;
 }
 
-/** The time a row's day is read from: when the carrier gets there (leaves, at the start). */
-function rowTime(stop: TimetableStop, start: boolean) {
-  return start ? (stop.planned.departure ?? shownDeparture(stop)) : (stop.planned.arrival ?? shownArrival(stop));
+/** The time a row's day is read from: when the carrier leaves there (gets there, at the end). */
+function rowTime(stop: TimetableStop, end: boolean) {
+  return end ? (stop.planned.arrival ?? shownArrival(stop)) : (stop.planned.departure ?? shownDeparture(stop) ?? stop.planned.arrival);
 }
 
 const rows = computed(() => {
   const list: Row[] = [];
-  const reached = props.timetable.position.stop;
   let day: string | null = null;
   function addStop(stop: TimetableStop, role: "start" | "end" | "layover" | "waypoint" | "hop", key: string) {
-    const time = rowTime(stop, role === "start");
+    // A layover's day is the day it arrives: its departure shows its own weekday.
+    const time = role === "layover" ? (stop.planned.arrival ?? shownArrival(stop)) : rowTime(stop, role === "end");
     if (time && (!day || !sameDay(day, time))) {
       day = time;
-      list.push({ kind: "day", key: `day-${key}`, label: dayName(time), passed: stop.position <= reached, line: role !== "start" });
+      list.push({ kind: "day", key: `day-${key}`, label: dayName(time) });
     }
     list.push({ kind: "stop", key, stop, role, day });
   }
@@ -82,21 +97,54 @@ const rows = computed(() => {
   return list;
 });
 
-const status = computed(() => carrierStatus(props.timetable));
+// Where the stops sit, measured from the rows.
+const root = ref<HTMLElement | null>(null);
+const nodes = ref<{ position: number; y: number }[]>([]);
+const lineX = ref(0);
 
-/** The row the carrier's status line goes on: its stop, or the section it is in (or jumping within). */
-const statusAt = computed(() => {
-  const { position, done, stops } = props.timetable;
-  if (!status.value) return null;
-  if (done) return `stop-${stops.length - 1}`;
-  const target = position.pending ?? null;
-  for (const part of parts.value) {
-    if (part.kind === "stop") {
-      if (target === null && part.stop.position === position.stop) return `stop-${part.stop.position}`;
-    } else if (target !== null ? target > part.from && target <= part.to : position.stop > part.from && position.stop < part.to) {
-      return `section-${part.from}`;
-    }
+function measure() {
+  const element = root.value;
+  if (!element) return;
+  const box = element.getBoundingClientRect();
+  const found: { position: number; y: number }[] = [];
+  for (const node of element.querySelectorAll<HTMLElement>("[data-node]")) {
+    const rect = node.getBoundingClientRect();
+    found.push({ position: Number(node.dataset.node), y: rect.top + rect.height / 2 - box.top });
+    lineX.value = rect.left + rect.width / 2 - box.left;
   }
-  return null;
+  nodes.value = found;
+}
+
+useResizeObserver(root, measure);
+onMounted(measure);
+watch(rows, () => nextTick(measure));
+
+/** The height on the line of a point between stops: 2.5 is halfway from the 2nd to the 3rd. */
+function heightAt(at: number) {
+  const list = nodes.value;
+  const first = list[0];
+  if (!first || at <= first.position) return first?.y ?? 0;
+  for (let index = 1; index < list.length; index++) {
+    const from = list[index - 1]!;
+    const to = list[index]!;
+    if (at <= to.position) return from.y + ((at - from.position) / Math.max(to.position - from.position, 1)) * (to.y - from.y);
+  }
+  return list[list.length - 1]!.y;
+}
+
+const line = computed(() => {
+  const list = nodes.value;
+  if (list.length < 2) return null;
+  const { position, done, offRoute, stops } = props.timetable;
+  const reached = done ? stops.length - 1 : position.stop;
+  const fill = heightAt(reached);
+  const jumping = !done && !offRoute && position.pending !== null;
+  return {
+    x: lineX.value,
+    top: list[0]!.y,
+    bottom: list[list.length - 1]!.y,
+    fill,
+    jump: jumping ? heightAt(position.pending!) : fill,
+  };
 });
 </script>

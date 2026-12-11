@@ -799,10 +799,14 @@
     "tank": "Tank {amount} t",
     "sighted": "Seen here",
     "section": {
-      "jumps": "No jumps | 1 jump | {count} jumps",
-      "show": "show systems | show 1 system | show {count} systems",
-      "hide": "hide systems",
-      "at": "At {system}"
+      "jumps": "No jumps | 1 jump | {count} jumps"
+    },
+    "details": {
+      "start": "Start",
+      "end": "Destination",
+      "hop": "Jump {jump} of {count}",
+      "jump": "Jump",
+      "to-go": "Still to go"
     },
     "status": {
       "arrived": "Arrived {time}",
