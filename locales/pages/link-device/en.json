@@ -1,0 +1,11 @@
+{
+  "label": "Desktop app",
+  "title": "Approve desktop app",
+  "code-description": "Enter the code shown in the Ruehrstaat desktop app to sign it in.",
+  "code": "Code",
+  "approve": "Approve",
+  "approved-title": "Desktop app signed in",
+  "approved-description": "Switch back to the desktop app. It will finish signing in automatically.",
+  "to-home": "Back to home",
+  "code-invalid": "Invalid, expired or already used code. Codes are valid for 5 minutes."
+}

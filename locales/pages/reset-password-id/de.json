@@ -1,0 +1,15 @@
+{
+  "label": "Passwort zurücksetzen",
+  "title": "Neues Passwort festlegen",
+  "description": "Alle aktiven Sitzungen auf deinen Geräten werden dabei abgemeldet.",
+  "password": "Neues Passwort",
+  "password-repeat": "Neues Passwort wiederholen",
+  "otp": "Zwei-Faktor-Code oder Backup-Code",
+  "submit": "Neues Passwort speichern",
+  "success-title": "Passwort geändert",
+  "success-description": "Melde dich jetzt mit deinem neuen Passwort an.",
+  "to-login": "Zur Anmeldung",
+  "invalid-title": "Link ungültig oder abgelaufen",
+  "invalid-description": "Links zum Zurücksetzen funktionieren einmalig und laufen nach 1 Stunde ab.",
+  "request-new": "Neuen Link anfordern"
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Logistik",
+  "label": "Trägereinsätze",
+  "description": "Was die Träger der Staffel gemeinsam transportieren: Baustellen, Event-Verkäufe, Community Goals und mehr, und wer was trägt.",
+  "stat-active": "Laufende Einsätze",
+  "filter-status": "Status",
+  "filter-type": "Art",
+  "all-types": "Alle Arten",
+  "status": {
+    "active": "Laufend",
+    "done": "Fertig",
+    "archived": "Archiviert",
+    "all": "Alle Einsätze"
+  },
+  "load-failed": "Die Einsätze konnten nicht geladen werden.",
+  "retry": "Erneut versuchen",
+  "empty-active": "Keine laufenden Einsätze. Starte einen mit „Neuer Einsatz“.",
+  "empty": "Hier gibt es keine Einsätze.",
+  "joined": "Dabei",
+  "commodities": "Waren",
+  "commodity-count": "Keine Waren | 1 Ware | {count} Waren",
+  "participants": "Teilnehmer",
+  "participant-count": "Keine Commander | 1 Commander | {count} Commander",
+  "carriers": "Träger",
+  "carrier-count": "Keine Träger | 1 Träger | {count} Träger",
+  "construction": "Bau",
+  "construction-progress": "{progress} gebaut"
+}

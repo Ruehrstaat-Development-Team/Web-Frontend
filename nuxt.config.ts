@@ -1,118 +1,119 @@
-import { sentryVitePlugin } from "@sentry/vite-plugin";
-import { defineNuxtConfig } from "nuxt/config";
-const path = require("path");
+import tailwindcss from "@tailwindcss/vite";
+import pkg from "./package.json";
+
+// Release name shared by the Sentry SDK and the build-time source map handling.
+// The release workflow writes the tag into package.json; SENTRY_RELEASE overrides it.
+const sentryRelease: string | undefined = process.env.SENTRY_RELEASE || (pkg as { version?: string }).version || undefined;
+
+// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: [
-    "@nuxtjs/color-mode",
-    "@nuxt/image",
-    "@nuxtjs/i18n",
-    "nuxt-viewport",
-    "floating-vue/nuxt",
-  ],
+  compatibilityDate: "2026-04-01",
+  // SPA: the hardened API only lets the browser refresh sessions (HttpOnly cookie + Origin check),
+  // so there is nothing for a server renderer to do. Deployed with `nuxt generate` to static hosting.
+  ssr: false,
+  devtools: { enabled: true },
+  sourcemap: { client: true },
   css: [
-    "~/assets/css/main.scss",
-    "~/assets/css/variables.scss",
-    "~/assets/css/components.scss",
+    // Self-hosted variable fonts (no third-party font CDN): body, headlines/labels, numeric readouts.
+    "@fontsource-variable/inter",
+    "@fontsource-variable/space-grotesk",
+    "@fontsource-variable/jetbrains-mono",
+    // vue-sonner 2 no longer injects its own styles.
+    "vue-sonner/style.css",
+    "~/assets/css/tailwind.css",
   ],
-  //Global-Config
+  modules: [
+    "shadcn-nuxt",
+    "@nuxtjs/color-mode",
+    "@sentry/nuxt/module",
+    "@nuxt/image",
+    "@vee-validate/nuxt",
+    "@pinia/nuxt",
+    "pinia-plugin-persistedstate/nuxt",
+    "@nuxt/icon",
+    "nuxt-lucide-icons",
+    "nuxt-i18n-micro",
+    "@nuxtjs/device",
+    "reka-ui/nuxt",
+  ],
   app: {
     head: {
-      meta: [
-        { charset: "utf-8" },
-        { name: "viewport", content: "width=device-width,initial-scale=1" },
-      ],
-      link: [
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200",
-        },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossorigin: "anonymous",
-        },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      ],
+      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.webp" }],
     },
   },
-  //Module-Config
+
+  //#region Module Configuration
+  shadcn: {
+    prefix: "",
+    componentDir: "@/components/ui",
+  },
   colorMode: {
-    preference: "system",
-    fallback: "dark",
+    classSuffix: "",
+    classPrefix: "",
+  },
+  // zod 4 goes through the local `toTypedSchema` util; `@vee-validate/zod` only supports zod 3.
+  veeValidate: { typedSchemaPackage: "none" },
+  sentry: {
+    org: "ruehrstaat",
+    project: "web-frontend",
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+    telemetry: false,
+    release: { name: sentryRelease },
+    sourcemaps: {
+      disable: "disable-upload", // debug IDs are injected, the upload happens in CI
+    },
+  },
+  icon: {
+    customCollections: [
+      {
+        prefix: "rst",
+        dir: "./app/assets/icons",
+      },
+    ],
   },
   i18n: {
-    strategy: "no_prefix",
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: "i18n_redirected",
-      alwaysRedirect: true,
-      redirectOn: "root",
-    },
-    langDir: "lang/",
     locales: [
-      {
-        code: "en",
-        name: "English",
-        iso: "en-US",
-        file: "en.ts",
-      },
-      {
-        code: "de",
-        name: "Deutsch",
-        iso: "de-DE",
-        file: "de.ts",
-      },
+      { code: "en", iso: "en-GB", displayName: "English" },
+      { code: "de", iso: "de-DE", displayName: "Deutsch" },
     ],
     defaultLocale: "en",
+    meta: true,
+    localeCookie: "user-locale",
+    autoDetectLanguage: true,
+    autoDetectPath: "/",
+    strategy: "prefix",
+    hmr: true,
   },
-  runtimeConfig: {
-    public: {
-      // Config within public will be also exposed to the client
-      SENTRY_DSN_PUBLIC: process.env.SENTRY_DSN_PUBLIC,
-      SENTRY_TRACES_SAMPLE_RATE: parseFloat(
-        process.env.SENTRY_TRACES_SAMPLE_RATE ?? "0"
-      ),
-      SENTRY_REPLAY_SAMPLE_RATE: parseFloat(
-        process.env.SENTRY_REPLAY_SAMPLE_RATE ?? "0"
-      ),
-      SENTRY_ERROR_REPLAY_SAMPLE_RATE: parseFloat(
-        process.env.SENTRY_ERROR_REPLAY_SAMPLE_RATE ?? "0"
-      ),
-      APP_VERSION: JSON.stringify(require("./package.json").version),
-      APP_ENVIRONMENT: process.env.NODE_ENV,
-      API_BASE_URL: process.env.API_BASE_URL,
-    },
-  },
-  sourcemap: true,
   vite: {
-    plugins: [
-      // Put the Sentry vite plugin after all other plugins
-      sentryVitePlugin({
-        authToken: process.env.SENTRY_AUTH_TOKEN,
-        org: "ruehrstaat",
-        project: "web-frontend",
-        telemetry: false,
-      }),
-    ],
+    plugins: [tailwindcss()],
     optimizeDeps: {
-      include: [
-        '@sentry/vue',
-        'uuid',
-      ]
+      include: ["vue-sonner", "zod", "class-variance-authority", "@vueuse/core", "@lucide/vue", "clsx", "tailwind-merge"],
     },
   },
-  //Deployment
-  devtools: {
-    enabled: true,
+  //#endregion Module Configuration
 
-    timeline: {
-      enabled: true,
-    },
+  imports: {
+    dirs: ["stores", "repository"],
   },
-  ssr: true,
+
+  // Cloudflare Pages deploys `dist/` (same as the previous main-branch setup).
   nitro: {
     output: {
-      publicDir: path.join(__dirname, "dist"),
+      publicDir: "dist",
+    },
+  },
+
+  runtimeConfig: {
+    public: {
+      sentry: {
+        dsn: process.env.SENTRY_DSN,
+        release: sentryRelease,
+        environment: process.env.SENTRY_ENVIRONMENT || process.env.NODE_ENV,
+        tracesSampleRate: parseFloat(process.env.SENTRY_TRACES_SAMPLE_RATE ?? "1.0"),
+        replaysSessionSampleRate: parseFloat(process.env.SENTRY_REPLAY_SAMPLE_RATE ?? "0.1"),
+        replaysOnErrorSampleRate: parseFloat(process.env.SENTRY_ERROR_REPLAY_SAMPLE_RATE ?? "1.0"),
+      },
+      API_BASE_URL: process.env.API_BASE_URL,
     },
   },
 });

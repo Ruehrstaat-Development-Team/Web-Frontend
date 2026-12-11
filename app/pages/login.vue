@@ -1,153 +1,39 @@
 <template>
-  <h2>Ruehrstaat Squadron</h2>
-  <form @submit.prevent="handleSubmit()">
-    <div class="input-wrapper">
-      <InputOutlined :data="emailInput" v-model="loginData.email" @blur="$v.email.$touch"/>
-      <InputOutlined
-        :data="passwordInput"
-        v-model="loginData.password"
-        @click="passwordVisible = !passwordVisible"
-        @blur="$v.password.$touch"
-      />
-    </div>
-    <div class="button-wrapper">
-      <ButtonOutlined
-        :data="registerButton"
-        @click="console.log('Registrieren')"
-      />
-      <ButtonPrimary :data="loginButton" type="submit"/>
-    </div>
-  </form>
+  <Tabs :model-value="tab" @update:model-value="(value) => selectTab(value as LoginTab)">
+    <TabsList class="grid w-full grid-cols-2">
+      <TabsTrigger value="login">{{ $t("menu.login") }}</TabsTrigger>
+      <TabsTrigger value="register">{{ $t("menu.register") }}</TabsTrigger>
+    </TabsList>
+    <TabsContent value="login" class="mt-6">
+      <FormLogin />
+    </TabsContent>
+    <TabsContent value="register" class="mt-6">
+      <FormLoginRegister @done="selectTab('login')" />
+    </TabsContent>
+  </Tabs>
 </template>
 
 <script lang="ts" setup>
-import { required, email } from "@vuelidate/validators";
-import { useVuelidate } from "@vuelidate/core";
+type LoginTab = "login" | "register";
 
 definePageMeta({
   layout: "centered",
+  middleware: ["guest"],
 });
 
-const loginData = reactive<Credentials>({
-  email: "",
-  password: "",
-  otp: null,
+const route = useRoute();
+const router = useRouter();
+const { $ts } = useI18n();
+
+useHead({
+  title: () => `${$ts("title")} | Ruehrstaat Squadron`,
+  meta: [{ name: "description", content: () => $ts("description") }],
 });
 
-const rules = computed(() => {
-  return {
-    email: { required, email },
-    password: { required },
-  };
-});
+// ?tab=register makes the register form linkable; other query params (redirect) are kept.
+const tab = computed<LoginTab>(() => (route.query.tab === "register" ? "register" : "login"));
 
-const $v = useVuelidate(rules, loginData);
-
-const submitted = ref(false);
-const passwordVisible = ref(false);
-
-const loginButton: ButtonData = reactive({
-  text: "login",
-  icon: "login",
-  loading: submitted,
-  disabled: submitted,
-  tooltip: undefined,
-});
-
-const registerButton: ButtonData = reactive({
-  text: "register",
-  icon: undefined,
-  loading: false,
-  disabled: submitted,
-  tooltip: undefined,
-});
-
-const emailInput: InputData = reactive({
-  type: "email",
-  label: "email",
-  placeholder: "mailexample",
-  error: computed(() => {return $v.value.email.$error ? $v.value.email.$errors[0].$uid : undefined}),
-  disabled: submitted,
-  loading: false,
-  autocomplete: "email",
-  button: undefined,
-});
-
-const passwordButton: ButtonData = reactive({
-  icon: computed(() =>
-    passwordVisible.value ? "visibility" : "visibility_off"
-  ),
-  text: undefined,
-  loading: false,
-  disabled: submitted,
-  tooltip: computed(() =>
-    passwordVisible.value ? "hide_password" : "show_password"
-  ),
-});
-
-const passwordInput: InputData = reactive({
-  type: computed(() => (passwordVisible.value ? "text" : "password")),
-  label: "password",
-  placeholder: undefined,
-  error: computed(() => {return $v.value.password.$error ? $v.value.password.$errors[0].$uid : undefined}),
-  disabled: submitted,
-  loading: false,
-  autocomplete: "current-password",
-  button: passwordButton,
-});
-
-const { $api } = useNuxtApp();
-const session = useSession();
-const { AlertService } = useAlerts();
-
-
-
-async function handleSubmit(): Promise<void> {
-  try {
-    $v.value.$validate();
-    if ($v.value.$error) {
-      AlertService.addAlert({
-        title: "warning",
-        type: "warning",
-        code: "V0001",
-        ttl: 5,
-      } as Alert);
-      return;
-    }
-    submitted.value = true;
-    const credentials: Credentials = {
-      email: loginData.email,
-      password: loginData.password,
-      otp: loginData.otp,
-    };
-    const response: SessionToken = await $api.auth.login(credentials);
-  } catch (errorBody) {
-    submitted.value = false;
-  }
+function selectTab(value: LoginTab) {
+  router.replace({ query: { ...route.query, tab: value === "register" ? "register" : undefined } });
 }
 </script>
-
-<style lang="scss" scoped>
-h2 {
-  margin-top: 0;
-}
-
-.input-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 20px;
-}
-
-.button-wrapper {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-
-  button {
-    width: 50%;
-  }
-}
-</style>
-

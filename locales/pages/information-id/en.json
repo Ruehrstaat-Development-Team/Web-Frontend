@@ -1,0 +1,19 @@
+{
+  "label": "Guides & Info",
+  "not-found-title": "Document not found",
+  "not-found": "This document doesn't exist, or you don't have access to it.",
+  "not-found-visitor": "This document doesn't exist, or it's restricted to squadron members. Sign in to check.",
+  "login": "Sign in",
+  "to-list": "All documents",
+  "load-failed": "Couldn't load this document.",
+  "retry": "Try again",
+  "empty": "This document has no content yet.",
+  "empty-staff": "This document is empty. Click \"Edit\" to add chapters, text and images.",
+  "edited-by": "Last edited by CMDR {name} on {date}",
+  "edited": "Last edited on {date}",
+  "contents": "Contents",
+  "backlinks": "Linked from",
+  "image": "Image",
+  "image-viewer": "Full-size image preview.",
+  "open-original": "Open original"
+}

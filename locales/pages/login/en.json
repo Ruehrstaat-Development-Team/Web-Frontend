@@ -1,0 +1,38 @@
+{
+  "title": "Sign in",
+  "description": "Sign in to your Ruehrstaat Squadron account or create a new one.",
+  "menu": {
+    "login": "Sign in",
+    "register": "Register"
+  },
+  "form-login": {
+    "email": "Email",
+    "password": "Password",
+    "forgot-password": "Forgot password?",
+    "login": "Sign in",
+    "or": "or",
+    "passkey": "Passkey",
+    "passkey-failed": "Passkey sign-in failed. Try again.",
+    "discord": "Discord",
+    "welcome": "Welcome back, CMDR {name}.",
+    "otp-expired": "Verification timed out. Enter your password again.",
+    "back": "Back",
+    "inactive-title": "Account not activated yet",
+    "inactive-description": "Open the link in your activation email. It stays valid for 72 hours.",
+    "inactive-resend": "Resend activation email",
+    "inactive-resent": "Activation email sent."
+  },
+  "form-register": {
+    "cmdr-name": "CMDR name",
+    "email": "Email",
+    "password": "Password",
+    "password-repeat": "Repeat password",
+    "register": "Create account",
+    "success-title": "Check your inbox",
+    "success-description": "An activation link was sent to {email}.",
+    "success-hint": "Open it within 72 hours to activate your account, then sign in.",
+    "to-login": "Back to sign in",
+    "closed-title": "Registration is closed",
+    "closed-description": "New registrations are currently disabled. Contact a squadron admin on Discord for an account."
+  }
+}

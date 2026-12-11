@@ -1,0 +1,20 @@
+{
+  "title": "Guides & Info",
+  "label": "Squadron guides",
+  "description": "Ship builds, carrier procedures and squadron reference guides.",
+  "stat-documents": "Documents",
+  "create": "New document",
+  "create-description": "Set a title, category and visibility first. You can add chapters, text and images on the next screen.",
+  "search": "Search titles and content",
+  "filter-category": "Category",
+  "all-categories": "All categories",
+  "categories": "Categories",
+  "load-failed": "Couldn't load documents.",
+  "retry": "Try again",
+  "empty": "No documents yet.",
+  "empty-staff": "No documents yet. Use \"New document\" to create the first one.",
+  "results": "Results",
+  "results-count": "{count} documents found",
+  "show-all": "Show all",
+  "no-match": "No matching documents."
+}

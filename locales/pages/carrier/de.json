@@ -1,0 +1,12 @@
+{
+  "title": "Fleet Carrier",
+  "label": "Squadron-Flotte",
+  "description": "Alle Carrier im Squadron nach Aufgabe gruppiert, mit aktuellem System, Andockrechten und aktiven Diensten.",
+  "stat-carriers": "Carrier",
+  "stat-services": "Aktive Dienste",
+  "create": "Carrier eintragen",
+  "section-own": "Deine Carrier",
+  "load-failed": "Fleet Carrier konnten nicht geladen werden",
+  "retry": "Erneut versuchen",
+  "empty": "Noch keine Carrier eingetragen."
+}

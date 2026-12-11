@@ -1,0 +1,525 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* @nuxtjs/color-mode toggles `.dark` / `.light` on <html>; without this `dark:` would follow the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Ruehrstaat Squadron design tokens.
+ * Matte surfaces layered tonally:
+ *   background < surface < card < muted < popover / secondary
+ * Brand accent is Ruehrstaat Yellow (#ffb400, sampled from LogoMark.webp):
+ *   `primary` is used for fills, active indicators and CTAs (with dark ink foreground);
+ *   `highlight` is the accessible text/icon variant on the active theme's surfaces.
+ *   `warning` is shifted toward caution orange so warnings stay distinct from brand yellow.
+ * Yellow has almost no contrast on light surfaces, so light mode keeps it off the page itself:
+ * the sidebar stays a dark graphite rail, and the yellow marks sit on dark plates.
+ */
+
+/* Light ("Hangar"): cool steel page, white panels, graphite rail, deep amber text accents. */
+:root {
+  --background: #eceef1;
+  --foreground: #13161b;
+
+  --surface: #e2e5e9;
+  --surface-bright: #d6dae0;
+
+  --card: #ffffff;
+  --card-foreground: #13161b;
+
+  --muted: #e3e6ea;
+  --muted-foreground: #525966;
+
+  --popover: #ffffff;
+  --popover-foreground: #13161b;
+
+  --border: rgb(19 22 27 / 0.12);
+  --input: #858b96;
+
+  --primary: #ffb400;
+  --primary-strong: #e5a000;
+  --primary-foreground: #171307;
+  --highlight: #855400;
+
+  --secondary: #dde1e6;
+  --secondary-foreground: #13161b;
+
+  --accent: #e6e9ed;
+  --accent-foreground: #13161b;
+
+  --destructive: #b91c3b;
+  --destructive-foreground: #ffffff;
+  --destructive-container: #fae0e5;
+  --destructive-container-foreground: #7f1229;
+
+  --success: #157347;
+  --warning: #b83b08;
+  --amber: #c2570a;
+  /* Charts: cool for what is settled, Ruehrstaat Yellow for what is still in play. The blue
+     stays darker than the yellow so the two read apart without colour vision too. */
+  --chart-1: #2b679f;
+  --chart-2: var(--primary);
+
+  --ring: #855400;
+  --radius: 0rem;
+
+  --grid-line: rgb(19 22 27 / 0.025);
+  --scanline: rgb(19 22 27 / 0.02);
+
+  /* Brand marks (drawn with ThemeTintedImage). The sidebar has its own set; a plate is an optional patch behind the mark. */
+  --logo-mark: #ffb400;
+  --logo-plate: #15181d;
+  --wordmark: rgb(19 22 27 / 0.9);
+  --sidebar-logo-mark: #ffb400;
+  --sidebar-logo-plate: transparent;
+  --sidebar-wordmark: #ffffff;
+  /* Home hero: the large watermark mark and the glow behind it. */
+  --hero-mark: #ffb400;
+  --hero-mark-opacity: 0.32;
+  --hero-glow: rgb(255 255 255 / 0.75);
+
+  --sidebar-background: #15181d;
+  --sidebar-foreground: #a9afba;
+  --sidebar-primary: #ffb400;
+  --sidebar-primary-foreground: #141108;
+  --sidebar-accent: rgb(255 180 0 / 0.13);
+  --sidebar-accent-foreground: #ffc233;
+  --sidebar-muted: #1f232a;
+  --sidebar-muted-foreground: #7d8491;
+  --sidebar-border: rgb(255 255 255 / 0.07);
+  --sidebar-ring: #ffb400;
+
+  [data-rich-colors="true"][data-sonner-toast] {
+    --success-bg: #e3f4ea;
+    --success-border: #9fd6b7;
+    --success-text: #0f5132;
+
+    --warning-bg: #fdece3;
+    --warning-border: #efb091;
+    --warning-text: #7c2404;
+
+    --error-bg: #fae0e5;
+    --error-border: #eba0ae;
+    --error-text: #6e1023;
+
+    --info-bg: #eaf2fa;
+    --info-border: #adc8e6;
+    --info-text: #1b436e;
+  }
+}
+
+/* Light mode's rail is a dark island: general tokens used inside it (hover text, borders, inputs) take dark values. */
+html:not(.dark) [data-sidebar="sidebar"] {
+  color-scheme: dark;
+  --background: #101216;
+  --foreground: #eceef1;
+  --card: #1b1f25;
+  --muted: #1f232a;
+  --muted-foreground: #9aa1ad;
+  --border: rgb(255 255 255 / 0.1);
+  --input: #5f6570;
+  --secondary: #252a32;
+  --secondary-foreground: #eceef1;
+  --accent: #252a32;
+  --accent-foreground: #eceef1;
+  --highlight: #ffc233;
+  --ring: #ffb400;
+}
+
+/* Dark: matte charcoal cockpit surfaces with Ruehrstaat Yellow instrumentation. */
+.dark {
+  --background: #0e0f12;
+  --foreground: #ecebe6;
+
+  --surface: #121317;
+  --surface-bright: #24272f;
+
+  --card: #16181d;
+  --card-foreground: #ecebe6;
+
+  --muted: #1c1f26;
+  --muted-foreground: #9e9d96;
+
+  --popover: #1e2128;
+  --popover-foreground: #ecebe6;
+
+  --border: rgb(236 235 230 / 0.11);
+  --input: #5e616a;
+
+  --primary: #ffb400;
+  --primary-strong: #e5a000;
+  --primary-foreground: #141108;
+  --highlight: #ffc233;
+
+  --secondary: #24272f;
+  --secondary-foreground: #ecebe6;
+
+  --accent: #22252d;
+  --accent-foreground: #ecebe6;
+
+  --destructive: #f26474;
+  --destructive-foreground: #200409;
+  --destructive-container: #5c1a26;
+  --destructive-container-foreground: #ffd0d6;
+
+  --success: #4ade80;
+  --warning: #ff7235;
+  --amber: #f08026;
+  --chart-1: #4a80b8;
+  --chart-2: var(--primary);
+
+  --ring: #ffb400;
+
+  --grid-line: rgb(255 255 255 / 0.018);
+  --scanline: rgb(0 0 0 / 0.05);
+
+  --logo-mark: #ffb400;
+  --logo-plate: transparent;
+  --wordmark: #ffffff;
+  --sidebar-logo-mark: #ffb400;
+  --sidebar-logo-plate: transparent;
+  --sidebar-wordmark: #ffffff;
+  --hero-mark: #ffb400;
+  --hero-mark-opacity: 0.055;
+  --hero-glow: color-mix(in oklab, var(--primary) 11%, transparent);
+
+  --sidebar-background: #121317;
+  --sidebar-foreground: #a3a199;
+  --sidebar-primary: #ffb400;
+  --sidebar-primary-foreground: #141108;
+  --sidebar-accent: rgb(255 180 0 / 0.12);
+  --sidebar-accent-foreground: #ffc233;
+  --sidebar-muted: #1b1d23;
+  --sidebar-muted-foreground: #7a7a75;
+  --sidebar-border: rgb(236 235 230 / 0.08);
+  --sidebar-ring: #ffb400;
+
+  [data-rich-colors="true"][data-sonner-toast] {
+    --success-bg: #10241a;
+    --success-border: #1e4a33;
+    --success-text: #b8f0cf;
+
+    --warning-bg: #2a180e;
+    --warning-border: #6b3114;
+    --warning-text: #ffd0b8;
+
+    --error-bg: #2a1117;
+    --error-border: #7f2737;
+    --error-text: #ffc2ca;
+
+    --info-bg: #141f2b;
+    --info-border: #2a4258;
+    --info-text: #bae0ff;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased hud-grid;
+  }
+
+  /* Inside the sidebar the brand marks use the sidebar's own set, so the components only know one name. */
+  [data-sidebar="sidebar"] {
+    --logo-mark: var(--sidebar-logo-mark);
+    --logo-plate: var(--sidebar-logo-plate);
+    --wordmark: var(--sidebar-wordmark);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-headline);
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@font-face {
+  font-family: "Primal";
+  src: url("/Primal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "BitcountGrid";
+  src: url("/BitcountGridSingle-Variable.ttf") format("truetype");
+}
+
+/* Industrial: no rounded corners anywhere. `rounded-full` (dots, avatars) is unaffected. */
+@theme {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  --font-bitcount: "BitcountGrid", sans-serif;
+  --font-bitcount--font-variation-settings: "WGHT" 300, "ELSH" 52;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-bright: var(--surface-bright);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-highlight: var(--highlight);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-container: var(--destructive-container);
+  --color-destructive-container-foreground: var(--destructive-container-foreground);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-amber: var(--amber);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-background: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-muted-foreground: var(--sidebar-muted-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-success-bg: var(--success-bg);
+  --color-success-border: var(--success-border);
+  --color-success-text: var(--success-text);
+
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-border: var(--warning-border);
+  --color-warning-text: var(--warning-text);
+
+  --color-error-bg: var(--error-bg);
+  --color-error-border: var(--error-border);
+  --color-error-text: var(--error-text);
+
+  --color-info-bg: var(--info-bg);
+  --color-info-border: var(--info-border);
+  --color-info-text: var(--info-text);
+}
+
+/* ---------------------------------------------------------------------------
+ * HUD utilities
+ * ------------------------------------------------------------------------- */
+
+/* Small uppercase metadata label used sparingly for section kickers and telemetry specs. */
+@utility hud-label {
+  font-family: var(--font-headline);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* Tabular monospace figures for counts, callsigns and telemetry readouts. */
+@utility hud-readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* 2px Ruehrstaat Yellow rail on the leading edge of primary panels. */
+@utility hud-rail {
+  box-shadow: inset 2px 0 0 0 var(--primary);
+}
+
+/* Chamfered corners (top-right and bottom-left). */
+@utility hud-chamfer {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+@utility hud-chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+}
+
+/* Translucent floating surface (e.g. sidebar trigger, hero readout). */
+@utility hud-glass {
+  background-color: color-mix(in oklab, var(--card) 84%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+/* Brand accent fill kept for compatibility with existing bar/button usages. */
+@utility hud-gradient {
+  background-color: var(--primary);
+}
+
+/* Subtle elevation reserved for active critical elements. */
+@utility hud-glow {
+  box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
+/* Patch behind a brand mark, in --logo-plate (transparent unless the theme sets one). Drawn outside the box, so it never moves the layout. */
+@utility logo-plate {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    z-index: -1;
+    background-color: var(--logo-plate);
+    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  }
+}
+
+/* Faint 24px technical grid: the page background. Panels on top use other textures, so they stand apart from it. */
+@utility hud-grid {
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle line texture kept for compatibility. */
+@utility hud-scanlines {
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, var(--scanline) 3px 4px);
+}
+
+/* Thin 2px Ruehrstaat Yellow accent edge along the top of a panel. */
+@utility hud-powerbar {
+  height: 2px;
+  background-color: var(--primary);
+}
+
+/* HUD bars (fuel, capacity, colonisation, uploads): one height and track everywhere, with 10% tick
+   marks across. Fills are children at the bar's full height. */
+@utility hud-bar {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 0.75rem;
+  overflow: hidden;
+  background-color: var(--muted);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--background) calc(10% - 1px) 10%);
+    opacity: 0.6;
+  }
+}
+
+/* Amber (fuel) hatched: tritium kept in the hold, not yet in the depot. */
+@utility amber-hatch {
+  background-image: repeating-linear-gradient(135deg, var(--amber) 0 2px, color-mix(in oklab, var(--amber) 30%, transparent) 2px 5px);
+}
+
+/* The second chart colour hatched: the same series, not yet where it is going. */
+@utility chart-2-hatch {
+  background-image: repeating-linear-gradient(135deg, var(--chart-2) 0 2px, color-mix(in oklab, var(--chart-2) 30%, transparent) 2px 5px);
+}
+
+/* ---------------------------------------------------------------------------
+ * Rich text of information documents: the reader and the TipTap editor share it.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .rst-prose {
+    @apply text-[0.9375rem] leading-7 text-foreground/90;
+  }
+  .rst-prose > * + * {
+    @apply mt-4;
+  }
+  .rst-prose :where(strong) {
+    @apply font-semibold text-foreground;
+  }
+  .rst-prose :where(a:not(.rst-doclink)) {
+    @apply text-highlight underline decoration-primary/50 underline-offset-2 transition-colors hover:decoration-highlight;
+  }
+  .rst-prose :where(code):not(pre code) {
+    @apply bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-highlight;
+  }
+  .rst-prose :where(pre) {
+    @apply overflow-x-auto border-l-2 border-primary/60 bg-muted/70 px-4 py-3 font-mono text-sm leading-6;
+  }
+  .rst-prose :where(blockquote) {
+    @apply border-l-2 border-primary/60 pl-4 text-muted-foreground italic;
+  }
+  .rst-prose :where(ul, ol) {
+    @apply grid gap-1.5 pl-6;
+  }
+  .rst-prose :where(ul) {
+    @apply list-[square] marker:text-primary;
+  }
+  .rst-prose :where(ol) {
+    @apply list-decimal marker:font-mono marker:text-sm marker:text-highlight;
+  }
+  .rst-prose :where(li > p + *) {
+    @apply mt-1.5;
+  }
+  .rst-prose :where(hr) {
+    @apply my-6 border-border;
+  }
+  .rst-prose :where(table) {
+    @apply w-full border-collapse text-sm;
+  }
+  .rst-prose :where(th, td) {
+    @apply border border-border px-3 py-2 text-left align-top;
+  }
+  .rst-prose :where(th) {
+    @apply bg-muted/60 font-headline text-xs font-semibold tracking-[0.12em] uppercase;
+  }
+  .rst-prose :where(th p, td p) {
+    @apply m-0;
+  }
+  .rst-doclink {
+    @apply inline-flex items-baseline gap-1 bg-primary/12 px-1.5 text-[0.9em] font-medium text-highlight no-underline transition-colors;
+  }
+  a.rst-doclink:hover {
+    @apply bg-primary/25;
+  }
+  .rst-doclink-missing {
+    @apply bg-muted text-muted-foreground line-through decoration-muted-foreground/50;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "label": "Desktop-App",
+  "title": "Desktop-App verknüpfen",
+  "description": "Die Ruehrstaat-Desktop-App liest dein Elite-Dangerous-Journal und hält deinen Flottenträger auf dieser Seite aktuell.",
+  "not-in-app-title": "Öffne diese Seite in der Desktop-App",
+  "not-in-app": "Diese Seite verknüpft die Ruehrstaat-Desktop-App mit deinem Konto. Sie funktioniert nur in der App.",
+  "connecting": "Verbindung zur Desktop-App wird aufgebaut …",
+  "unreachable-title": "Die Desktop-App antwortet nicht",
+  "unreachable": "Starte die App neu. Hilft das nicht, blockiert sie vielleicht eine Firewall oder ein Sicherheitsprogramm.",
+  "other-account": "Die App ist mit CMDR {linked} verknüpft, du bist hier aber als CMDR {current} angemeldet. Verknüpfst du sie neu, wechselt sie zu diesem Konto.",
+  "device": "Gerät",
+  "account": "Konto",
+  "may": "Die App darf Sprung, Andockerlaubnis und Dienste deiner eigenen Träger aktualisieren. Sie sendet nur diese Träger-Ereignisse; das Journal-Protokoll zeigt jedes davon.",
+  "may-not": "Sie kann dein Konto nicht ändern, sich nicht auf der Website anmelden und keine Träger anderer Commander bearbeiten. In den Einstellungen kannst du sie jederzeit trennen.",
+  "link-expired": "Die Verknüpfungsanfrage ist abgelaufen. Versuche es noch einmal.",
+  "approve": "Mit CMDR {name} verknüpfen",
+  "finishing": "Wird in der App abgeschlossen …",
+  "not-now": "Nicht jetzt",
+  "app-error": "Die Desktop-App konnte die Verknüpfung nicht starten. Prüfe ihre Verbindung zur API und versuche es erneut."
+}

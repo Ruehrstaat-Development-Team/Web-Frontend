@@ -1,0 +1,12 @@
+{
+  "title": "Fleet Carriers",
+  "label": "Squadron fleet",
+  "description": "All squadron carriers grouped by role, with current system, docking access and active services.",
+  "stat-carriers": "Carriers",
+  "stat-services": "Active services",
+  "create": "Add carrier",
+  "section-own": "Your carriers",
+  "load-failed": "Couldn't load fleet carriers",
+  "retry": "Try again",
+  "empty": "No carriers listed yet."
+}

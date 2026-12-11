@@ -1,12 +1,10 @@
-# Ruehrstaat Web Frontend
+# Nuxt Minimal Starter
 
-## About
-
-This is the web frontend for the [Ruehrstaat](www.ruehrstaat.org) project. It is built with [Nuxt.js](https://nuxtjs.org/).
+Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
 ## Setup
 
-Make sure to install the dependencies:
+Make sure to install dependencies:
 
 ```bash
 # npm
@@ -22,6 +20,16 @@ yarn install
 bun install
 ```
 
+## API
+
+The app needs the URL of the Ruehrstaat API's `v1` routes in `API_BASE_URL`, for both `dev` and `build`. Without it the app stops with an error.
+
+```bash
+API_BASE_URL=http://localhost:8000/v1/ pnpm dev
+```
+
+The API must allow the frontend's origin (`CORS_ALLOWED_ORIGINS`, `FRONTEND_URL`), and both must be same-site for the refresh cookie.
+
 ## Development Server
 
 Start the development server on `http://localhost:3000`:
@@ -31,7 +39,7 @@ Start the development server on `http://localhost:3000`:
 npm run dev
 
 # pnpm
-pnpm run dev
+pnpm dev
 
 # yarn
 yarn dev
@@ -49,7 +57,7 @@ Build the application for production:
 npm run build
 
 # pnpm
-pnpm run build
+pnpm build
 
 # yarn
 yarn build
@@ -65,7 +73,7 @@ Locally preview production build:
 npm run preview
 
 # pnpm
-pnpm run preview
+pnpm preview
 
 # yarn
 yarn preview
@@ -73,9 +81,5 @@ yarn preview
 # bun
 bun run preview
 ```
-
-## Deployment
-
-We deploy our application with static hosting via [Cloudflare Pages](https://pages.cloudflare.com/) with ServerSideRendering turned off. 
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.

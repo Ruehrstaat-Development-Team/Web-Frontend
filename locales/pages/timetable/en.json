@@ -1,0 +1,16 @@
+{
+  "title": "Timetable",
+  "label": "Carrier departures",
+  "description": "Where the squadron's carriers are headed: routes plotted on spansh, with planned and expected times, delays and layovers, live from the desktop apps.",
+  "countdown-now": "Jump countdown now",
+  "filter": "Show",
+  "scope": {
+    "current": "Current timetables",
+    "all": "All timetables"
+  },
+  "load-failed": "Couldn't load the timetables.",
+  "retry": "Try again",
+  "empty-current": "No carrier is on its way. Carrier owners import routes plotted on spansh with \"Import route\".",
+  "empty": "No timetables yet.",
+  "to": "to"
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Dein Profil",
+  "label": "Konto",
+  "description": "Deine Commander-Daten und dein Kontostatus.",
+  "edit": "Einstellungen",
+  "commander": "Commander",
+  "member": "Squadron-Mitglied",
+  "guest": "Gast",
+  "admin": "Admin",
+  "account": "Kontodaten",
+  "email": "E-Mail",
+  "rank": "Rang",
+  "two-factor": "Zwei-Faktor-Schutz",
+  "on": "Aktiv",
+  "off": "Aus",
+  "not-linked": "Nicht verknüpft",
+  "squadron": "Squadron",
+  "status": "Status",
+  "active": "Aktiv",
+  "banned": "Gesperrt"
+}

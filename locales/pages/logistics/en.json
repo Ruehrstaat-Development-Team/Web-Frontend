@@ -1,0 +1,28 @@
+{
+  "title": "Logistics",
+  "label": "Carrier operations",
+  "description": "What the squadron's carriers haul together: construction sites, event sales, community goals and more, and who carries what.",
+  "stat-active": "Running operations",
+  "filter-status": "Status",
+  "filter-type": "Kind",
+  "all-types": "All kinds",
+  "status": {
+    "active": "Running",
+    "done": "Done",
+    "archived": "Archived",
+    "all": "All operations"
+  },
+  "load-failed": "Couldn't load the operations.",
+  "retry": "Try again",
+  "empty-active": "No running operations. Start one with \"New operation\".",
+  "empty": "No operations here.",
+  "joined": "Joined",
+  "commodities": "Commodities",
+  "commodity-count": "No commodities | 1 commodity | {count} commodities",
+  "participants": "Participants",
+  "participant-count": "No commanders | 1 commander | {count} commanders",
+  "carriers": "Carriers",
+  "carrier-count": "No carriers | 1 carrier | {count} carriers",
+  "construction": "Construction",
+  "construction-progress": "{progress} built"
+}

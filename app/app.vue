@@ -1,10 +1,10 @@
 <template>
-  <NuxtLayout>
-    <NuxtPage></NuxtPage>
-  </NuxtLayout>
+  <div>
+    <NuxtRouteAnnouncer />
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+    <FormReauthDialog />
+    <Toaster rich-colors />
+  </div>
 </template>
-
-<script setup lang="ts">
-</script>
-
-<style lang="css"></style>

@@ -1,0 +1,38 @@
+{
+  "title": "Anmelden",
+  "description": "Melde dich beim Ruehrstaat Squadron an oder lege ein neues Konto an.",
+  "menu": {
+    "login": "Anmelden",
+    "register": "Registrieren"
+  },
+  "form-login": {
+    "email": "E-Mail",
+    "password": "Passwort",
+    "forgot-password": "Passwort vergessen?",
+    "login": "Anmelden",
+    "or": "oder",
+    "passkey": "Passkey",
+    "passkey-failed": "Anmeldung mit Passkey fehlgeschlagen. Versuch es erneut.",
+    "discord": "Discord",
+    "welcome": "Willkommen zurück, CMDR {name}.",
+    "otp-expired": "Zeitlimit abgelaufen. Gib dein Passwort erneut ein.",
+    "back": "Zurück",
+    "inactive-title": "Konto noch nicht aktiviert",
+    "inactive-description": "Öffne den Link aus der Aktivierungs-E-Mail. Er bleibt 72 Stunden gültig.",
+    "inactive-resend": "Aktivierungs-E-Mail erneut senden",
+    "inactive-resent": "Aktivierungs-E-Mail wurde gesendet."
+  },
+  "form-register": {
+    "cmdr-name": "CMDR-Name",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "password-repeat": "Passwort wiederholen",
+    "register": "Konto anlegen",
+    "success-title": "Schau in dein Postfach",
+    "success-description": "Ein Aktivierungslink wurde an {email} geschickt.",
+    "success-hint": "Öffne ihn innerhalb von 72 Stunden, danach kannst du dich anmelden.",
+    "to-login": "Zur Anmeldung",
+    "closed-title": "Registrierung geschlossen",
+    "closed-description": "Neue Registrierungen sind derzeit deaktiviert. Melde dich für ein Konto bei einem Squadron-Admin auf Discord."
+  }
+}

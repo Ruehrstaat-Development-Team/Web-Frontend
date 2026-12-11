@@ -1,0 +1,15 @@
+{
+  "label": "Password reset",
+  "title": "Set a new password",
+  "description": "All active sessions on your devices will be signed out.",
+  "password": "New password",
+  "password-repeat": "Repeat new password",
+  "otp": "Two-factor code or backup code",
+  "submit": "Save new password",
+  "success-title": "Password updated",
+  "success-description": "Sign in now with your new password.",
+  "to-login": "Go to sign in",
+  "invalid-title": "Link invalid or expired",
+  "invalid-description": "Reset links work once and expire after 1 hour.",
+  "request-new": "Request a new link"
+}

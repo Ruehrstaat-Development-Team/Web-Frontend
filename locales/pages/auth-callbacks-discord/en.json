@@ -1,0 +1,7 @@
+{
+  "title": "Discord sign-in",
+  "processing": "Signing you in…",
+  "success": "Signed in with Discord.",
+  "failed": "Discord sign-in failed. Try again.",
+  "expired": "Discord sign-in timed out. Sign in again."
+}

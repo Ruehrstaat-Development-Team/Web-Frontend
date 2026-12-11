@@ -1,0 +1,16 @@
+{
+  "title": "Fahrplan",
+  "label": "Carrier-Abfahrten",
+  "description": "Wohin die Carrier der Staffel fliegen: bei spansh geplante Routen mit planmäßigen und voraussichtlichen Zeiten, Verspätungen und Aufenthalten, live aus den Desktop-Apps.",
+  "countdown-now": "Sprung-Countdown jetzt",
+  "filter": "Anzeigen",
+  "scope": {
+    "current": "Aktuelle Fahrpläne",
+    "all": "Alle Fahrpläne"
+  },
+  "load-failed": "Die Fahrpläne konnten nicht geladen werden.",
+  "retry": "Erneut versuchen",
+  "empty-current": "Kein Carrier ist unterwegs. Carrier-Besitzer importieren bei spansh geplante Routen mit „Route importieren“.",
+  "empty": "Noch keine Fahrpläne.",
+  "to": "nach"
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Commander",
+  "label": "Mitglieder",
+  "description": "Alle Commander im Ruehrstaat Squadron, nach Rang sortiert.",
+  "stat-commanders": "Commander",
+  "load-failed": "Mitgliederliste konnte nicht geladen werden",
+  "retry": "Erneut versuchen",
+  "empty": "Noch keine Commander eingetragen."
+}

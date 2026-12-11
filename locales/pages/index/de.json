@@ -1,0 +1,57 @@
+{
+  "meta-description": "Ruehrstaat Squadron: ein Elite-Dangerous-Squadron mit gemeinsamer Fleet-Carrier-Flotte für Community Goals, Handel und gemeinsame Flüge.",
+  "hero": {
+    "label": "Elite-Dangerous-Squadron",
+    "title": "Willkommen beim",
+    "title-highlight": "Ruehrstaat Squadron",
+    "description": "Ein Elite-Dangerous-Squadron mit gemeinsamen Fleet Carriern für Community Goals und Wing-Einsätze. Hier findest du aktuelle Carrier-Daten und unsere Guides.",
+    "cta-fleet": "Carrier ansehen",
+    "cta-commanders": "Commander ansehen",
+    "status": "Aktuell im Squadron",
+    "carriers": "Carrier",
+    "commanders": "Commander"
+  },
+  "onboard": {
+    "label": "Bereiche",
+    "title": "Auf dieser Seite",
+    "description": "Aktuelle Carrier-Daten, alle Commander, Guides und Screenshots aus dem Squadron.",
+    "carrier-title": "Fleet Carrier",
+    "carrier-description": "Sieh nach, wo unsere Carrier stehen, wer andocken darf und welche Dienste laufen. Besitzer halten Treibstoff und Fracht über den ED-Connector aktuell.",
+    "commanders-title": "Commander",
+    "commanders-description": "Alle Commander im Ruehrstaat Squadron, sortiert nach Rang.",
+    "information-title": "Guides & Infos",
+    "information-description": "Schiffs-Builds, Carrier-Checklisten und Squadron-Regeln.",
+    "gallery-title": "Galerie",
+    "gallery-description": "Screenshots von Squadron-Mitgliedern, filterbar nach Album und Carrier.",
+    "open": "Öffnen",
+    "documents": "Dokumente",
+    "images": "Screenshots"
+  },
+  "chain": {
+    "label": "Squadron-Ränge",
+    "title": "Vom Rührer bis zum Brei",
+    "description": "So verteilen sich unsere Commander aktuell auf die fünf Ränge im Squadron.",
+    "roster": "Alle Commander"
+  },
+  "elite": {
+    "label": "Über das Spiel",
+    "title": "Elite Dangerous & Fleet Carrier",
+    "game": "Elite Dangerous ist eine Weltraumsimulation in einer 1:1-Milchstraße mit rund 400 Milliarden Sternsystemen. Geflogen wird allein oder im Wing, beim Handeln, Mining, Kopfgeldjagen oder Erkunden.",
+    "carriers": "Fleet Carrier sind von Spielern betriebene mobile Raumstationen mit 500 Lichtjahren Sprungweite und 25.000 Tonnen Gesamtkapazität. Mit Diensten wie Rohstoffmarkt, Werft, Reparatur und Betankung dienen sie dem Squadron als Basis in jedem System.",
+    "panel": "Fleet-Carrier-Eckdaten",
+    "jump-range": "Sprungweite",
+    "unit-ly": "Lj",
+    "capacity": "Gesamtkapazität",
+    "services": "Optionale Dienste an Bord",
+    "service": {
+      "refuel": "Betankung",
+      "repair": "Reparatur",
+      "rearm": "Munition",
+      "market": "Rohstoffmarkt",
+      "outfitting": "Ausrüstung",
+      "shipyard": "Werft",
+      "cartographics": "Universal Cartographics",
+      "black-market": "Schwarzmarkt"
+    }
+  }
+}

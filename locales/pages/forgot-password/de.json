@@ -1,0 +1,11 @@
+{
+  "label": "Passwort vergessen",
+  "title": "Passwort zurücksetzen",
+  "description": "Gib die E-Mail-Adresse deines Kontos ein, um einen Link für ein neues Passwort zu erhalten.",
+  "email": "E-Mail",
+  "submit": "Link schicken",
+  "back-to-login": "Zurück zur Anmeldung",
+  "sent-title": "Schau in dein Postfach",
+  "sent-description": "Falls ein Konto für {email} existiert, wurde ein Link zum Zurücksetzen gesendet.",
+  "sent-hint": "Der Link gilt 1 Stunde. Prüfe den Spam-Ordner, falls keine E-Mail ankommt."
+}

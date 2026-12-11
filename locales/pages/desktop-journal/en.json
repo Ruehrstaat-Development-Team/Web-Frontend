@@ -1,0 +1,13 @@
+{
+  "label": "Desktop app",
+  "title": "Journal log",
+  "description": "Every line the game writes to its journal, as the desktop app reads it, and what the app did with it.",
+  "connection": {
+    "live": "Live",
+    "connecting": "Connecting…",
+    "lost": "App not reachable",
+    "none": "Not in the app"
+  },
+  "lost-title": "Lost the connection to the desktop app",
+  "lost": "Trying again. If the app was closed, start it again."
+}

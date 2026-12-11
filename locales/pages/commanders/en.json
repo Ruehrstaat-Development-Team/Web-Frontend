@@ -1,0 +1,9 @@
+{
+  "title": "Commanders",
+  "label": "Roster",
+  "description": "All commanders in Ruehrstaat Squadron, sorted by rank.",
+  "stat-commanders": "Commanders",
+  "load-failed": "Couldn't load the commander roster",
+  "retry": "Try again",
+  "empty": "No commanders listed yet."
+}

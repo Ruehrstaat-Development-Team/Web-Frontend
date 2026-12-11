@@ -1,0 +1,13 @@
+{
+  "label": "Account activation",
+  "title": "Activate your account",
+  "pending": "Activating your account…",
+  "success-title": "Account activated",
+  "already-title": "Already activated",
+  "success-description": "You can now sign in with your email and password.",
+  "to-login": "Go to sign in",
+  "invalid-title": "Activation failed",
+  "invalid-hint": "Sign in with your email and password to request a new activation email.",
+  "missing-secret": "This link is incomplete. Open it directly from the activation email.",
+  "expired": "This activation link is invalid or has expired."
+}
