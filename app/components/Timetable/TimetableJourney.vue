@@ -12,11 +12,12 @@
       <!-- A plotted jump: the stretch it covers pulses -->
       <span
         v-if="line.jump > line.fill"
-        class="pointer-events-none absolute w-0.5 -translate-x-1/2 opacity-50 motion-safe:animate-pulse"
-        :class="DELAY_FILL[timetable.positionBand]"
+        class="pointer-events-none absolute w-0.5 -translate-x-1/2 opacity-60"
         :style="{ left: `${line.x}px`, top: `${line.fill}px`, height: `${line.jump - line.fill}px` }"
         aria-hidden="true"
-      />
+      >
+        <span class="block size-full motion-safe:animate-pulse" :class="DELAY_FILL[timetable.positionBand]" />
+      </span>
     </template>
 
     <ol class="grid" :aria-label="$ts('timetable.journey')">
