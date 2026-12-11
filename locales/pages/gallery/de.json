@@ -57,6 +57,7 @@
     "title-for": "Titel für {name}",
     "remove": "{name} entfernen",
     "too-large": "Datei überschreitet das Limit von 32 MB.",
+    "quota-hint": "Entferne einige Dateien und lade den Rest später hoch.",
     "sending": "Wird hochgeladen… {percent} %",
     "processing": "Wird verarbeitet…",
     "done": "Hochgeladen",

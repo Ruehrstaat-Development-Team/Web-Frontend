@@ -57,6 +57,7 @@
     "title-for": "Title for {name}",
     "remove": "Remove {name}",
     "too-large": "File exceeds the 32 MB limit.",
+    "quota-hint": "Remove some files and upload the rest later.",
     "sending": "Uploading… {percent}%",
     "processing": "Processing…",
     "done": "Uploaded",

@@ -89,6 +89,8 @@
         </ul>
       </div>
 
+      <p v-if="quotaError" class="text-sm text-destructive" role="alert">{{ quotaError }}</p>
+
       <DialogFooter class="items-center gap-2">
         <p v-if="entries.length" class="hud-readout mr-auto text-xs text-muted-foreground" role="status">
           {{ $t("upload.summary", { done: doneCount, total: entries.length }) }}
@@ -115,6 +117,7 @@ const open = defineModel<boolean>("open", { required: true });
 const { $ts, $tc, $tn } = useI18n();
 const { message } = useApiError();
 const { upload } = useGalleryUpload();
+const uploadQuota = useUploadQuota();
 
 type Entry = {
   key: number;
@@ -132,6 +135,8 @@ const entries = ref<Entry[]>([]);
 const albumId = ref<string | null>(null);
 const carrierId = ref<string | null>(null);
 const busy = ref(false);
+/** Set when the files picked are more than the hourly limit allows: the batch doesn't start. */
+const quotaError = ref<string | null>(null);
 const dragging = ref(false);
 const picker = ref<HTMLInputElement | null>(null);
 let nextKey = 0;
@@ -181,12 +186,21 @@ function dropPreview(entry: Entry) {
 }
 
 function remove(entry: Entry) {
+  quotaError.value = null;
   if (entry.preview) URL.revokeObjectURL(entry.preview);
   entries.value = entries.value.filter((item) => item !== entry);
 }
 
 async function start() {
   busy.value = true;
+  quotaError.value = null;
+  // Refused up front rather than stopping halfway at the limit. Admins have none.
+  const quota = await uploadQuota.load();
+  if (quota && exceedsUploadQuota(quota, pending.value.length)) {
+    quotaError.value = `${uploadQuota.exceededMessage(quota, pending.value.length)} ${$ts("upload.quota-hint")}`;
+    busy.value = false;
+    return;
+  }
   controller = new AbortController();
   const uploaded: GalleryImage[] = [];
   const fields = { albumId: albumId.value ?? undefined, carrierId: carrierId.value ?? undefined };
@@ -223,6 +237,7 @@ async function start() {
 }
 
 function reset() {
+  quotaError.value = null;
   for (const entry of entries.value) if (entry.preview) URL.revokeObjectURL(entry.preview);
   entries.value = [];
 }

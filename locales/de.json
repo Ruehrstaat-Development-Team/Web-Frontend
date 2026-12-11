@@ -228,6 +228,10 @@
     "TT5001": "Der Fahrplan konnte nicht gespeichert werden. Bitte versuch es noch einmal.",
     "LV4001": "Zu viele Live-Seiten offen. Schließe ein paar Tabs."
   },
+  "upload-quota": {
+    "exceeded": "Das sind {count} Bilder, du kannst diese Stunde aber nur noch {remaining} hochladen: Das Limit liegt bei {limit} pro Stunde, nur Admins können mehr hochladen.",
+    "resets": "Ab {time} zählt es wieder von vorn."
+  },
   "reauth": {
     "label": "Sicherheitsprüfung",
     "title": "Identität bestätigen",

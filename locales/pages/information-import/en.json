@@ -27,6 +27,7 @@
   "clear": "Clear all",
   "import": "Import | Import 1 document | Import {count} documents",
   "too-many": "At most {max} documents can be imported at once. Untick some and import them afterwards.",
+  "quota-hint": "Untick some documents or remove screenshots, and import the rest later.",
   "leave-busy": "The import is still running. Leave anyway? Images that haven't been uploaded yet will be missing.",
   "card": {
     "include": "Import \"{title}\"",

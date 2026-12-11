@@ -108,12 +108,13 @@
             {{ $t("summary", { ready: chosen.length, total: drafts.length, images: $tc("card.images", chosenImageCount) }) }}
           </p>
           <Button variant="ghost" :disabled="busy" @click="clearAll">{{ $t("clear") }}</Button>
-          <Button variant="primary" :disabled="busy || !chosen.length || tooMany" @click="runImport">
+          <Button variant="primary" :disabled="busy || !chosen.length || tooMany || quotaExceeded" @click="runImport">
             <LucideLoaderCircle v-if="busy" class="animate-spin" />
             <LucideUpload v-else />
             {{ $tc("import", chosen.length) }}
           </Button>
           <p v-if="tooMany" class="w-full text-xs text-destructive" role="alert">{{ $t("too-many", { max: INFO_IMPORT_LIMITS.documents }) }}</p>
+          <p v-if="quotaExceeded && quota" class="w-full text-xs text-destructive" role="alert">{{ quotaMessage(quota, chosenImageCount) }} {{ $t("quota-hint") }}</p>
         </div>
       </div>
 
@@ -257,6 +258,27 @@ function issuesOf(draft: Draft) {
 
 const chosenImageCount = computed(() => chosen.value.reduce((sum, draft) => sum + infoImportImageFiles(draft.blocks).filter((file) => context.value.files.has(file)).length, 0));
 
+// Non-admins may upload only so many images an hour: an import that needs more is refused up front,
+// so it doesn't stop with half its screenshots missing.
+const uploadQuota = useUploadQuota();
+const quotaMessage = uploadQuota.exceededMessage;
+const { data: quota, refresh: refreshQuota } = useAsyncData(
+  "info-import-quota",
+  async () => {
+    await ready();
+    return uploadQuota.load();
+  },
+  { lazy: true, default: () => null }
+);
+const quotaExceeded = computed(() => exceedsUploadQuota(quota.value, chosenImageCount.value));
+// When the hour is over the count starts again: load it then, so a refused import can go ahead.
+let quotaTimer: ReturnType<typeof setTimeout> | undefined;
+watch(quota, (value) => {
+  clearTimeout(quotaTimer);
+  if (value?.resetsAt) quotaTimer = setTimeout(() => void refreshQuota(), Math.max(0, new Date(value.resetsAt).getTime() - Date.now()) + 1000);
+});
+onBeforeUnmount(() => clearTimeout(quotaTimer));
+
 function usedBy(key: string) {
   return drafts.value.filter((draft) => infoImportImageFiles(draft.blocks).includes(key)).map((draft) => draft.title || draft.source);
 }
@@ -357,9 +379,16 @@ const uploadsDone = computed(() => result.value?.uploads.filter((upload) => uplo
 const uploadsFailed = computed(() => result.value?.uploads.some((upload) => upload.status === "error") ?? false);
 
 async function runImport() {
-  const batch = [...chosen.value];
-  if (!batch.length) return;
+  if (!chosen.value.length) return;
   busy.value = true;
+  // The count may have moved since the page loaded (uploads in another tab).
+  await refreshQuota();
+  if (quota.value && exceedsUploadQuota(quota.value, chosenImageCount.value)) {
+    toast.error(`${quotaMessage(quota.value, chosenImageCount.value)} ${$ts("quota-hint")}`);
+    busy.value = false;
+    return;
+  }
+  const batch = [...chosen.value];
   let documents: InfoDocument[];
   try {
     documents = (await infoApi.importDocuments(infoImportBody(batch, context.value.titles))).documents;
@@ -406,6 +435,7 @@ async function runImport() {
   for (const image of [...images.value]) if (!usedBy(image.key).length) removeImage(image);
   busy.value = false;
   void refreshExisting();
+  void refreshQuota();
 }
 
 if (import.meta.client) {

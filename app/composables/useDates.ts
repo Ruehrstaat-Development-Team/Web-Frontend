@@ -1,9 +1,10 @@
-/** Dates and times in the page's language, day first: 11/12/2026 and 11/12/2026, 15:40. */
+/** Dates and times in the page's language, day first: 11/12/2026, 11/12/2026, 15:40 and 15:40. */
 export function useDates() {
   const { $getLocale } = useI18n();
   const locale = computed(() => dateLocale($getLocale()));
   const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, DATE_PARTS));
   const dateTimeFormat = computed(() => new Intl.DateTimeFormat(locale.value, DATE_TIME_PARTS));
+  const timeFormat = computed(() => new Intl.DateTimeFormat(locale.value, TIME_PARTS));
 
   function parse(value: string | number | Date) {
     const date = new Date(value);
@@ -20,5 +21,10 @@ export function useDates() {
     return parsed ? dateTimeFormat.value.format(parsed) : String(value);
   }
 
-  return { locale, date, dateTime };
+  function time(value: string | number | Date) {
+    const parsed = parse(value);
+    return parsed ? timeFormat.value.format(parsed) : String(value);
+  }
+
+  return { locale, date, dateTime, time };
 }

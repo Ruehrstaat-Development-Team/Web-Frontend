@@ -228,6 +228,10 @@
     "TT5001": "The timetable couldn't be saved. Please try again.",
     "LV4001": "Too many live pages are open. Close a few tabs."
   },
+  "upload-quota": {
+    "exceeded": "That's {count} images, but you can upload only {remaining} more this hour: the limit is {limit} per hour, and only admins can upload more.",
+    "resets": "Your count starts again at {time}."
+  },
   "reauth": {
     "label": "Security check",
     "title": "Confirm your identity",

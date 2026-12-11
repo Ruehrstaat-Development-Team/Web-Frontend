@@ -27,6 +27,7 @@
   "clear": "Alles leeren",
   "import": "Importieren | 1 Dokument importieren | {count} Dokumente importieren",
   "too-many": "Höchstens {max} Dokumente lassen sich auf einmal importieren. Nimm bei einigen den Haken raus und importier sie danach.",
+  "quota-hint": "Nimm bei einigen Dokumenten den Haken raus oder entferne Screenshots und importier den Rest später.",
   "leave-busy": "Der Import läuft noch. Trotzdem verlassen? Bilder, die noch nicht hochgeladen sind, fehlen dann.",
   "card": {
     "include": "„{title}“ importieren",
