@@ -4,10 +4,12 @@ import type { Component } from "vue";
 /** Delays as railway timetables colour them: on time green, from 20 minutes orange, from an hour red. */
 export const DELAY_TEXT: Record<DelayBand, string> = { "": "text-muted-foreground", ok: "text-success", late: "text-amber", "very-late": "text-destructive" };
 export const DELAY_FILL: Record<DelayBand, string> = { "": "bg-primary", ok: "bg-primary", late: "bg-amber", "very-late": "bg-destructive" };
-/** A stop on the journey's line the carrier has reached, in the line's colour. */
+/** The journey's line in the colours of the times: each jump as late as it departed. */
+export const DELAY_LINE: Record<DelayBand, string> = { "": "bg-primary", ok: "bg-success", late: "bg-amber", "very-late": "bg-destructive" };
+/** A stop on the journey's line the carrier has reached, in the colour of its time. */
 export const DELAY_NODE: Record<DelayBand, string> = {
   "": "border-primary bg-primary",
-  ok: "border-primary bg-primary",
+  ok: "border-success bg-success",
   late: "border-amber bg-amber",
   "very-late": "border-destructive bg-destructive",
 };

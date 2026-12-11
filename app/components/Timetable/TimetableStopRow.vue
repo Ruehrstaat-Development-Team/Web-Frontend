@@ -72,7 +72,8 @@ const passing = computed(() => (departure.value.unknown ? { ...departure.value, 
 const stay = computed(() => layoverStay(props.stop));
 
 const nodeClass = computed(() => {
-  const filled = DELAY_NODE[props.timetable.positionBand];
+  // In the colour of its time: the start's departure, elsewhere the arrival.
+  const filled = DELAY_NODE[props.role === "start" ? props.stop.departureBand : props.stop.arrivalBand];
   switch (props.role) {
     case "start":
     case "end":

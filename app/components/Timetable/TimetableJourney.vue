@@ -3,10 +3,13 @@
     <!-- One line from the start to the end, filled as far as the carrier got -->
     <template v-if="line">
       <span class="pointer-events-none absolute w-0.5 -translate-x-1/2 bg-border" :style="{ left: `${line.x}px`, top: `${line.top}px`, height: `${line.bottom - line.top}px` }" aria-hidden="true" />
+      <!-- Each jump made as late as it departed -->
       <span
+        v-for="(piece, index) in line.pieces"
+        :key="index"
         class="pointer-events-none absolute w-0.5 -translate-x-1/2"
-        :class="DELAY_FILL[timetable.positionBand]"
-        :style="{ left: `${line.x}px`, top: `${line.top}px`, height: `${line.fill - line.top}px` }"
+        :class="DELAY_LINE[piece.band]"
+        :style="{ left: `${line.x}px`, top: `${piece.top}px`, height: `${piece.bottom - piece.top}px` }"
         aria-hidden="true"
       />
       <!-- A plotted jump: the stretch it covers, swept from top to bottom -->
@@ -16,8 +19,8 @@
         :style="{ left: `${line.x}px`, top: `${line.fill}px`, height: `${line.jump - line.fill}px` }"
         aria-hidden="true"
       >
-        <span class="absolute inset-0 opacity-30 motion-reduce:opacity-60" :class="DELAY_FILL[timetable.positionBand]" />
-        <span class="journey-sweep absolute inset-0 motion-reduce:hidden" :class="DELAY_FILL[timetable.positionBand]" />
+        <span class="absolute inset-0 opacity-30 motion-reduce:opacity-60" :class="DELAY_LINE[line.jumpBand]" />
+        <span class="journey-sweep absolute inset-0 motion-reduce:hidden" :class="DELAY_LINE[line.jumpBand]" />
       </span>
     </template>
 
@@ -139,14 +142,28 @@ const line = computed(() => {
   if (list.length < 2) return null;
   const { position, done, offRoute, stops } = props.timetable;
   const reached = done ? stops.length - 1 : position.stop;
+
+  // The jumps made, each in the colour of its departure; jumps alike run together.
+  const pieces: { top: number; bottom: number; band: DelayBand }[] = [];
+  for (let from = 0; from < reached; from++) {
+    const band = stops[from]?.departureBand ?? "";
+    const top = heightAt(from);
+    const bottom = heightAt(from + 1);
+    const previous = pieces[pieces.length - 1];
+    if (previous && previous.band === band) previous.bottom = bottom;
+    else pieces.push({ top, bottom, band });
+  }
+
   const fill = heightAt(reached);
   const jumping = !done && !offRoute && position.pending !== null;
   return {
     x: lineX.value,
     top: list[0]!.y,
     bottom: list[list.length - 1]!.y,
+    pieces,
     fill,
     jump: jumping ? heightAt(position.pending!) : fill,
+    jumpBand: stops[reached]?.departureBand ?? "",
   };
 });
 </script>
