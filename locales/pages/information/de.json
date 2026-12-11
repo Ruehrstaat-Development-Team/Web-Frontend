@@ -4,6 +4,7 @@
   "description": "Schiffs-Builds, Carrier-Abläufe und Nachschlagewerke fürs Squadron.",
   "stat-documents": "Dokumente",
   "create": "Neues Dokument",
+  "import": "Importieren",
   "create-description": "Lege Titel, Kategorie und Sichtbarkeit fest. Kapitel, Text und Bilder fügst du danach im Editor hinzu.",
   "search": "Titel und Text durchsuchen",
   "filter-category": "Kategorie",

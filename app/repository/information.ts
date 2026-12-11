@@ -21,6 +21,11 @@ export const informationRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) =>
     return fetch<InfoDocument>("info/documents", { method: "POST", body });
   },
 
+  /** Whole documents with their blocks, all or none. Upload the image blocks' images afterwards. */
+  importDocuments(body: ImportInfoDocumentsBody) {
+    return fetch<{ documents: InfoDocument[] }>("info/import", { method: "POST", body });
+  },
+
   updateDocument(id: string, body: UpdateInfoDocumentBody) {
     return fetch<InfoDocument>(`info/documents/${id}`, { method: "PATCH", body });
   },

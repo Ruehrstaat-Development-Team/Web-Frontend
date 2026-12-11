@@ -4,6 +4,10 @@
       <HudStat :label="$ts('stat-documents')" :value="allDocuments ? allDocuments.length : null" size="lg" tone="highlight" align="end" />
     </template>
     <template v-if="isStaff" #buttons>
+      <i18n-link :to="{ name: 'information-import' }" :class="buttonVariants({ variant: 'secondary' })">
+        <LucideFileUp aria-hidden="true" />
+        {{ $t("import") }}
+      </i18n-link>
       <Button variant="primary" @click="createOpen = true">
         <LucidePlus />
         {{ $t("create") }}
@@ -106,8 +110,9 @@
 </template>
 
 <script lang="ts" setup>
-import { LucideDatabase, LucideFilter } from "@lucide/vue";
+import { LucideDatabase, LucideFileUp, LucideFilter } from "@lucide/vue";
 import { refDebounced } from "@vueuse/core";
+import { buttonVariants } from "@/components/ui/button";
 
 const { $api, $localeRoute } = useNuxtApp();
 const { $ts } = useI18n();

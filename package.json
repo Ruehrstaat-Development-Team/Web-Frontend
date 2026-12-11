@@ -35,6 +35,7 @@
     "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "marked": "^18.4.1",
     "nuxt": "^4.7.1",
     "nuxt-i18n-micro": "^4.1.4",
     "nuxt-lucide-icons": "^2.1.0",

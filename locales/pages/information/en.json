@@ -4,6 +4,7 @@
   "description": "Ship builds, carrier procedures and squadron reference guides.",
   "stat-documents": "Documents",
   "create": "New document",
+  "import": "Import",
   "create-description": "Set a title, category and visibility first. You can add chapters, text and images on the next screen.",
   "search": "Search titles and content",
   "filter-category": "Category",

@@ -61,6 +61,14 @@ declare global {
 
   /** Exactly one of heading, content or caption, matching the block's type. */
   type UpdateInfoBlockBody = { version: number; heading?: string; content?: TipTapDoc; caption?: string };
+
+  /** A block of an imported document. Image blocks start empty; their images are uploaded afterwards. */
+  type ImportInfoBlockBody = { type: "chapter"; heading: string; blocks: ImportInfoBlockBody[] } | { type: "text"; content: TipTapDoc } | { type: "image"; caption: string };
+
+  /** `id` is optional: chosen by the client, documents of one import can link to each other. */
+  type ImportInfoDocumentBody = CreateInfoDocumentBody & { id?: string; blocks: ImportInfoBlockBody[] };
+
+  type ImportInfoDocumentsBody = { documents: ImportInfoDocumentBody[] };
 }
 
 export {};
