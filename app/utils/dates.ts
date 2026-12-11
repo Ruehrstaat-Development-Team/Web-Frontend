@@ -1,6 +1,6 @@
 /**
- * The locale dates and times are written in. English pages write them as in Britain (day,
- * month, year; 24 hours) rather than as in the US; German ones as in Germany.
+ * The locale dates and times are written in. The site's English is British English (en-GB in
+ * nuxt.config): day, month, year and 24 hours, not the US order; German is as in Germany.
  */
 export function dateLocale(locale: string): string {
   return locale === "en" || locale.startsWith("en-") ? "en-GB" : locale;

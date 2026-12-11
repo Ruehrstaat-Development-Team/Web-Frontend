@@ -73,7 +73,7 @@ export default defineNuxtConfig({
   },
   i18n: {
     locales: [
-      { code: "en", iso: "en-US", displayName: "English" },
+      { code: "en", iso: "en-GB", displayName: "English" },
       { code: "de", iso: "de-DE", displayName: "Deutsch" },
     ],
     defaultLocale: "en",
