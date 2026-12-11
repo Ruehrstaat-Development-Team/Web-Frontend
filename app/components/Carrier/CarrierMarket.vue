@@ -66,8 +66,8 @@ const soldOut = computed(() =>
 const lastChange = computed(() => props.market?.updatedAt ?? props.market?.seenAt ?? "");
 const traded = computed(() => !!props.market?.updatedAt && props.market.updatedAt !== props.market.seenAt);
 
-const shortFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }));
-const fullFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { dateStyle: "medium", timeStyle: "short" }));
+const shortFormat = computed(() => new Intl.DateTimeFormat(dateLocale($getLocale()), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }));
+const fullFormat = computed(() => new Intl.DateTimeFormat(dateLocale($getLocale()), DATE_TIME_PARTS));
 
 function shortTime(timestamp: string) {
   const date = new Date(timestamp);

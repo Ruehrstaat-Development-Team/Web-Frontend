@@ -129,7 +129,7 @@ const groups = computed(() => {
     .sort((a, b) => a.category.localeCompare(b.category, locale));
 });
 
-const fullFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { dateStyle: "medium", timeStyle: "short" }));
+const fullFormat = computed(() => new Intl.DateTimeFormat(dateLocale($getLocale()), DATE_TIME_PARTS));
 
 function fullTime(timestamp: string) {
   const date = new Date(timestamp);

@@ -197,10 +197,10 @@ function describe(action: DeepReadonly<DesktopAction>): string {
 }
 
 const percentFormat = computed(() => new Intl.NumberFormat($getLocale(), { style: "percent", maximumFractionDigits: 1 }));
-const timeFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
-const dateTimeFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { dateStyle: "medium", timeStyle: "medium" }));
+const timeFormat = computed(() => new Intl.DateTimeFormat(dateLocale($getLocale()), { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+const dateTimeFormat = computed(() => new Intl.DateTimeFormat(dateLocale($getLocale()), { ...DATE_TIME_PARTS, second: "2-digit" }));
 
-const dayFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+const dayFormat = computed(() => new Intl.DateTimeFormat(dateLocale($getLocale()), { weekday: "long", ...DATE_PARTS }));
 
 /** The local calendar day of a timestamp, or "" when it can't be read. */
 function dayKey(timestamp: string) {

@@ -95,7 +95,7 @@ watch(managing, (value) => {
   if (!value) revoking.value = null;
 });
 
-const dateFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { dateStyle: "medium" }));
+const dateFormat = computed(() => new Intl.DateTimeFormat(dateLocale($getLocale()), DATE_PARTS));
 const date = (value: string) => dateFormat.value.format(new Date(value));
 
 async function loadDevices() {

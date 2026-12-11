@@ -113,7 +113,8 @@ import { useEventListener } from "@vueuse/core";
 import { buttonVariants } from "@/components/ui/button";
 
 const { $api } = useNuxtApp();
-const { $ts, $td } = useI18n();
+const { $ts } = useI18n();
+const { date: formatDate } = useDates();
 const route = useRoute();
 const infoApi = informationRepository($api);
 const { ready, isLoggedIn, isStaff } = useAuth();
@@ -147,7 +148,7 @@ const chapters = computed(() => tree.value.order.filter((node) => node.block.typ
 const editedLine = computed(() => {
   const doc = document.value;
   if (!doc) return "";
-  const date = $td(doc.updatedAt, { dateStyle: "long" });
+  const date = formatDate(doc.updatedAt);
   const name = doc.updatedBy?.cmdrName ?? doc.createdBy?.cmdrName;
   return name ? $ts("edited-by", { name, date }) : $ts("edited", { date });
 });

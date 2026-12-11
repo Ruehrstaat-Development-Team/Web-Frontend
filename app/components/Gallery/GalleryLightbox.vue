@@ -83,7 +83,7 @@
                 <dd class="truncate">{{ album.title }}</dd>
               </template>
               <dt class="hud-label pt-0.5 text-muted-foreground">{{ $t("lightbox.uploaded") }}</dt>
-              <dd class="hud-readout">{{ $td(image.createdAt, { dateStyle: "medium", timeStyle: "short" }) }}</dd>
+              <dd class="hud-readout">{{ dateTime(image.createdAt) }}</dd>
               <template v-if="image.image">
                 <dt class="hud-label pt-0.5 text-muted-foreground">{{ $t("lightbox.resolution") }}</dt>
                 <dd class="hud-readout">{{ image.image.width }} × {{ image.image.height }}</dd>
@@ -160,6 +160,7 @@ const index = defineModel<number | null>({ required: true });
 
 const { $api } = useNuxtApp();
 const { $ts } = useI18n();
+const { dateTime } = useDates();
 const galleryApi = galleryRepository($api);
 const { user, isStaff } = useAuth();
 const { message } = useApiError();

@@ -13,13 +13,14 @@ export function useTimeFormat() {
     });
   }
 
-  const full = computed(() => new Intl.DateTimeFormat($getLocale(), { dateStyle: "medium", timeStyle: "short" }));
-  const short = computed(() => new Intl.DateTimeFormat($getLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }));
+  // Day first and 24 hours, as railways and the game print them (see `dateLocale`).
+  const locale = computed(() => dateLocale($getLocale()));
+  const full = computed(() => new Intl.DateTimeFormat(locale.value, DATE_TIME_PARTS));
+  const short = computed(() => new Intl.DateTimeFormat(locale.value, { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
   const relative = computed(() => new Intl.RelativeTimeFormat($getLocale(), { numeric: "auto" }));
-  // Timetables read in 24 hours, as railways and the game print them.
-  const clock = computed(() => new Intl.DateTimeFormat($getLocale(), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
-  const weekday = computed(() => new Intl.DateTimeFormat($getLocale(), { weekday: "short" }));
-  const day = computed(() => new Intl.DateTimeFormat($getLocale(), { weekday: "short", day: "numeric", month: "short" }));
+  const clock = computed(() => new Intl.DateTimeFormat(locale.value, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
+  const weekday = computed(() => new Intl.DateTimeFormat(locale.value, { weekday: "short" }));
+  const day = computed(() => new Intl.DateTimeFormat(locale.value, { weekday: "short", ...DATE_PARTS }));
 
   function parse(timestamp: string) {
     const date = new Date(timestamp);
@@ -57,7 +58,7 @@ export function useTimeFormat() {
     return date ? `${weekday.value.format(date)} ${clock.value.format(date)}` : timestamp;
   }
 
-  /** "Fri, 12 Dec": the day a timetable's times are on. */
+  /** "Fri, 11/12/2026": the day a timetable's times are on. */
   function dayName(timestamp: string) {
     const date = parse(timestamp);
     return date ? day.value.format(date) : timestamp;

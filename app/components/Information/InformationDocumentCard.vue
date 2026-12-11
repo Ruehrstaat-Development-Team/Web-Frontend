@@ -13,11 +13,13 @@
       </div>
       <h3 class="font-headline text-lg leading-snug font-bold tracking-tight transition-colors group-hover:text-highlight">{{ document.title }}</h3>
       <p v-if="document.summary" class="line-clamp-3 text-sm text-muted-foreground">{{ document.summary }}</p>
-      <p class="hud-readout mt-auto pt-1 text-xs text-muted-foreground">{{ $t("information.updated", { date: $td(document.updatedAt, { dateStyle: "medium" }) }) }}</p>
+      <p class="hud-readout mt-auto pt-1 text-xs text-muted-foreground">{{ $t("information.updated", { date: date(document.updatedAt) }) }}</p>
     </article>
   </i18n-link>
 </template>
 
 <script lang="ts" setup>
 defineProps<{ document: InfoDocumentSummary }>();
+
+const { date } = useDates();
 </script>

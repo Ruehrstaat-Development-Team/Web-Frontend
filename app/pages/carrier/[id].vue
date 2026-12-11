@@ -156,7 +156,7 @@ watch(isLoggedIn, () => {
   refresh();
 });
 
-const journalTimeFormat = computed(() => new Intl.DateTimeFormat($getLocale(), { dateStyle: "medium", timeStyle: "short" }));
+const journalTimeFormat = computed(() => new Intl.DateTimeFormat(dateLocale($getLocale()), DATE_TIME_PARTS));
 const journalTime = (timestamp: string) => journalTimeFormat.value.format(new Date(timestamp));
 
 const notFound = computed(() => getHttpStatus(error.value) === 404);
