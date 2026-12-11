@@ -1,4 +1,4 @@
-import { LucideArrowLeftRight, LucideFileArchive, LucideHome, LucideImages, LucideRocket, LucideShieldUser, LucideTruck, LucideUsers } from "@lucide/vue";
+import { LucideArrowLeftRight, LucideFileArchive, LucideHome, LucideImages, LucideRocket, LucideShieldUser, LucideTrainTrack, LucideTruck, LucideUsers } from "@lucide/vue";
 
 export default () => {
   const items: SidebarMenuItem[] = [
@@ -13,6 +13,12 @@ export default () => {
       icon: LucideRocket,
       location: { name: "carrier" },
       urlCompare: "carrier",
+    },
+    {
+      title: "layout-default.menu.timetable",
+      icon: LucideTrainTrack,
+      location: { name: "timetable" },
+      urlCompare: "timetable",
     },
     {
       title: "layout-default.menu.information",

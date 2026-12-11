@@ -48,6 +48,8 @@
           </CarrierImage>
         </div>
 
+        <TimetableCard :carrier-id="carrier.id" :can-import="isAdmin || isCarrierOwner(carrier, user)" />
+
         <HudPanel :title="$ts('details')" :icon="LucideIdCard" rail>
           <dl class="grid gap-x-6 gap-y-5 sm:grid-cols-2 @6xl/main:grid-cols-3">
             <div v-for="row in details" :key="row.label" class="min-w-0">

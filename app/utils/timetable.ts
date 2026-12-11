@@ -1,0 +1,158 @@
+import { LucideBan, LucideClock, LucideWrench, LucideFuel, LucideHourglass, LucideInfo, LucideMilestone, LucidePackage, LucideRoute, LucideServerCog, LucideUserX } from "@lucide/vue";
+import type { Component } from "vue";
+
+/** Delays as railway timetables colour them: on time green, from 20 minutes orange, from an hour red. */
+export const DELAY_TEXT: Record<DelayBand, string> = { "": "text-muted-foreground", ok: "text-success", late: "text-amber", "very-late": "text-destructive" };
+export const DELAY_FILL: Record<DelayBand, string> = { "": "bg-primary", ok: "bg-primary", late: "bg-amber", "very-late": "bg-destructive" };
+
+export const OWNER_NOTICES: TimetableOwnerNotice[] = ["waiting-cargo", "loading-tritium", "commander-away", "server-maintenance", "route-change", "other"];
+/** As the API caps a notice's text. */
+export const MAX_NOTICE_TEXT = 140;
+export const MAX_TIMETABLE_NAME = 120;
+
+export const NOTICE_ICONS: Record<TimetableNoticeCode, Component> = {
+  "server-load": LucideServerCog,
+  "jump-cancelled": LucideBan,
+  "late-plot": LucideHourglass,
+  "off-route": LucideMilestone,
+  "waiting-cargo": LucidePackage,
+  "loading-tritium": LucideFuel,
+  "commander-away": LucideUserX,
+  "server-maintenance": LucideWrench,
+  "route-change": LucideRoute,
+  other: LucideInfo,
+};
+export const NOTICE_FALLBACK_ICON = LucideClock;
+
+/** "+12", "+1 h 05", "−5"; "" on time. Minutes, as departure boards show them. */
+export function formatDelay(minutes: number | null | undefined): string {
+  if (minutes === null || minutes === undefined || minutes === 0) return "";
+  const sign = minutes > 0 ? "+" : "−";
+  const abs = Math.abs(minutes);
+  if (abs < 60) return `${sign}${abs}`;
+  return `${sign}${Math.floor(abs / 60)} h ${String(abs % 60).padStart(2, "0")}`;
+}
+
+/** "45 min", "2 h 30", "31 h". */
+export function formatDuration(seconds: number): string {
+  const minutes = Math.max(0, Math.round(seconds / 60));
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest ? `${hours} h ${String(rest).padStart(2, "0")}` : `${hours} h`;
+}
+
+/** A notice in the page's language: presets are translated, free text and detours shown as written. */
+export function noticeText(notice: Pick<TimetableNotice, "code" | "text">, $ts: (key: string, params?: { system: string }) => string): string {
+  if (notice.code === "other") return notice.text;
+  if (notice.code === "off-route") return $ts("timetable.notice.off-route", { system: notice.text || "?" });
+  return $ts(`timetable.notice.${notice.code}`);
+}
+
+/** Whether a notice is one of the delay causes the API sets, rather than the owner's. */
+export function isDelayNotice(code: TimetableNoticeCode) {
+  return code === "server-load" || code === "late-plot" || code === "jump-cancelled" || code === "off-route";
+}
+
+/** The spansh page of a route. */
+export function spanshLink(job: string) {
+  return job ? `https://spansh.co.uk/fleet-carrier/results/${job}` : "";
+}
+
+/** The time a stop row shows next to the plan: what happened, else the forecast. */
+export function shownArrival(stop: TimetableStop) {
+  return stop.actual.arrival ?? stop.forecast.arrival;
+}
+export function shownDeparture(stop: TimetableStop) {
+  return stop.actual.departure ?? stop.forecast.departure;
+}
+
+/**
+ * How the journey shows: the start, the end, layovers and spansh waypoints are stops; the jumps
+ * between two of them fold into a section that opens to show its systems.
+ */
+export type JourneyPart = { kind: "stop"; stop: TimetableStop; role: "start" | "end" | "layover" | "waypoint" } | JourneySection;
+
+export type JourneySection = {
+  kind: "section";
+  /** The visible stops it runs between, by position. */
+  from: number;
+  to: number;
+  /** The systems in between, and every hop's stop (the in-between ones and `to`). */
+  between: TimetableStop[];
+  hops: TimetableStop[];
+  distance: number;
+  /** 0 to 1: how many of its jumps the carrier has made. */
+  progress: number;
+  /** The carrier is in this stretch: at one of the systems between, or jumping within it. */
+  carrierHere: boolean;
+};
+
+export function journeyParts(timetable: Pick<Timetable, "stops" | "position">): JourneyPart[] {
+  const { stops, position } = timetable;
+  const last = stops.length - 1;
+  const parts: JourneyPart[] = [];
+  let previous = 0;
+  stops.forEach((stop, index) => {
+    const role = index === 0 ? "start" : index === last ? "end" : stop.layover ? "layover" : stop.waypoint ? "waypoint" : null;
+    if (!role) return;
+    if (index > 0) {
+      const hops = stops.slice(previous + 1, index + 1);
+      const reached = Math.min(Math.max(position.stop - previous, 0), hops.length);
+      const pending = position.pending;
+      parts.push({
+        kind: "section",
+        from: previous,
+        to: index,
+        between: hops.slice(0, -1),
+        hops,
+        distance: hops.reduce((sum, hop) => sum + hop.distance, 0),
+        progress: hops.length ? reached / hops.length : 1,
+        carrierHere: (position.stop > previous && position.stop < index) || (pending !== null && position.stop >= previous && pending > previous && pending <= index),
+      });
+    }
+    parts.push({ kind: "stop", stop, role });
+    previous = index;
+  });
+  return parts;
+}
+
+/** Seconds from a section's first departure to its last arrival, by the forecast, else the plan. */
+export function sectionDuration(section: JourneySection, stops: TimetableStop[]): number | null {
+  const start = stops[section.from];
+  const end = stops[section.to];
+  if (!start || !end) return null;
+  const departs = shownDeparture(start) ?? start.planned.departure;
+  const arrives = shownArrival(end) ?? end.planned.arrival;
+  if (departs && arrives) return (new Date(arrives).getTime() - new Date(departs).getTime()) / 1000;
+  const from = start.planned.departureOffset;
+  const to = end.planned.arrivalOffset;
+  if (from !== undefined && to !== undefined && start.planned.anchor === end.planned.anchor) return to - from;
+  if (to !== undefined && end.planned.anchor === section.from) return to;
+  return null;
+}
+
+/** A spansh export as the import dialog previews it; null when it isn't one. */
+export function previewSpansh(data: unknown): { from: string; to: string; jumps: number; distance: number; ready: boolean } | null {
+  if (!data || typeof data !== "object") return null;
+  const record = data as { status?: unknown; state?: unknown; result?: { jumps?: unknown } };
+  const jumps = Array.isArray(record.result?.jumps) ? (record.result.jumps as { name?: unknown; distance?: unknown }[]) : null;
+  if (!jumps) return null;
+  const ready = record.status === "ok" && (record.state === undefined || record.state === "completed");
+  if (jumps.length < 2) return { from: "", to: "", jumps: 0, distance: 0, ready };
+  return {
+    from: String(jumps[0]?.name ?? ""),
+    to: String(jumps[jumps.length - 1]?.name ?? ""),
+    jumps: jumps.length - 1,
+    distance: jumps.reduce((sum, jump) => sum + (Number(jump.distance) || 0), 0),
+    ready,
+  };
+}
+
+/** A spansh results link or job id; the API checks it again. */
+export function isSpanshLink(value: string) {
+  const text = value.trim();
+  return (
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(text) || /^https?:\/\/(www\.)?spansh\.co\.uk\/.+[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(text)
+  );
+}

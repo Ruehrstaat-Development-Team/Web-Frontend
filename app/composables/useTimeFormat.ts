@@ -1,6 +1,7 @@
 /**
- * Dates as the logistics pages show them, in the page's language: a full date and time, a
- * short time, and "in 12 minutes" / "2 hours ago". `now` ticks every 30 s so countdowns move.
+ * Dates as the logistics and timetable pages show them, in the page's language: a full date and
+ * time, a short time, a timetable's clock time and day, and "in 12 minutes" / "2 hours ago".
+ * `now` ticks every 30 s so countdowns move.
  */
 export function useTimeFormat() {
   const { $getLocale } = useI18n();
@@ -15,6 +16,10 @@ export function useTimeFormat() {
   const full = computed(() => new Intl.DateTimeFormat($getLocale(), { dateStyle: "medium", timeStyle: "short" }));
   const short = computed(() => new Intl.DateTimeFormat($getLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }));
   const relative = computed(() => new Intl.RelativeTimeFormat($getLocale(), { numeric: "auto" }));
+  // Timetables read in 24 hours, as railways and the game print them.
+  const clock = computed(() => new Intl.DateTimeFormat($getLocale(), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
+  const weekday = computed(() => new Intl.DateTimeFormat($getLocale(), { weekday: "short" }));
+  const day = computed(() => new Intl.DateTimeFormat($getLocale(), { weekday: "short", day: "numeric", month: "short" }));
 
   function parse(timestamp: string) {
     const date = new Date(timestamp);
@@ -40,11 +45,36 @@ export function useTimeFormat() {
     return relative.value.format(Math.round(minutes / 1440), "day");
   }
 
+  /** "21:40": a timetable's time; the day goes on its own line. */
+  function clockTime(timestamp: string) {
+    const date = parse(timestamp);
+    return date ? clock.value.format(date) : timestamp;
+  }
+
+  /** "Fri 21:40": a timetable's time on another day. */
+  function dayClockTime(timestamp: string) {
+    const date = parse(timestamp);
+    return date ? `${weekday.value.format(date)} ${clock.value.format(date)}` : timestamp;
+  }
+
+  /** "Fri, 12 Dec": the day a timetable's times are on. */
+  function dayName(timestamp: string) {
+    const date = parse(timestamp);
+    return date ? day.value.format(date) : timestamp;
+  }
+
+  /** The same calendar day in the browser's time zone. */
+  function sameDay(a: string, b: string) {
+    const first = parse(a);
+    const second = parse(b);
+    return !!first && !!second && first.toDateString() === second.toDateString();
+  }
+
   /** Whether the time has passed (by the ticking clock). */
   function isPast(timestamp: string) {
     const date = parse(timestamp);
     return !!date && date.getTime() <= now.value;
   }
 
-  return { now, fullTime, shortTime, relativeTime, isPast };
+  return { now, fullTime, shortTime, clockTime, dayClockTime, dayName, sameDay, relativeTime, isPast };
 }
