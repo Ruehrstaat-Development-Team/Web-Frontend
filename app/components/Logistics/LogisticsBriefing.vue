@@ -17,6 +17,24 @@
       </ul>
       <p v-else-if="empty" class="text-sm text-muted-foreground">{{ empty }}</p>
 
+      <!-- Underway, a carrier with a linked timetable shows its route instead of a jump line -->
+      <ul v-if="routed.length" class="grid gap-3">
+        <li v-for="carrier in routed" :key="carrier.id" class="grid gap-3 border border-border p-3">
+          <div class="flex items-baseline justify-between gap-3">
+            <p class="min-w-0 truncate text-sm">
+              <span class="font-medium">{{ carrier.name }}</span>
+              <span class="hud-readout ml-2 text-xs text-muted-foreground">{{ carrier.callsign }}</span>
+            </p>
+            <i18n-link :to="{ name: 'timetable-id', params: { id: carrier.route.id } }" class="flex shrink-0 items-center gap-1 text-xs font-medium text-highlight hover:underline">
+              {{ $t("timetable.card.open") }}
+              <LucideArrowRight class="size-3.5" aria-hidden="true" />
+            </i18n-link>
+          </div>
+          <TimetableGlance :row="carrier.route" />
+        </li>
+      </ul>
+      <p v-else-if="operation.phase === 'underway' && canLinkRoute && operation.carriers.length" class="text-xs text-muted-foreground">{{ $t("logistics-briefing.link-route") }}</p>
+
       <div v-if="operation.notes" class="grid gap-1 border-l-2 border-primary/40 pl-3">
         <p class="hud-label text-muted-foreground">{{ $t("logistics-briefing.notes", { name: operation.createdBy?.cmdrName ?? "" }) }}</p>
         <p class="text-sm whitespace-pre-line">{{ operation.notes }}</p>
@@ -31,7 +49,11 @@ import type { Component } from "vue";
 
 // "What to do now": built from the carriers' markets and positions, the way a trade network
 // announces a carrier ("RST Endeavour is loading Wine in Sol, buys at 32k, 18k t wanted").
-const props = defineProps<{ operation: LogisticsOperation }>();
+const props = defineProps<{
+  operation: LogisticsOperation;
+  /** The viewer may link a timetable to one of the carriers. */
+  canLinkRoute?: boolean;
+}>();
 
 const { $ts, $tn } = useI18n();
 const { shortTime, relativeTime, isPast } = useTimeFormat();
@@ -67,6 +89,9 @@ function phaseLead() {
   }
 }
 
+/** Underway, the carriers with a linked timetable. */
+const routed = computed(() => (props.operation.phase === "underway" ? props.operation.carriers.filter((carrier): carrier is OperationCarrier & { route: TimetableSummary } => !!carrier.route) : []));
+
 /** One line per carrier order that helps now: buy orders while loading, sell orders at the destination, jumps underway. */
 const lines = computed<Line[]>(() => {
   const op = props.operation;
@@ -85,6 +110,7 @@ const lines = computed<Line[]>(() => {
         });
       }
     } else if (op.phase === "underway") {
+      if (carrier.route) continue; // its route shows below
       if (carrier.jump) {
         out.push({
           key: carrier.id,

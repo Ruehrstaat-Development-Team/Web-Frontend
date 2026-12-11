@@ -1004,11 +1004,8 @@
     "waiting": "{carrier} ist in {location}, noch kein Sprung geplant.",
     "buy-from": "Kaufe {commodity} von {carrier} ({callsign}, {location}): {amount} t für {price} cr/t, dann verkaufe bei {destination}.",
     "buy-from-deliver": "Kaufe {commodity} von {carrier} ({callsign}, {location}): {amount} t für {price} cr/t, dann liefere bei {destination} ab.",
-    "no-carriers": "Noch keine Träger. Besitzer fügen ihre unter Träger hinzu."
-  },
-  "logistics-routes": {
-    "title": "Route | Routen",
-    "none": "Noch hat kein Träger einen Fahrplan verknüpft. Verknüpfe einen im Menü des Trägers unter Träger, um die Reise hier zu verfolgen."
+    "no-carriers": "Noch keine Träger. Besitzer fügen ihre unter Träger hinzu.",
+    "link-route": "Verknüpfe den Fahrplan eines Trägers in seinem Menü unter Träger, um die Reise hier zu verfolgen."
   },
   "logistics-goal": {
     "title": "Community Goal",

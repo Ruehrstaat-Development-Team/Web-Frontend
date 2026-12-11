@@ -72,10 +72,7 @@
 
       <div class="grid items-start gap-6 @5xl/main:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div class="grid gap-6">
-          <LogisticsBriefing :operation="operation" />
-
-          <!-- The trip: the carriers' timetables -->
-          <LogisticsRoutes v-if="underway && (hasRoutes || canLinkAnyRoute)" :operation="operation" />
+          <LogisticsBriefing :operation="operation" :can-link-route="canLinkAnyRoute" />
 
           <!-- Overall -->
           <HudPanel :title="$ts('overview')" :icon="LucidePackage">
@@ -315,9 +312,8 @@ const sells = computed(() => !!operation.value && OPERATION_TYPE_INFO[operation.
 const loading = computed(() => operation.value?.phase === "planning" || operation.value?.phase === "loading");
 const lead = computed(() => (operation.value ? headline(operation.value) : { key: "logistics.headline.to-buy", value: null, tone: "default" as const }));
 const backPhase = computed(() => (operation.value?.canMovePhase && operation.value.status === "active" ? previousPhase(operation.value) : null));
-/** Underway, the carriers' linked timetables show in full. */
+/** Underway, "Now" shows the carriers' linked timetables in full. */
 const underway = computed(() => operation.value?.phase === "underway");
-const hasRoutes = computed(() => !!operation.value?.carriers.some((carrier) => carrier.route));
 /** Without a route yet, those who can link one learn where. */
 const canLinkAnyRoute = computed(() => !!operation.value?.carriers.some(canLinkRoute));
 /** Several "as much as possible" commodities share the room; their rows then say so instead of a number. */
