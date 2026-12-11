@@ -9,14 +9,15 @@
         :style="{ left: `${line.x}px`, top: `${line.top}px`, height: `${line.fill - line.top}px` }"
         aria-hidden="true"
       />
-      <!-- A plotted jump: the stretch it covers pulses -->
+      <!-- A plotted jump: the stretch it covers, swept from top to bottom -->
       <span
         v-if="line.jump > line.fill"
-        class="pointer-events-none absolute w-0.5 -translate-x-1/2 opacity-60"
+        class="pointer-events-none absolute w-0.5 -translate-x-1/2 overflow-hidden"
         :style="{ left: `${line.x}px`, top: `${line.fill}px`, height: `${line.jump - line.fill}px` }"
         aria-hidden="true"
       >
-        <span class="block size-full motion-safe:animate-pulse" :class="DELAY_FILL[timetable.positionBand]" />
+        <span class="absolute inset-0 opacity-30 motion-reduce:opacity-60" :class="DELAY_FILL[timetable.positionBand]" />
+        <span class="journey-sweep absolute inset-0 motion-reduce:hidden" :class="DELAY_FILL[timetable.positionBand]" />
       </span>
     </template>
 
@@ -149,3 +150,26 @@ const line = computed(() => {
   };
 });
 </script>
+
+<style scoped>
+/* The plotted jump: the line runs down its stretch, fades, and runs again. */
+.journey-sweep {
+  transform-origin: top;
+  animation: journey-sweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes journey-sweep {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+</style>

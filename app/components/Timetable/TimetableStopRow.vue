@@ -20,7 +20,7 @@
 
     <!-- Where it sits on the line -->
     <span class="flex justify-center" :class="hop ? 'h-6' : 'h-7'" aria-hidden="true">
-      <span :data-node="stop.position" class="relative self-center" :class="[nodeClass, carrierHere && 'ring-4 ring-primary/25', carrierHere && jumping && 'motion-safe:animate-pulse']" />
+      <span :data-node="stop.position" class="relative self-center" :class="[nodeClass, carrierHere && 'ring-4 ring-primary/25']" />
     </span>
 
     <div class="grid min-w-0 content-start gap-0.5">
@@ -62,7 +62,6 @@ const hop = computed(() => props.role === "hop");
 const position = computed(() => props.timetable.position);
 const reached = computed(() => props.timetable.done || props.stop.position <= position.value.stop);
 const carrierHere = computed(() => !props.timetable.done && !props.timetable.offRoute && position.value.stop === props.stop.position);
-const jumping = computed(() => position.value.pending !== null);
 
 const arrival = computed(() => stopTime(props.timetable, props.stop, "arrival", props.day));
 const departure = computed(() => stopTime(props.timetable, props.stop, "departure", props.day));
