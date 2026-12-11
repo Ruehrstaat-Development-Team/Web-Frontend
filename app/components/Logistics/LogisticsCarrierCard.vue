@@ -8,7 +8,7 @@
           {{ carrier.callsign }}<template v-if="carrier.owner"> · CMDR {{ carrier.owner.cmdrName }}</template>
         </p>
       </div>
-      <DropdownMenu v-if="canManage || canRemove">
+      <DropdownMenu v-if="canManage || canLinkRoute || canRemove">
         <DropdownMenuTrigger as-child>
           <Button variant="ghost" size="icon" class="-mt-1.5 -mr-1.5 shrink-0" :aria-label="$ts('logistics-carrier.manage', { name: carrier.name })">
             <LucideEllipsisVertical />
@@ -19,8 +19,11 @@
             <DropdownMenuItem @select="emit('count')"><LucideClipboardList />{{ $t("logistics-carrier.count-hold") }}</DropdownMenuItem>
             <DropdownMenuItem @select="emit('space')"><LucideRuler />{{ $t("logistics-carrier.set-space") }}</DropdownMenuItem>
           </template>
+          <DropdownMenuItem v-if="canLinkRoute" @select="emit('route')"
+            ><LucideTrainTrack />{{ $t(carrier.route ? "logistics-carrier.change-route" : "logistics-carrier.link-route") }}</DropdownMenuItem
+          >
           <template v-if="canRemove">
-            <DropdownMenuSeparator v-if="canManage" />
+            <DropdownMenuSeparator v-if="canManage || canLinkRoute" />
             <DropdownMenuItem class="text-destructive focus:text-destructive" @select="emit('remove')"><LucideX />{{ $t("logistics-carrier.remove-from-operation") }}</DropdownMenuItem>
           </template>
         </DropdownMenuContent>
@@ -121,6 +124,12 @@
         <LucideClipboardCheck class="size-3.5 shrink-0" aria-hidden="true" />
         {{ $t("logistics-carrier.counted-short", { time: relativeTime(carrier.countedAt) }) }}
       </li>
+      <li v-if="carrier.route && !hideRoute" class="flex min-w-0 items-center gap-1.5">
+        <LucideTrainTrack class="size-3.5 shrink-0" aria-hidden="true" />
+        <i18n-link :to="{ name: 'timetable-id', params: { id: carrier.route.id } }" class="truncate hover:text-highlight">
+          <span class="sr-only">{{ $t("timetable.card.title") }}: </span>{{ carrier.route.from }} → {{ carrier.route.to }}
+        </i18n-link>
+      </li>
       <li v-if="carrier.otherOperations.length" class="flex items-center gap-1.5">
         <LucideLayers class="size-3.5 shrink-0" aria-hidden="true" />
         {{ $t("logistics.also-in", { operations: carrier.otherOperations.map((op) => op.name).join(", ") }) }}
@@ -138,9 +147,13 @@ const props = defineProps<{
   type: OperationType;
   /** Owner or admin: counts the hold and sets the space. */
   canManage: boolean;
+  /** Owner, admin or the operation's creator. */
+  canLinkRoute: boolean;
   canRemove: boolean;
+  /** The page shows the linked route in full already (while the operation is underway). */
+  hideRoute?: boolean;
 }>();
-const emit = defineEmits<{ count: []; space: []; remove: [] }>();
+const emit = defineEmits<{ count: []; space: []; route: []; remove: [] }>();
 
 const { $ts } = useI18n();
 const { fullTime, shortTime, relativeTime, isPast } = useTimeFormat();

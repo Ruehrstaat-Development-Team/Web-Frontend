@@ -149,6 +149,8 @@ declare global {
     spaceCap: number | null;
     /** When carrier management last showed the space. */
     spaceSeenAt: string | null;
+    /** The carrier's timetable for the operation, as the departures board shows it; null when none is linked. */
+    route: TimetableSummary | null;
   };
 
   type OperationPhaseChange = { phase: OperationPhase; at: string; by: OperationUser | null };

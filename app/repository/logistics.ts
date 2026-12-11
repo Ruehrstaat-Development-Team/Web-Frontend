@@ -48,6 +48,11 @@ export const logisticsRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => (
     return fetch<LogisticsOperation>(`logistics/operations/${id}/carriers/${carrierId}`, { method: "PUT", body: space === null ? { followGame: true } : { space } });
   },
 
+  /** The carrier's owner, an admin or the operation's creator: links one of the carrier's timetables, or with null unlinks it. */
+  linkRoute(id: string, carrierId: string, routeId: string | null) {
+    return fetch<LogisticsOperation>(`logistics/operations/${id}/carriers/${carrierId}/route`, { method: "PUT", body: { routeId } });
+  },
+
   /** The carrier's owner, an admin or the operation's creator. */
   removeCarrier(id: string, carrierId: string) {
     return fetch<LogisticsOperation>(`logistics/operations/${id}/carriers/${carrierId}`, { method: "DELETE" });

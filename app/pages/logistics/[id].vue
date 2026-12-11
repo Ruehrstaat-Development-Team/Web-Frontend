@@ -74,6 +74,9 @@
         <div class="grid gap-6">
           <LogisticsBriefing :operation="operation" />
 
+          <!-- The trip: the carriers' timetables -->
+          <LogisticsRoutes v-if="underway && (hasRoutes || canLinkAnyRoute)" :operation="operation" />
+
           <!-- Overall -->
           <HudPanel :title="$ts('overview')" :icon="LucidePackage">
             <div class="grid gap-5">
@@ -173,9 +176,12 @@
                   :carrier="carrier"
                   :type="operation.type"
                   :can-manage="ownsCarrier(carrier)"
+                  :can-link-route="canLinkRoute(carrier)"
                   :can-remove="ownsCarrier(carrier) || operation.canEdit"
+                  :hide-route="underway"
                   @count="countCarrier = { id: carrier.id, name: carrier.name }"
                   @space="spaceCarrier = carrier"
+                  @route="routeCarrier = carrier"
                   @remove="confirmRemoveCarrier(carrier)"
                 />
               </ul>
@@ -236,6 +242,7 @@
   <LogisticsOperationDialog v-model:open="editOpen" :operation="operation" @saved="showOperation" />
   <LogisticsCargoCountDialog :open="!!countCarrier" :carrier="countCarrier" @update:open="(value) => !value && (countCarrier = null)" @saved="refresh()" />
   <LogisticsCarrierSpaceDialog :open="!!spaceCarrier" :operation-id="operationId" :carrier="spaceCarrier" @update:open="(value) => !value && (spaceCarrier = null)" @saved="showOperation" />
+  <LogisticsCarrierRouteDialog :open="!!routeCarrier" :operation-id="operationId" :carrier="routeCarrier" @update:open="(value) => !value && (routeCarrier = null)" @saved="showOperation" />
   <AdminConfirmDialog v-model="confirmRequest" />
 </template>
 
@@ -264,6 +271,7 @@ const editOpen = ref(false);
 const hideCovered = ref(false);
 const countCarrier = ref<{ id: string; name: string } | null>(null);
 const spaceCarrier = ref<OperationCarrier | null>(null);
+const routeCarrier = ref<OperationCarrier | null>(null);
 const carrierToAdd = ref<string>("");
 const confirmRequest = ref<ConfirmRequest | null>(null);
 
@@ -307,6 +315,11 @@ const sells = computed(() => !!operation.value && OPERATION_TYPE_INFO[operation.
 const loading = computed(() => operation.value?.phase === "planning" || operation.value?.phase === "loading");
 const lead = computed(() => (operation.value ? headline(operation.value) : { key: "logistics.headline.to-buy", value: null, tone: "default" as const }));
 const backPhase = computed(() => (operation.value?.canMovePhase && operation.value.status === "active" ? previousPhase(operation.value) : null));
+/** Underway, the carriers' linked timetables show in full. */
+const underway = computed(() => operation.value?.phase === "underway");
+const hasRoutes = computed(() => !!operation.value?.carriers.some((carrier) => carrier.route));
+/** Without a route yet, those who can link one learn where. */
+const canLinkAnyRoute = computed(() => !!operation.value?.carriers.some(canLinkRoute));
 /** Several "as much as possible" commodities share the room; their rows then say so instead of a number. */
 const sharedRoom = computed(() => (operation.value?.targets.filter((target) => target.fill).length ?? 0) > 1);
 
@@ -334,6 +347,11 @@ const addableCarriers = computed(() => {
 
 function ownsCarrier(carrier: OperationCarrier) {
   return isAdmin.value || (!!user.value && carrier.owner?.id === user.value.id);
+}
+
+/** Its owner, an admin or the operation's creator links the carrier's timetable. */
+function canLinkRoute(carrier: OperationCarrier) {
+  return ownsCarrier(carrier) || !!operation.value?.canEdit;
 }
 
 /** What the commander's ship holds of this operation's commodities. */

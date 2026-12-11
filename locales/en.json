@@ -973,7 +973,16 @@
     "space-follows": "From carrier management on {time}, with trades since",
     "space-capped": "limited to {cap} t",
     "space-seen": "Space seen {time}",
-    "counted-short": "Hold counted {time}"
+    "counted-short": "Hold counted {time}",
+    "link-route": "Link a timetable",
+    "change-route": "Change the timetable",
+    "route": {
+      "label": "Timetable",
+      "title": "Timetable of {name}",
+      "description": "While the operation is underway, its page shows the route of the timetable you link here.",
+      "none-yet": "{name} has no timetable yet. Its owner imports one on the carrier's page.",
+      "unlinked": "No timetable"
+    }
   },
   "logistics-briefing": {
     "title": "Now",
@@ -996,6 +1005,10 @@
     "buy-from": "Buy {commodity} from {carrier} ({callsign}, {location}): {amount} t at {price} cr/t, then sell at {destination}.",
     "buy-from-deliver": "Buy {commodity} from {carrier} ({callsign}, {location}): {amount} t at {price} cr/t, then hand it in at {destination}.",
     "no-carriers": "No carriers yet. Owners add theirs under Carriers."
+  },
+  "logistics-routes": {
+    "title": "Route | Routes",
+    "none": "No carrier has a timetable linked yet. Link one in the carrier's menu under Carriers to follow the trip here."
   },
   "logistics-goal": {
     "title": "Community goal",

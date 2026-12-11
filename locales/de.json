@@ -973,7 +973,16 @@
     "space-follows": "Aus der Trägerverwaltung vom {time}, mit Handel seitdem",
     "space-capped": "begrenzt auf {cap} t",
     "space-seen": "Platz gesehen {time}",
-    "counted-short": "Frachtraum gezählt {time}"
+    "counted-short": "Frachtraum gezählt {time}",
+    "link-route": "Fahrplan verknüpfen",
+    "change-route": "Fahrplan ändern",
+    "route": {
+      "label": "Fahrplan",
+      "title": "Fahrplan von {name}",
+      "description": "Solange die Operation unterwegs ist, zeigt ihre Seite die Route des Fahrplans, den du hier verknüpfst.",
+      "none-yet": "{name} hat noch keinen Fahrplan. Der Besitzer importiert einen auf der Seite des Trägers.",
+      "unlinked": "Kein Fahrplan"
+    }
   },
   "logistics-briefing": {
     "title": "Jetzt",
@@ -996,6 +1005,10 @@
     "buy-from": "Kaufe {commodity} von {carrier} ({callsign}, {location}): {amount} t für {price} cr/t, dann verkaufe bei {destination}.",
     "buy-from-deliver": "Kaufe {commodity} von {carrier} ({callsign}, {location}): {amount} t für {price} cr/t, dann liefere bei {destination} ab.",
     "no-carriers": "Noch keine Träger. Besitzer fügen ihre unter Träger hinzu."
+  },
+  "logistics-routes": {
+    "title": "Route | Routen",
+    "none": "Noch hat kein Träger einen Fahrplan verknüpft. Verknüpfe einen im Menü des Trägers unter Träger, um die Reise hier zu verfolgen."
   },
   "logistics-goal": {
     "title": "Community Goal",
