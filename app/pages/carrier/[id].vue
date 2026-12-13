@@ -3,8 +3,12 @@
     <template v-if="carrier" #readout>
       <HudStat :label="$ts('carrier.fields.location')" :value="carrier.currentLocation || null" size="lg" tone="highlight" align="end" />
     </template>
-    <template v-if="canEdit && !editing" #buttons>
-      <Button variant="secondary" @click="editing = true">
+    <template v-if="canPlot && !editing" #buttons>
+      <Button variant="primary" @click="plotting = true">
+        <LucideRoute />
+        {{ $t("timetable.plot.submit") }}
+      </Button>
+      <Button v-if="canEdit" variant="secondary" @click="editing = true">
         <LucidePen />
         {{ $t("common.edit") }}
       </Button>
@@ -48,7 +52,7 @@
           </CarrierImage>
         </div>
 
-        <TimetableCard :carrier-id="carrier.id" :can-import="isAdmin || isCarrierOwner(carrier, user)" />
+        <TimetableCard v-model:import-open="plotting" :carrier-id="carrier.id" :can-import="canPlot" />
 
         <HudPanel :title="$ts('details')" :icon="LucideIdCard" rail>
           <dl class="grid gap-x-6 gap-y-5 sm:grid-cols-2 @6xl/main:grid-cols-3">
@@ -121,6 +125,8 @@ const { message } = useApiError();
 
 const carrierId = computed(() => String(route.params.id));
 const editing = ref(false);
+/** The dialog that plots a route for this carrier; it lives in the timetable card. */
+const plotting = ref(false);
 
 /**
  * Admins load the full carrier directly. Everyone else gets the public one, and owners then
@@ -160,7 +166,9 @@ const journalTimeFormat = computed(() => new Intl.DateTimeFormat(dateLocale($get
 const journalTime = (timestamp: string) => journalTimeFormat.value.format(new Date(timestamp));
 
 const notFound = computed(() => getHttpStatus(error.value) === 404);
-const canEdit = computed(() => !!carrier.value && hasTelemetry(carrier.value) && (isAdmin.value || isCarrierOwner(carrier.value, user.value)));
+/** As the API allows it: the carrier's owner and admins. */
+const canPlot = computed(() => !!carrier.value && (isAdmin.value || isCarrierOwner(carrier.value, user.value)));
+const canEdit = computed(() => canPlot.value && hasTelemetry(carrier.value!));
 
 const pageTitle = computed(() => carrier.value?.name ?? (notFound.value ? $ts("not-found-title") : "…"));
 useHead({ title: () => `${carrier.value?.name ?? $ts("label")} | Ruehrstaat Squadron` });

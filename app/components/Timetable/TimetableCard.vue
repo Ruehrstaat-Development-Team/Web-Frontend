@@ -13,7 +13,7 @@
     <div v-else class="grid gap-3">
       <p class="text-sm text-muted-foreground">{{ $t("timetable.card.none") }}</p>
       <Button variant="secondary" size="sm" class="w-fit" @click="importOpen = true">
-        <LucideFileUp />
+        <LucideRoute />
         {{ $t("timetable.import.open") }}
       </Button>
     </div>
@@ -26,12 +26,12 @@
 import { LucideTrainTrack } from "@lucide/vue";
 
 // The carrier's timetable on its page: where it is headed, how far along and how late. Its
-// owner can import one from here.
+// owner can plot or import one from here; the page may open that dialog too.
 const props = defineProps<{ carrierId: string; canImport: boolean }>();
 
 const { $api, $localeRoute } = useNuxtApp();
 const timetableApi = timetableRepository($api);
-const importOpen = ref(false);
+const importOpen = defineModel<boolean>("importOpen", { default: false });
 
 const { data: board, refresh } = useAsyncData(
   () => `timetable-carrier-${props.carrierId}`,
