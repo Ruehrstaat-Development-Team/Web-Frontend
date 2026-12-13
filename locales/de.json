@@ -221,10 +221,16 @@
     "TT1011": "Der Carrier hat diesen Halt schon passiert.",
     "TT1012": "Lade einen spansh-Export hoch oder füge seinen Link ein.",
     "TT1013": "Spansh hat nicht geantwortet. Versuch es noch einmal oder lade die Exportdatei hoch.",
+    "TT1014": "Spansh kennt das Startsystem nicht.",
+    "TT1015": "Spansh kennt eines der Ziele nicht.",
+    "TT1016": "Spansh konnte diese Route nicht planen.",
+    "TT1017": "Eine Route braucht einen Start und 1 bis 19 Ziele, jedes ein anderes System als das davor.",
+    "TT1018": "Der belegte Platz muss zwischen 0 und 25.000 t liegen.",
     "TT2001": "Diesen Fahrplan gibt es nicht (mehr).",
     "TT2002": "Carrier nicht gefunden.",
     "TT2003": "Spansh kennt diese Route nicht (mehr).",
     "TT4001": "Nur der Besitzer des Carriers und Admins können seinen Fahrplan ändern.",
+    "TT4002": "Das waren viele Anfragen an spansh. Bitte versuch es in einer Stunde noch einmal.",
     "TT5001": "Der Fahrplan konnte nicht gespeichert werden. Bitte versuch es noch einmal.",
     "LV4001": "Zu viele Live-Seiten offen. Schließe ein paar Tabs."
   },
@@ -905,8 +911,8 @@
     },
     "import": {
       "label": "Spansh-Route",
-      "title": "Route importieren",
-      "description": "Plane die Route mit dem Fleet Carrier Router von spansh und lege dann den JSON-Export hier ab oder füge den Link zu den Ergebnissen ein.",
+      "title": "Route hinzufügen",
+      "description": "Spansh plant die Route zwischen den Systemen, die du eingibst. Oder importiere eine, die du selbst mit dem Fleet Carrier Router von spansh geplant hast.",
       "carrier": "Carrier",
       "no-carriers": "Dir gehört auf dieser Seite noch kein Carrier.",
       "pick-carrier": "Carrier wählen",
@@ -924,17 +930,37 @@
       "replaces-title": "Ersetzt den aktuellen Fahrplan",
       "replaces": "Dieser Carrier hat einen aktiven Fahrplan. Der neue tritt an seine Stelle; der alte bleibt als ersetzt erhalten.",
       "submit": "Importieren",
-      "open": "Route importieren",
+      "open": "Route hinzufügen",
       "file-too-large": "Die Datei ist größer als 2 MB.",
       "not-json": "Diese Datei ist kein JSON.",
       "not-route": "Das ist keine spansh-Route für Fleet Carrier.",
-      "not-ready": "Spansh hat diese Route noch nicht fertig berechnet."
+      "not-ready": "Spansh hat diese Route noch nicht fertig berechnet.",
+      "from-plot": "Route planen"
+    },
+    "plot": {
+      "start": "Start",
+      "destinations": "Ziele",
+      "destination": "Ziel {number}",
+      "system": "Systemname",
+      "add": "Ziel hinzufügen",
+      "remove": "Ziel {number} entfernen",
+      "move-up": "Ziel {number} nach oben",
+      "move-down": "Ziel {number} nach unten",
+      "used": "Belegter Platz (t)",
+      "used-hint": "Fracht, Dienste und Pakete, wie die Desktop-App sie zuletzt gemeldet hat. Bestimmt, wie viel Tritium die Route braucht.",
+      "used-unknown": "Die Desktop-App hat die Ladung dieses Carriers noch nicht gemeldet, er zählt daher als voll. Bestimmt, wie viel Tritium die Route braucht.",
+      "submit": "Route planen",
+      "plotting": "Spansh berechnet die Route …",
+      "tritium": "{amount} t Tritium",
+      "on-spansh": "Route bei spansh öffnen",
+      "slow-title": "Spansh braucht länger",
+      "slow": "Wenn die Route dort fertig ist, importiere sie über ihren Ergebnis-Link."
     },
     "card": {
       "title": "Fahrplan",
       "open": "Fahrplan öffnen",
       "to": "nach",
-      "none": "Keine Route geplant. Importiere eine bei spansh geplante Route, damit man sieht, wohin der Carrier fliegt."
+      "none": "Keine Route geplant. Füge eine hinzu, damit man sieht, wohin der Carrier fliegt."
     }
   },
   "logistics-carrier": {

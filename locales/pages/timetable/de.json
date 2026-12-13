@@ -10,7 +10,7 @@
   },
   "load-failed": "Die Fahrpläne konnten nicht geladen werden.",
   "retry": "Erneut versuchen",
-  "empty-current": "Kein Carrier ist unterwegs. Carrier-Besitzer importieren bei spansh geplante Routen mit „Route importieren“.",
+  "empty-current": "Kein Carrier ist unterwegs. Carrier-Besitzer planen eine Route mit „Route hinzufügen“.",
   "empty": "Noch keine Fahrpläne.",
   "to": "nach"
 }

@@ -6,7 +6,7 @@
   "load-failed": "Der Fahrplan konnte nicht geladen werden.",
   "retry": "Erneut versuchen",
   "manage": "Fahrplan verwalten",
-  "reimport": "Neue Route importieren",
+  "reimport": "Neue Route hinzufügen",
   "archive": "Archivieren",
   "reopen": "Wieder öffnen",
   "delete": "Löschen",

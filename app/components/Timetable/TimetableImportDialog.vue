@@ -21,13 +21,23 @@
           </Select>
         </div>
 
-        <!-- The route: spansh's export file, or its results link -->
-        <Tabs v-model="source">
+        <!-- The route: plotted here, spansh's export file, or its results link -->
+        <Tabs v-model="source" :unmount-on-hide="false" class="min-w-0">
           <TabsList class="w-full">
-            <TabsTrigger value="file" class="flex-1"><LucideFileUp />{{ $t("timetable.import.from-file") }}</TabsTrigger>
-            <TabsTrigger value="link" class="flex-1"><LucideLink />{{ $t("timetable.import.from-link") }}</TabsTrigger>
+            <TabsTrigger value="plot" class="min-w-0 flex-1 px-1 max-sm:text-xs sm:px-2"
+              ><LucideRoute class="mr-2 inline size-4 align-text-bottom max-sm:hidden" />{{ $t("timetable.import.from-plot") }}</TabsTrigger
+            >
+            <TabsTrigger value="file" class="min-w-0 flex-1 px-1 max-sm:text-xs sm:px-2"
+              ><LucideFileUp class="mr-2 inline size-4 align-text-bottom max-sm:hidden" />{{ $t("timetable.import.from-file") }}</TabsTrigger
+            >
+            <TabsTrigger value="link" class="min-w-0 flex-1 px-1 max-sm:text-xs sm:px-2"
+              ><LucideLink class="mr-2 inline size-4 align-text-bottom max-sm:hidden" />{{ $t("timetable.import.from-link") }}</TabsTrigger
+            >
           </TabsList>
-          <TabsContent value="file" class="mt-4 grid gap-2">
+          <TabsContent value="plot" class="mt-4">
+            <TimetablePlotForm ref="plotForm" v-model="plotted" v-model:busy="plotting" :carrier="carrier" />
+          </TabsContent>
+          <TabsContent value="file" class="mt-4 grid gap-2 data-[state=inactive]:hidden">
             <label
               :for="`${id}-file`"
               class="grid cursor-pointer place-items-center gap-2 border border-dashed px-4 py-8 text-center transition-colors hover:border-primary hover:bg-muted/60"
@@ -43,7 +53,7 @@
             <input :id="`${id}-file`" type="file" accept="application/json,.json" class="sr-only" @change="pick" />
             <p v-if="fileError" class="text-sm text-destructive">{{ fileError }}</p>
           </TabsContent>
-          <TabsContent value="link" class="mt-4 grid gap-1.5">
+          <TabsContent value="link" class="mt-4 grid gap-1.5 data-[state=inactive]:hidden">
             <Label :for="`${id}-link`">{{ $t("timetable.import.link") }}</Label>
             <Input :id="`${id}-link`" v-model="link" type="url" inputmode="url" placeholder="https://spansh.co.uk/fleet-carrier/results/…" :aria-invalid="(!!link && !linkValid) || undefined" />
             <p class="text-xs" :class="link && !linkValid ? 'text-destructive' : 'text-muted-foreground'">
@@ -53,20 +63,39 @@
         </Tabs>
 
         <!-- What spansh plotted -->
-        <div v-if="source === 'file' && preview" class="grid gap-1 border border-border bg-muted/40 p-4">
+        <div v-if="preview" class="grid gap-1 border border-border bg-muted/40 p-4">
           <p class="flex flex-wrap items-center gap-x-2 font-headline font-semibold">
-            {{ preview.from }} <LucideArrowRight class="size-4 text-muted-foreground" aria-hidden="true" /> {{ preview.to }}
+            <template v-for="(system, index) in preview.systems" :key="index">
+              <LucideArrowRight v-if="index" class="size-4 text-muted-foreground" aria-hidden="true" />
+              <span>{{ system }}</span>
+            </template>
           </p>
           <p class="hud-readout text-xs text-muted-foreground">
             {{ $tc("timetable.section.jumps", preview.jumps) }} · {{ $tn(Math.round(preview.distance)) }} ly
             <template v-if="estimate"> · ≈ {{ formatDuration(estimate) }}</template>
+            <template v-if="preview.tritium"> · {{ $t("timetable.plot.tritium", { amount: $tn(preview.tritium) }) }}</template>
           </p>
+          <a
+            v-if="source === 'plot' && plotted"
+            :href="spanshLink(plotted.job)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-1 flex w-fit items-center gap-1.5 text-xs font-medium text-highlight hover:underline"
+          >
+            <LucideExternalLink class="size-3.5" aria-hidden="true" />
+            {{ $t("timetable.plot.on-spansh") }}
+          </a>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
           <div class="grid gap-1.5">
             <Label :for="`${id}-name`">{{ $t("timetable.import.name") }}</Label>
-            <Input :id="`${id}-name`" v-model="name" :maxlength="MAX_TIMETABLE_NAME" :placeholder="preview ? `${preview.from} → ${preview.to}` : $ts('timetable.import.name-placeholder')" />
+            <Input
+              :id="`${id}-name`"
+              v-model="name"
+              :maxlength="MAX_TIMETABLE_NAME"
+              :placeholder="preview ? `${preview.systems[0]} → ${preview.systems.at(-1)}` : $ts('timetable.import.name-placeholder')"
+            />
           </div>
           <div class="grid gap-1.5">
             <Label :for="`${id}-departure`">{{ $t("timetable.import.departure") }}</Label>
@@ -79,7 +108,12 @@
 
         <DialogFooter class="gap-2">
           <Button type="button" variant="secondary" :disabled="busy" @click="open = false">{{ $t("common.cancel") }}</Button>
-          <Button type="submit" variant="primary" :disabled="busy || !ready">
+          <Button v-if="source === 'plot' && !plotted" type="submit" variant="primary" :disabled="plotting || !plotForm?.ready">
+            <LucideLoaderCircle v-if="plotting" class="animate-spin" />
+            <LucideRoute v-else />
+            {{ $t("timetable.plot.submit") }}
+          </Button>
+          <Button v-else type="submit" variant="primary" :disabled="busy || !ready">
             <LucideTrainTrack />
             {{ $t("timetable.import.submit") }}
           </Button>
@@ -92,8 +126,8 @@
 <script lang="ts" setup>
 import { toast } from "vue-sonner";
 
-// Imports a route spansh plotted for one of the user's carriers: the JSON export or its results
-// link. A carrier has one active timetable; a new one takes its place.
+// Gives one of the user's carriers a route: plotted by spansh from here, or imported from its JSON
+// export or results link. A carrier has one active timetable; a new one takes its place.
 const props = defineProps<{ carrierId?: string; countdown?: JumpCountdown | null }>();
 const emit = defineEmits<{ imported: [timetable: Timetable] }>();
 const open = defineModel<boolean>("open", { required: true });
@@ -114,7 +148,10 @@ const busy = ref(false);
 const carriers = ref<TimetableCarrierChoice[]>([]);
 const carriersLoading = ref(false);
 const carrierId = ref("");
-const source = ref<"file" | "link">("file");
+const source = ref<"plot" | "file" | "link">("plot");
+const plotForm = useTemplateRef("plotForm");
+const plotted = ref<RoutePlot | null>(null);
+const plotting = ref(false);
 const spansh = ref<unknown>(null);
 const fileName = ref("");
 const fileError = ref("");
@@ -125,6 +162,8 @@ const departure = ref("");
 
 watch(open, async (isOpen) => {
   if (!isOpen) return;
+  source.value = "plot";
+  plotted.value = null;
   spansh.value = null;
   fileName.value = "";
   fileError.value = "";
@@ -143,10 +182,17 @@ watch(open, async (isOpen) => {
   }
 });
 
-const preview = computed(() => previewSpansh(spansh.value));
+const carrier = computed(() => carriers.value.find((choice) => choice.id === carrierId.value));
+const filePreview = computed(() => previewSpansh(spansh.value));
+/** The route about to be imported; a link's is only known to the API. */
+const preview = computed(() => {
+  if (source.value === "file") return filePreview.value && { ...filePreview.value, tritium: 0 };
+  if (source.value === "plot") return plotted.value && { ...plotted.value, tritium: plotted.value.tritiumUsed };
+  return null;
+});
 const linkValid = computed(() => isSpanshLink(link.value));
-const replacing = computed(() => !!carriers.value.find((carrier) => carrier.id === carrierId.value)?.activeTimetable);
-const ready = computed(() => !!carrierId.value && (source.value === "file" ? !!preview.value && preview.value.ready && preview.value.jumps > 0 : linkValid.value));
+const replacing = computed(() => !!carrier.value?.activeTimetable);
+const ready = computed(() => !!carrierId.value && (source.value === "link" ? linkValid.value : !!preview.value && preview.value.ready && preview.value.jumps > 0));
 
 /** How long the route takes at today's countdown, without layovers. */
 const estimate = computed(() => {
@@ -187,10 +233,11 @@ function drop(event: DragEvent) {
 }
 
 async function submit() {
+  if (source.value === "plot" && !plotted.value) return plotForm.value?.plot();
   if (!ready.value) return;
   const body: ImportTimetableBody = { carrierId: carrierId.value, departAt: fromLocalInput(departure.value) };
   if (source.value === "file") body.spansh = spansh.value;
-  else body.spanshUrl = link.value.trim();
+  else body.spanshUrl = plotted.value && source.value === "plot" ? plotted.value.job : link.value.trim();
   if (name.value.trim()) body.name = name.value.trim();
   busy.value = true;
   try {

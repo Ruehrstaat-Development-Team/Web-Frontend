@@ -168,13 +168,38 @@ declare global {
   type TimetableBoard = { countdown: JumpCountdown; timetables: TimetableSummary[] };
 
   /** A carrier the user may import a route for. */
-  type TimetableCarrierChoice = { id: string; name: string; callsign: string; currentLocation: string; activeTimetable: string | null };
+  type TimetableCarrierChoice = {
+    id: string;
+    name: string;
+    callsign: string;
+    currentLocation: string;
+    activeTimetable: string | null;
+    /** Space taken (t); null until the owner's desktop app reported it. */
+    usedCapacity: number | null;
+  };
+
+  type PlotRouteBody = {
+    carrierId: string;
+    /** The start and the destinations, in order. */
+    systems: string[];
+    capacityUsed: number;
+  };
+
+  /** A route spansh is plotting; the rest is empty until it is `ready`. */
+  type RoutePlot = {
+    job: string;
+    ready: boolean;
+    systems: string[];
+    jumps: number;
+    distance: number;
+    tritiumUsed: number;
+  };
 
   type ImportTimetableBody = {
     carrierId: string;
     /** The spansh export (the parsed file), or */
     spansh?: unknown;
-    /** its results link. */
+    /** its results link or job. */
     spanshUrl?: string;
     departAt?: string | null;
     name?: string;

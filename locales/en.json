@@ -221,10 +221,16 @@
     "TT1011": "The carrier has passed this stop already.",
     "TT1012": "Upload a spansh export or paste its link.",
     "TT1013": "Spansh didn't answer. Try again, or upload the export file.",
+    "TT1014": "Spansh doesn't know the system to start from.",
+    "TT1015": "Spansh doesn't know one of the destinations.",
+    "TT1016": "Spansh couldn't plot this route.",
+    "TT1017": "A route needs a start and 1 to 19 destinations, each a different system than the one before.",
+    "TT1018": "The used capacity must be between 0 and 25,000 t.",
     "TT2001": "This timetable doesn't exist (any more).",
     "TT2002": "Carrier not found.",
     "TT2003": "Spansh doesn't know this route (any more).",
     "TT4001": "Only the carrier's owner and admins can change its timetable.",
+    "TT4002": "That was a lot of requests to spansh. Please try again in an hour.",
     "TT5001": "The timetable couldn't be saved. Please try again.",
     "LV4001": "Too many live pages are open. Close a few tabs."
   },
@@ -905,8 +911,8 @@
     },
     "import": {
       "label": "Spansh route",
-      "title": "Import a route",
-      "description": "Plot the route with spansh's Fleet Carrier Router, then drop its JSON export here or paste the link to its results.",
+      "title": "Add a route",
+      "description": "Spansh plots the route between the systems you enter. Or import one you plotted on spansh's Fleet Carrier Router yourself.",
       "carrier": "Carrier",
       "no-carriers": "You don't own a carrier on this site yet.",
       "pick-carrier": "Choose a carrier",
@@ -924,17 +930,37 @@
       "replaces-title": "Replaces the current timetable",
       "replaces": "This carrier has an active timetable. The new one takes its place; the old one is kept as replaced.",
       "submit": "Import",
-      "open": "Import route",
+      "open": "Add route",
       "file-too-large": "The file is larger than 2 MB.",
       "not-json": "That file isn't JSON.",
       "not-route": "That isn't a spansh fleet carrier route.",
-      "not-ready": "Spansh hasn't finished plotting this route yet."
+      "not-ready": "Spansh hasn't finished plotting this route yet.",
+      "from-plot": "Plot route"
+    },
+    "plot": {
+      "start": "Start",
+      "destinations": "Destinations",
+      "destination": "Destination {number}",
+      "system": "System name",
+      "add": "Add destination",
+      "remove": "Remove destination {number}",
+      "move-up": "Move destination {number} up",
+      "move-down": "Move destination {number} down",
+      "used": "Used capacity (t)",
+      "used-hint": "Cargo, services and packs, as the desktop app last reported them. Decides how much tritium the route takes.",
+      "used-unknown": "The desktop app hasn't reported this carrier's load yet, so it counts as full. Decides how much tritium the route takes.",
+      "submit": "Plot route",
+      "plotting": "Spansh is plotting the route …",
+      "tritium": "{amount} t of tritium",
+      "on-spansh": "Open the route on spansh",
+      "slow-title": "Spansh is taking its time",
+      "slow": "Once the route is done there, import it with its results link."
     },
     "card": {
       "title": "Timetable",
       "open": "Open timetable",
       "to": "to",
-      "none": "No route is planned. Import one plotted on spansh to show where the carrier is headed."
+      "none": "No route is planned. Add one to show where the carrier is headed."
     }
   },
   "logistics-carrier": {

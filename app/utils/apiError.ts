@@ -57,6 +57,9 @@ export const ApiErrorCode = {
   PasswordResetRateLimited: "A9005",
   RegistrationRateLimited: "A9006",
   MoriaDisabled: "moria1059",
+  SpanshUnavailable: "TT1013",
+  UnknownStartSystem: "TT1014",
+  UnknownDestinationSystem: "TT1015",
 } as const;
 
 export type ApiErrorCodeValue = (typeof ApiErrorCode)[keyof typeof ApiErrorCode];

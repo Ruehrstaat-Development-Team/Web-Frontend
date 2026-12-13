@@ -146,19 +146,18 @@ export function journeyParts(stops: TimetableStop[]): JourneyPart[] {
   return parts;
 }
 
-/** A spansh export as the import dialog previews it; null when it isn't one. */
-export function previewSpansh(data: unknown): { from: string; to: string; jumps: number; distance: number; ready: boolean } | null {
+/** A spansh export as the import dialog previews it (its start and destinations); null when it isn't one. */
+export function previewSpansh(data: unknown): { systems: string[]; jumps: number; distance: number; ready: boolean } | null {
   if (!data || typeof data !== "object") return null;
   const record = data as { status?: unknown; state?: unknown; result?: { jumps?: unknown } };
-  const jumps = Array.isArray(record.result?.jumps) ? (record.result.jumps as { name?: unknown; distance?: unknown }[]) : null;
-  if (!jumps) return null;
+  if (!Array.isArray(record.result?.jumps)) return null;
   const ready = record.status === "ok" && (record.state === undefined || record.state === "completed");
-  if (jumps.length < 2) return { from: "", to: "", jumps: 0, distance: 0, ready };
+  // A destination on the way is listed twice: where one leg ends and where the next starts.
+  const stops = (record.result.jumps as { name?: unknown; distance?: unknown; is_desired_destination?: unknown }[]).filter((jump, index, all) => index === 0 || jump?.name !== all[index - 1]?.name);
   return {
-    from: String(jumps[0]?.name ?? ""),
-    to: String(jumps[jumps.length - 1]?.name ?? ""),
-    jumps: jumps.length - 1,
-    distance: jumps.reduce((sum, jump) => sum + (Number(jump.distance) || 0), 0),
+    systems: stops.filter((stop, index) => index === 0 || index === stops.length - 1 || Number(stop?.is_desired_destination)).map((stop) => String(stop?.name ?? "")),
+    jumps: Math.max(0, stops.length - 1),
+    distance: stops.reduce((sum, stop) => sum + (Number(stop?.distance) || 0), 0),
     ready,
   };
 }

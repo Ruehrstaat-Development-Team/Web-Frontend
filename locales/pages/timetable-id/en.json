@@ -6,7 +6,7 @@
   "load-failed": "Couldn't load the timetable.",
   "retry": "Try again",
   "manage": "Manage timetable",
-  "reimport": "Import a new route",
+  "reimport": "Add a new route",
   "archive": "Archive",
   "reopen": "Reopen",
   "delete": "Delete",

@@ -17,6 +17,25 @@ export const timetableRepository = <T>(fetch: $Fetch<T, NitroFetchRequest>) => (
     return fetch<TimetableCarrierChoice[]>("timetables/carriers", { method: "GET" });
   },
 
+  /** Systems whose names start with `text`, as spansh knows them. */
+  searchSystems(text: string) {
+    return fetch<string[]>("timetables/systems", { method: "GET", query: { q: text } });
+  },
+
+  /** The system a carrier's location (a system or one of its bodies) lies in; empty when unknown. */
+  systemAt(location: string) {
+    return fetch<string[]>("timetables/systems", { method: "GET", query: { at: location } });
+  },
+
+  /** Has spansh plot a route; `getPlot` tells when it is done, `importRoute` takes the job as `spanshUrl`. */
+  plotRoute(body: PlotRouteBody) {
+    return fetch<{ job: string }>("timetables/plots", { method: "POST", body });
+  },
+
+  getPlot(job: string) {
+    return fetch<RoutePlot>(`timetables/plots/${job}`, { method: "GET" });
+  },
+
   /** Replaces the carrier's active timetable. */
   importRoute(body: ImportTimetableBody) {
     return fetch<Timetable>("timetables", { method: "POST", body });

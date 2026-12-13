@@ -10,7 +10,7 @@
   },
   "load-failed": "Couldn't load the timetables.",
   "retry": "Try again",
-  "empty-current": "No carrier is on its way. Carrier owners import routes plotted on spansh with \"Import route\".",
+  "empty-current": "No carrier is on its way. Carrier owners plot a route with \"Add route\".",
   "empty": "No timetables yet.",
   "to": "to"
 }
