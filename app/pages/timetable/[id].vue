@@ -106,19 +106,7 @@
                 <dd class="mt-1 text-xs text-muted-foreground">{{ $t("turnaround-hint") }}</dd>
               </div>
             </dl>
-            <div class="mt-5 grid gap-1 text-xs text-muted-foreground">
-              <a
-                v-if="timetable.spanshJob"
-                :href="spanshLink(timetable.spanshJob)"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex w-fit items-center gap-1.5 font-medium text-highlight hover:underline"
-              >
-                <LucideExternalLink class="size-3.5" aria-hidden="true" />
-                {{ $t("on-spansh") }}
-              </a>
-              <p>{{ $t("timetable.time-zone", { zone }) }}</p>
-            </div>
+            <p class="mt-5 text-xs text-muted-foreground">{{ $t("timetable.time-zone", { zone }) }}</p>
           </HudPanel>
 
           <!-- Owner only: spansh counts the fuel depot alone -->

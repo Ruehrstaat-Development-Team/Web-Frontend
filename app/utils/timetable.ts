@@ -65,11 +65,6 @@ export function isDelayNotice(code: TimetableNoticeCode) {
   return code === "server-load" || code === "late-plot" || code === "jump-cancelled" || code === "off-route";
 }
 
-/** The spansh page of a route. */
-export function spanshLink(job: string) {
-  return job ? `https://spansh.co.uk/fleet-carrier/results/${job}` : "";
-}
-
 /** The time a stop row shows next to the plan: what happened, else the forecast. */
 export function shownArrival(stop: TimetableStop) {
   return stop.actual.arrival ?? stop.forecast.arrival;

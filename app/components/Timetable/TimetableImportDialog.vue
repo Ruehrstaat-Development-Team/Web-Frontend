@@ -75,16 +75,6 @@
             <template v-if="estimate"> · ≈ {{ formatDuration(estimate) }}</template>
             <template v-if="preview.tritium"> · {{ $t("timetable.plot.tritium", { amount: $tn(preview.tritium) }) }}</template>
           </p>
-          <a
-            v-if="source === 'plot' && plotted"
-            :href="spanshLink(plotted.job)"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-1 flex w-fit items-center gap-1.5 text-xs font-medium text-highlight hover:underline"
-          >
-            <LucideExternalLink class="size-3.5" aria-hidden="true" />
-            {{ $t("timetable.plot.on-spansh") }}
-          </a>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">

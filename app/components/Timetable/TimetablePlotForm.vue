@@ -65,7 +65,6 @@
     <p v-else-if="error" class="text-sm text-destructive" role="alert">{{ error }}</p>
     <HudAlert v-else-if="slowJob" variant="warning" :title="$ts('timetable.plot.slow-title')">
       {{ $t("timetable.plot.slow") }}
-      <a :href="spanshLink(slowJob)" target="_blank" rel="noopener noreferrer" class="font-medium text-highlight hover:underline">{{ $t("timetable.plot.on-spansh") }}</a>
     </HudAlert>
   </fieldset>
 </template>
@@ -94,6 +93,7 @@ const blank = (): Stop => ({ key: nextKey++, name: "", unknown: false });
 const stops = ref<Stop[]>([blank(), blank()]);
 const used = ref<string | number>("");
 const error = ref("");
+/** A job spansh wasn't done with in time: plotting again goes on waiting for it. */
 const slowJob = ref("");
 /** Counts plots; an answer to an older one is dropped. */
 let run = 0;
@@ -154,11 +154,12 @@ function swap(a: number, b: number) {
 async function plot() {
   if (!ready.value || busy.value) return;
   const mine = ++run;
+  const waitingFor = slowJob.value;
   busy.value = true;
   error.value = "";
   slowJob.value = "";
   try {
-    const { job } = await timetableApi.plotRoute({ carrierId: props.carrier!.id, systems: systems.value, capacityUsed: capacity.value! });
+    const job = waitingFor || (await timetableApi.plotRoute({ carrierId: props.carrier!.id, systems: systems.value, capacityUsed: capacity.value! })).job;
     const route = await finished(job, mine);
     if (mine !== run) return;
     plotted.value = route;

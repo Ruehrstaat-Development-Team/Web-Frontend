@@ -952,9 +952,8 @@
       "submit": "Plot route",
       "plotting": "Spansh is plotting the route …",
       "tritium": "{amount} t of tritium",
-      "on-spansh": "Open the route on spansh",
       "slow-title": "Spansh is taking its time",
-      "slow": "Once the route is done there, import it with its results link."
+      "slow": "It is still plotting this route. \"Plot route\" keeps waiting for it."
     },
     "card": {
       "title": "Timetable",

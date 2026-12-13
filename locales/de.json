@@ -952,9 +952,8 @@
       "submit": "Route planen",
       "plotting": "Spansh berechnet die Route …",
       "tritium": "{amount} t Tritium",
-      "on-spansh": "Route bei spansh öffnen",
       "slow-title": "Spansh braucht länger",
-      "slow": "Wenn die Route dort fertig ist, importiere sie über ihren Ergebnis-Link."
+      "slow": "Die Route wird noch berechnet. „Route planen“ wartet weiter darauf."
     },
     "card": {
       "title": "Fahrplan",
