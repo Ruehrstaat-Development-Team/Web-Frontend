@@ -38,7 +38,10 @@ export default defineNuxtConfig({
   ],
   app: {
     head: {
-      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.webp" }],
+      link: [
+        { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg", sizes: "any" },
+      ],
     },
   },
 

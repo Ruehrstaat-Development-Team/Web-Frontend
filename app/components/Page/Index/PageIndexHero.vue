@@ -3,9 +3,9 @@
     <!-- Ambient glow and the large squadron mark; both come from the theme (--hero-glow, --hero-mark). -->
     <div class="pointer-events-none absolute inset-0 -z-10 select-none overflow-hidden" aria-hidden="true">
       <!-- Opaque cut-out of the mark under the glow, so the page grid doesn't show through the faint logo. -->
-      <ThemeTintedImage src="/LogoMark.webp" :class="[markPosition, 'text-background']" />
+      <ThemeTintedImage src="/LogoMark.svg" :class="[markPosition, 'text-background']" />
       <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_82%_18%,var(--hero-glow),transparent_72%)]" />
-      <ThemeTintedImage src="/LogoMark.webp" :class="[markPosition, 'text-(--hero-mark) opacity-(--hero-mark-opacity)']" />
+      <ThemeTintedImage src="/LogoMark.svg" :class="[markPosition, 'text-(--hero-mark) opacity-(--hero-mark-opacity)']" />
     </div>
 
     <div class="hero-width mx-auto flex min-h-[min(34rem,68vh)] flex-col justify-center gap-10 py-16 @5xl/main:flex-row @5xl/main:items-end @5xl/main:justify-between lg:py-20">
@@ -45,7 +45,7 @@ import { buttonVariants } from "@/components/ui/button";
 defineProps<{ carriers: number | null; commanders: number | null }>();
 
 // Shared by the logo and its backdrop, which must line up exactly.
-const markPosition = "absolute -top-12 -right-20 size-[26rem] sm:size-[34rem] lg:right-[4%]";
+const markPosition = "absolute -top-12 -right-20 size-[26rem] sm:-top-24 sm:size-[34rem] lg:right-[4%]";
 </script>
 
 <style scoped>

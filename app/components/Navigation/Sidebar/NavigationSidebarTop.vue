@@ -1,7 +1,7 @@
 <template>
   <i18n-link :to="{ name: 'index' }" class="sidebar-lockup flex h-16 items-center overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sidebar-ring">
     <span class="logo-plate size-8 shrink-0">
-      <ThemeTintedImage src="/LogoMark.webp" class="size-full text-(--logo-mark)" />
+      <img src="/Logo.svg" alt="" class="size-full" />
     </span>
     <ThemeTintedImage src="/LogoTextSmall.webp" label="Ruehrstaat Squadron" class="sidebar-wordmark h-7 shrink-0 text-(--wordmark)" />
   </i18n-link>

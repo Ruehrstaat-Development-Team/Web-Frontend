@@ -14,7 +14,7 @@
       <div class="w-full max-w-[30rem]">
         <div class="mb-6 flex items-center gap-4">
           <span class="logo-plate size-11 shrink-0">
-            <ThemeTintedImage src="/LogoMark.webp" class="size-full text-(--logo-mark)" />
+            <img src="/Logo.svg" alt="" class="size-full" />
           </span>
           <div class="min-w-0">
             <ThemeTintedImage src="/LogoTextSmall.webp" label="Ruehrstaat Squadron" align="start" class="h-6 w-44 text-(--wordmark)" />

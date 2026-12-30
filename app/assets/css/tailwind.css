@@ -8,7 +8,7 @@
  * Ruehrstaat Squadron design tokens.
  * Matte surfaces layered tonally:
  *   background < surface < card < muted < popover / secondary
- * Brand accent is Ruehrstaat Yellow (#ffb400, sampled from LogoMark.webp):
+ * Brand accent is Ruehrstaat Yellow (#ffb400, as in Logo.svg):
  *   `primary` is used for fills, active indicators and CTAs (with dark ink foreground);
  *   `highlight` is the accessible text/icon variant on the active theme's surfaces.
  *   `warning` is shifted toward caution orange so warnings stay distinct from brand yellow.
@@ -66,17 +66,25 @@
   --grid-line: rgb(19 22 27 / 0.025);
   --scanline: rgb(19 22 27 / 0.02);
 
-  /* Brand marks (drawn with ThemeTintedImage). The sidebar has its own set; a plate is an optional patch behind the mark. */
-  --logo-mark: #ffb400;
+  /* Brand marks: Logo.svg has its own colours, the wordmark is drawn with ThemeTintedImage. The sidebar has its own set; a plate is an optional patch behind the logo. */
   --logo-plate: #15181d;
   --wordmark: rgb(19 22 27 / 0.9);
-  --sidebar-logo-mark: #ffb400;
   --sidebar-logo-plate: transparent;
   --sidebar-wordmark: #ffffff;
   /* Home hero: the large watermark mark and the glow behind it. */
   --hero-mark: #ffb400;
   --hero-mark-opacity: 0.32;
   --hero-glow: rgb(255 255 255 / 0.75);
+
+  /* Rank insignia (HudRankInsignia): `contrast` is the part that stands out from the gold, light on dark and dark on light. */
+  --insignia-gold: #ffb400;
+  --insignia-gold-bright: #ffbf26;
+  --insignia-gold-mid: #e5a000;
+  --insignia-gold-deep: #cc8a00;
+  --insignia-steel: #8a8e98;
+  --insignia-contrast: #2b2f38;
+  --insignia-contrast-mid: #3d424e;
+  --insignia-contrast-shade: #14161b;
 
   --sidebar-background: #15181d;
   --sidebar-foreground: #a9afba;
@@ -173,15 +181,18 @@ html:not(.dark) [data-sidebar="sidebar"] {
   --grid-line: rgb(255 255 255 / 0.018);
   --scanline: rgb(0 0 0 / 0.05);
 
-  --logo-mark: #ffb400;
   --logo-plate: transparent;
   --wordmark: #ffffff;
-  --sidebar-logo-mark: #ffb400;
   --sidebar-logo-plate: transparent;
   --sidebar-wordmark: #ffffff;
   --hero-mark: #ffb400;
   --hero-mark-opacity: 0.055;
   --hero-glow: color-mix(in oklab, var(--primary) 11%, transparent);
+
+  --insignia-gold-bright: #ffd566;
+  --insignia-contrast: #ecebe6;
+  --insignia-contrast-mid: #d6d4cd;
+  --insignia-contrast-shade: #b9b7af;
 
   --sidebar-background: #121317;
   --sidebar-foreground: #a3a199;
@@ -232,7 +243,6 @@ html:not(.dark) [data-sidebar="sidebar"] {
 
   /* Inside the sidebar the brand marks use the sidebar's own set, so the components only know one name. */
   [data-sidebar="sidebar"] {
-    --logo-mark: var(--sidebar-logo-mark);
     --logo-plate: var(--sidebar-logo-plate);
     --wordmark: var(--sidebar-wordmark);
   }
