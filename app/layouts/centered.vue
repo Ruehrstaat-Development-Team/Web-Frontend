@@ -1,5 +1,6 @@
 <template>
   <div class="relative flex min-h-dvh flex-col">
+    <NavigationSwipeArrow />
     <header class="flex items-center justify-between gap-4 p-4">
       <i18n-link :to="{ name: 'index' }" :class="buttonVariants({ variant: 'tertiary', size: 'sm' })">
         <LucideArrowLeft aria-hidden="true" />

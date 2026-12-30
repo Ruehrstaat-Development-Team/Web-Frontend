@@ -231,6 +231,8 @@ html:not(.dark) [data-sidebar="sidebar"] {
 
   html {
     color-scheme: light;
+    /* No browser swipe through the history: the site has its own, with its own arrow (useSwipeNavigation). */
+    overscroll-behavior-x: none;
   }
 
   html.dark {

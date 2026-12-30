@@ -12,6 +12,7 @@
       <div class="pointer-events-none fixed top-0 z-20 p-2">
         <SidebarTrigger class="pointer-events-auto border border-border/70 hud-glass" />
       </div>
+      <NavigationSwipeArrow />
       <slot />
     </main>
   </SidebarProvider>
